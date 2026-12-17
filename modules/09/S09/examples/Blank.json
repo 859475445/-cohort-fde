@@ -1,0 +1,67 @@
+{
+  "format": "FDE09-RC1",
+  "demo": false,
+  "origin": null,
+  "assay": null,
+  "history": [],
+  "ran": false,
+  "base": {
+    "project": "",
+    "version": "",
+    "sap": "",
+    "day": "",
+    "dataset": "",
+    "question": "",
+    "hypothesis": "",
+    "timing": "尚未确认",
+    "deviation": ""
+  },
+  "population": {
+    "who": "",
+    "zero": "",
+    "window": "",
+    "outcome": "",
+    "censor": "",
+    "compete": "",
+    "sampling": ""
+  },
+  "model": {
+    "exposure": "待讨论",
+    "contrast": "",
+    "measure": "待讨论",
+    "method": "待讨论",
+    "adjust": "",
+    "assume": ""
+  },
+  "quality": {
+    "missing": "",
+    "sensitivity": "",
+    "multiple": "",
+    "validation": "",
+    "unresolved": ""
+  },
+  "approval": {
+    "branch": "待核实",
+    "bridge": "",
+    "stat": "",
+    "pi": "",
+    "planref": ""
+  },
+  "summary": {
+    "condition": "尚未确认",
+    "dataref": "",
+    "horizon": "",
+    "a": "",
+    "n1": "",
+    "e1": "",
+    "b": "",
+    "n0": "",
+    "e0": ""
+  },
+  "audit": {
+    "location": "",
+    "check": "",
+    "note": "",
+    "owner": ""
+  }
+}

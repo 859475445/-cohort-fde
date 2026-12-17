@@ -1,0 +1,8 @@
+{"title":"通勤调查 · 虚构演练","version":"TR-02.2","note":"按团队预设的演练规则，仅步行通勤时记录该次步行活动时间。","codes":{"REF":"拒答","UNK":"未知"},
+"items":[
+{"field":"row_key","group":"核录","mode":"核录","prompt":"模拟行键","hint":"仅 SIM 加数字，不填真实编号。"},
+{"field":"start_day","group":"核录","mode":"核录","prompt":"观察起点","hint":"按演练访视记录填写。"},
+{"field":"survey_day","group":"核录","mode":"核录","prompt":"问卷日期","hint":"按模拟记录填写。"},
+{"field":"travel","group":"通勤","mode":"询问","prompt":"平时去工作地点最主要的通勤方式是哪一种？","options":{"WALK":"步行","CAR":"小汽车","BUS":"公交车"},"hint":"三个选项仅用于模拟。"},
+{"field":"minutes","group":"通勤","mode":"询问","prompt":"通常单程需要多少分钟？","hint":"填写分钟数。"},
+{"field":"activity","group":"通勤","mode":"询问","prompt":"这段通勤中步行活动共多少分钟？","hint":"只有步行为主要方式时才询问。","show":["travel",["WALK"]]}]}

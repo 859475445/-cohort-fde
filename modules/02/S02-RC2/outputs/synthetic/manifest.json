@@ -1,0 +1,14 @@
+{
+  "version": "02-RC2",
+  "mode": "synthetic",
+  "conditions": [
+    [
+      "survey_day",
+      "start_day"
+    ]
+  ],
+  "sha256": {
+    "dictionary": "08147e07c69076194fa2e89108145d092f5e98189293037a3d5b9201f7e9ef6f",
+    "input": "a381f46eb7d3da2f6d6b2677301b9db5687a4f8c0a440b4da826078616178f1c"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "version": "03-RC1",
+  "mode": "simulation",
+  "results": [
+    {
+      "name": "精度",
+      "method": "precision",
+      "params": {
+        "alpha": 0.05,
+        "capacity": 1000,
+        "p": 0.2,
+        "halfwidth": 0.03,
+        "loss": 0.1
+      },
+      "sources": {
+        "alpha": "模拟假设 · 精度",
+        "capacity": "模拟假设 · 精度",
+        "p": "模拟假设 · 精度",
+        "halfwidth": "模拟假设 · 精度",
+        "loss": "模拟假设 · 精度"
+      },
+      "result": {
+        "可分析人数": 683,
+        "招募人数": 759,
+        "容量下半宽": 0.026132853127200716,
+        "容量差额": 241
+      }
+    }
+  ],
+  "hashes": {
+    "config": "d157abe33859118c4d1f32b123e28996636e55b97aedefa70f3c4760974ce394"
+  }
+}

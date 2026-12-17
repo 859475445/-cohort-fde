@@ -1,0 +1,141 @@
+{
+  "format": "FDE10-RC1",
+  "demo": false,
+  "project": {
+    "id": "",
+    "version": "",
+    "release": "",
+    "date": "",
+    "question": "",
+    "purpose": "待讨论",
+    "currency": "",
+    "budget": "",
+    "basis": ""
+  },
+  "costs": [
+    {
+      "name": "",
+      "limit": "",
+      "paid": "",
+      "commit": "",
+      "ref": "",
+      "owner": "",
+      "due": "",
+      "note": ""
+    }
+  ],
+  "items": [
+    {
+      "status": "待补",
+      "ref": "",
+      "date": "",
+      "owner": "",
+      "due": "",
+      "note": ""
+    },
+    {
+      "status": "待补",
+      "ref": "",
+      "date": "",
+      "owner": "",
+      "due": "",
+      "note": ""
+    },
+    {
+      "status": "待补",
+      "ref": "",
+      "date": "",
+      "owner": "",
+      "due": "",
+      "note": ""
+    },
+    {
+      "status": "待补",
+      "ref": "",
+      "date": "",
+      "owner": "",
+      "due": "",
+      "note": ""
+    },
+    {
+      "status": "待补",
+      "ref": "",
+      "date": "",
+      "owner": "",
+      "due": "",
+      "note": ""
+    },
+    {
+      "status": "待补",
+      "ref": "",
+      "date": "",
+      "owner": "",
+      "due": "",
+      "note": ""
+    },
+    {
+      "status": "待补",
+      "ref": "",
+      "date": "",
+      "owner": "",
+      "due": "",
+      "note": ""
+    },
+    {
+      "status": "待补",
+      "ref": "",
+      "date": "",
+      "owner": "",
+      "due": "",
+      "note": ""
+    },
+    {
+      "status": "待补",
+      "ref": "",
+      "date": "",
+      "owner": "",
+      "due": "",
+      "note": ""
+    },
+    {
+      "status": "待补",
+      "ref": "",
+      "date": "",
+      "owner": "",
+      "due": "",
+      "note": ""
+    },
+    {
+      "status": "待补",
+      "ref": "",
+      "date": "",
+      "owner": "",
+      "due": "",
+      "note": ""
+    },
+    {
+      "status": "待补",
+      "ref": "",
+      "date": "",
+      "owner": "",
+      "due": "",
+      "note": ""
+    }
+  ],
+  "handover": {
+    "recipient": "",
+    "restriction": "",
+    "retention": "",
+    "disposal": "",
+    "deviation": "",
+    "negative": "",
+    "code": "",
+    "open": "",
+    "access": "",
+    "receipt": "",
+    "choice": "尚未决定",
+    "review": ""
+  },
+  "source": null,
+  "history": []
+}

@@ -1,0 +1,44 @@
+test_both (test_bank.Tests.test_both) ... ok
+test_conflict (test_bank.Tests.test_conflict) ... ok
+test_covered (test_bank.Tests.test_covered) ... ok
+test_date (test_bank.Tests.test_date) ... ok
+test_delta (test_bank.Tests.test_delta) ... ok
+test_duplicate (test_bank.Tests.test_duplicate) ... ok
+test_expiry (test_bank.Tests.test_expiry) ... ok
+test_extra (test_bank.Tests.test_extra) ... ok
+test_held (test_bank.Tests.test_held) ... ok
+test_human (test_bank.Tests.test_human) ... ok
+test_negative (test_bank.Tests.test_negative) ... ok
+test_never_authorize (test_bank.Tests.test_never_authorize) ... ok
+test_new (test_bank.Tests.test_new) ... ok
+test_new_stock (test_bank.Tests.test_new_stock) ... ok
+test_none (test_bank.Tests.test_none) ... ok
+test_none_stock (test_bank.Tests.test_none_stock) ... ok
+test_pending (test_bank.Tests.test_pending) ... ok
+test_save (test_bank.Tests.test_save) ... ok
+test_version (test_bank.Tests.test_version) ... ok
+test_withdrawn (test_bank.Tests.test_withdrawn) ... ok
+test_accept (test_team.Team.test_accept) ... ok
+test_block_pending (test_team.Team.test_block_pending) ... ok
+test_context (test_team.Team.test_context) ... ok
+test_count (test_team.Team.test_count) ... ok
+test_import (test_team.Team.test_import) ... ok
+test_keep_date (test_team.Team.test_keep_date) ... ok
+test_late (test_team.Team.test_late) ... ok
+test_mismatch (test_team.Team.test_mismatch) ... ok
+test_need_proof (test_team.Team.test_need_proof) ... ok
+test_no_resolve (test_team.Team.test_no_resolve) ... ok
+test_no_roll (test_team.Team.test_no_roll) ... ok
+test_no_self_review (test_team.Team.test_no_self_review) ... ok
+test_pending (test_team.Team.test_pending) ... ok
+test_private (test_team.Team.test_private) ... ok
+test_remains (test_team.Team.test_remains) ... ok
+test_role (test_team.Team.test_role) ... ok
+test_today (test_team.Team.test_today) ... ok
+test_unplanned (test_team.Team.test_unplanned) ... ok
+test_wrong_person (test_team.Team.test_wrong_person) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 0.009s
+
+OK

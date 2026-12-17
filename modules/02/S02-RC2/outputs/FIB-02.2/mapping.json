@@ -1,0 +1,183 @@
+[
+  {
+    "item": {
+      "field": "baseline_day",
+      "group": "基线资格与时间",
+      "mode": "核录",
+      "prompt": "按拟定方案，哪一天作为本次观察起点？",
+      "hint": "按访视记录核对，时间零点的具体定义仍需研究者确认。"
+    },
+    "definition": {
+      "field": "baseline_day",
+      "label": "观察起点",
+      "role": "时间轴",
+      "when": "入组",
+      "source": "访视表",
+      "unit": "日",
+      "kind": "date",
+      "rule": "YYYY-MM-DD",
+      "missing": "UNK",
+      "status": "候选",
+      "basis": "U3 具体定义待定",
+      "owner": "协调员"
+    }
+  },
+  {
+    "item": {
+      "field": "age_years",
+      "group": "基线资格与时间",
+      "mode": "核录",
+      "prompt": "观察起点时的实足年龄是多少？",
+      "hint": "填写已满周岁，成年界值待核。无需记录出生日期。",
+      "integer": true
+    },
+    "definition": {
+      "field": "age_years",
+      "label": "基线年龄",
+      "role": "资格核查",
+      "when": "基线",
+      "source": "年龄记录",
+      "unit": "年",
+      "kind": "number",
+      "rule": "0:*",
+      "missing": "UNK|REF",
+      "status": "候选",
+      "basis": "U1 年龄界值待定",
+      "owner": "协调员"
+    }
+  },
+  {
+    "item": {
+      "field": "prior_dm",
+      "group": "基线资格与时间",
+      "mode": "核录",
+      "prompt": "根据既定判定资料，基线时是否已有糖尿病？",
+      "options": {
+        "YES": "已患",
+        "NO": "未患",
+        "PENDING": "待判定"
+      },
+      "hint": "由授权人员核实。待判定或未知不能归为未患，系统不排除任何人。"
+    },
+    "definition": {
+      "field": "prior_dm",
+      "label": "基线糖尿病状态",
+      "role": "资格核查",
+      "when": "基线",
+      "source": "判定记录",
+      "unit": "分类",
+      "kind": "enum",
+      "rule": "YES|NO|PENDING",
+      "missing": "UNK",
+      "status": "待核",
+      "basis": "U3 判定规则未定",
+      "owner": "研究负责人"
+    }
+  },
+  {
+    "item": {
+      "field": "diet_tool",
+      "group": "膳食测量",
+      "mode": "核录",
+      "prompt": "本次基线调查采用哪种膳食评估工具？",
+      "options": {
+        "FFQ": "食物频率问卷",
+        "RECALL": "24 小时回顾",
+        "BOTH": "两者兼用",
+        "OTHER": "其他"
+      },
+      "hint": "工具尚未选定。其他方式需在方案中另行说明，不能直接套用换算规则。"
+    },
+    "definition": {
+      "field": "diet_tool",
+      "label": "膳食工具类别",
+      "role": "测量追溯",
+      "when": "基线",
+      "source": "问卷信息",
+      "unit": "分类",
+      "kind": "enum",
+      "rule": "FFQ|RECALL|BOTH|OTHER",
+      "missing": "UNK",
+      "status": "待核",
+      "basis": "NCI 方法待选",
+      "owner": "营养研究员"
+    }
+  },
+  {
+    "item": {
+      "field": "diet_days",
+      "group": "膳食测量",
+      "mode": "核录",
+      "prompt": "本次共有多少个有效的膳食回顾日？",
+      "show": [
+        "diet_tool",
+        [
+          "RECALL",
+          "BOTH"
+        ]
+      ],
+      "hint": "只计有效日。确认为零时记录 0，未测时记录 NM。",
+      "integer": true
+    },
+    "definition": {
+      "field": "diet_days",
+      "label": "有效回顾日数",
+      "role": "条件字段",
+      "when": "基线",
+      "source": "重复回顾汇总",
+      "unit": "日",
+      "kind": "number",
+      "rule": "0:*",
+      "missing": "UNK|NM",
+      "status": "候选",
+      "basis": "采用回顾法时适用",
+      "owner": "营养研究员"
+    }
+  },
+  {
+    "item": {
+      "field": "fiber_day",
+      "group": "研究者派生指标",
+      "mode": "派生",
+      "prompt": "每日总膳食纤维摄入量",
+      "hint": "按已核实的饮食记录、份量及食物成分表换算。保留原始连续值，每 5 克只用于解释。"
+    },
+    "definition": {
+      "field": "fiber_day",
+      "label": "每日总膳食纤维摄入",
+      "role": "主要暴露",
+      "when": "基线",
+      "source": "饮食调查换算",
+      "unit": "g/day",
+      "kind": "number",
+      "rule": "0:*",
+      "missing": "UNK|REF|NM",
+      "status": "候选",
+      "basis": "U2 保留连续值而非5克分箱",
+      "owner": "营养研究员"
+    }
+  },
+  {
+    "item": {
+      "field": "energy_day",
+      "group": "研究者派生指标",
+      "mode": "派生",
+      "prompt": "每日总能量摄入量",
+      "hint": "仅为候选调整变量，须另行论证。记录能量换算依据，禁止混用千焦和千卡。"
+    },
+    "definition": {
+      "field": "energy_day",
+      "label": "日总能量摄入",
+      "role": "调整候选",
+      "when": "基线",
+      "source": "膳食资料换算",
+      "unit": "kcal/day",
+      "kind": "number",
+      "rule": "0:*",
+      "missing": "UNK|REF|NM",
+      "status": "候选",
+      "basis": "需结合研究目的论证",
+      "owner": "统计师"
+    }
+  }
+]

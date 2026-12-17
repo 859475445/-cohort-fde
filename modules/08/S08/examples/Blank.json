@@ -1,0 +1,55 @@
+{
+  "format": "FDE08-RC1",
+  "demo": false,
+  "origin": null,
+  "groups": [],
+  "lots": [],
+  "history": [],
+  "base": {
+    "project": "",
+    "version": "",
+    "asof": "",
+    "question": "",
+    "path": "暂缓判断",
+    "why": "",
+    "source": "",
+    "rights": "",
+    "limitations": ""
+  },
+  "design": {
+    "target": "",
+    "strategy": "待讨论",
+    "frame": "",
+    "stats": "",
+    "stock": "",
+    "axis": ""
+  },
+  "cost": {
+    "currency": "",
+    "unit": "",
+    "fixed": "",
+    "other": "",
+    "budget": "",
+    "quote": ""
+  },
+  "quality": {
+    "blind": "",
+    "criteria": "",
+    "returns": "",
+    "partner": "待确认"
+  },
+  "vendor": {
+    "agreement": "",
+    "transfer": "",
+    "contact": ""
+  },
+  "review": {
+    "conflict": "",
+    "owner": "",
+    "due": "",
+    "platform": "",
+    "statistician": "",
+    "choice": "尚未决定",
+    "reason": ""
+  }
+}

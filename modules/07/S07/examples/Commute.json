@@ -1,0 +1,145 @@
+{
+  "format": "FDE07-RC2",
+  "docs": [],
+  "tracking": {
+    "01": {
+      "owner": "",
+      "due": "",
+      "record": ""
+    },
+    "02": {
+      "owner": "",
+      "due": "",
+      "record": ""
+    },
+    "02Q": {
+      "owner": "",
+      "due": "",
+      "record": ""
+    },
+    "03": {
+      "owner": "",
+      "due": "",
+      "record": ""
+    },
+    "04": {
+      "owner": "",
+      "due": "",
+      "record": ""
+    },
+    "05": {
+      "owner": "",
+      "due": "",
+      "record": ""
+    },
+    "06": {
+      "owner": "",
+      "due": "",
+      "record": ""
+    }
+  },
+  "demo": true,
+  "h": {
+    "open": "已人工核对无未决项",
+    "trace": "SIM-UP-V1 项目组",
+    "project": "COMMUTE-DEMO",
+    "version": "V1",
+    "asof": "2026-12-17",
+    "purpose": "正式分析准备",
+    "material": "仅使用已有数据",
+    "question": "通勤方式与一年内首次离职有何关联？",
+    "up": "虚构清单 SIM-01 至 SIM-06 V1，仅测试登记流程。"
+  },
+  "rows": [
+    {
+      "state": "已有依据",
+      "ref": "SIM-1 V1 §2",
+      "issued": "2026-11-01",
+      "until": "2027-01-31",
+      "scope": "V1",
+      "fact": "虚构用途与同意范围一致",
+      "gap": "",
+      "action": "",
+      "owner": "伦理组",
+      "due": "",
+      "review": "模拟复核组 SIM-R0",
+      "when": "2026-12-05"
+    },
+    {
+      "state": "不适用（仅数据）",
+      "ref": "SIM-2 V1 §2",
+      "issued": "2026-11-01",
+      "until": "2027-01-31",
+      "scope": "V1",
+      "fact": "仅使用汇总记录，无实物用途",
+      "gap": "",
+      "action": "",
+      "owner": "样本组",
+      "due": "",
+      "review": "模拟复核组 SIM-R1",
+      "when": "2026-12-05"
+    },
+    {
+      "state": "已有依据",
+      "ref": "SIM-3 V1 §2",
+      "issued": "2026-11-01",
+      "until": "2027-01-31",
+      "scope": "V1",
+      "fact": "调岗与离职已按规则区分，模拟复测已记录",
+      "gap": "",
+      "action": "",
+      "owner": "数据组",
+      "due": "",
+      "review": "模拟复核组 SIM-R2",
+      "when": "2026-12-05"
+    },
+    {
+      "state": "已有依据",
+      "ref": "SIM-4 V1 §2",
+      "issued": "2026-11-01",
+      "until": "2027-01-31",
+      "scope": "V1",
+      "fact": "虚构精度工作单已核对目标与分母",
+      "gap": "",
+      "action": "",
+      "owner": "效能组",
+      "due": "",
+      "review": "模拟复核组 SIM-R3",
+      "when": "2026-12-05"
+    },
+    {
+      "state": "已有依据",
+      "ref": "SIM-5 V1 §2",
+      "issued": "2026-11-01",
+      "until": "2027-01-31",
+      "scope": "V1",
+      "fact": "模拟分项资源覆盖复核工作",
+      "gap": "",
+      "action": "",
+      "owner": "预算组",
+      "due": "",
+      "review": "模拟复核组 SIM-R4",
+      "when": "2026-12-05"
+    },
+    {
+      "state": "已有依据",
+      "ref": "SIM-6 V1 §2",
+      "issued": "2026-11-01",
+      "until": "2027-01-31",
+      "scope": "V1",
+      "fact": "模拟访问范围、异常升级与退出规则已登记",
+      "gap": "",
+      "action": "",
+      "owner": "安全组",
+      "due": "",
+      "review": "模拟复核组 SIM-R5",
+      "when": "2026-12-05"
+    }
+  ],
+  "o": {
+    "choice": "尚未决定",
+    "why": "",
+    "pi": ""
+  },
+  "hist": []
+}

@@ -1,0 +1,161 @@
+{
+  "format": "FDE10-RC1",
+  "demo": true,
+  "project": {
+    "id": "COST-DEMO",
+    "version": "V1",
+    "release": "D001",
+    "date": "2026-12-17",
+    "question": "模拟预算差异复核",
+    "purpose": "内部复核",
+    "currency": "CNY",
+    "budget": "30000",
+    "basis": "SIM-BUD V1 2026-12-17"
+  },
+  "costs": [
+    {
+      "name": "随访",
+      "limit": "12000",
+      "paid": "9000",
+      "commit": "1500",
+      "ref": "SIM-C0",
+      "owner": "经费组",
+      "due": "2026-12-20",
+      "note": ""
+    },
+    {
+      "name": "数据复核",
+      "limit": "10000",
+      "paid": "10200",
+      "commit": "800",
+      "ref": "SIM-C1",
+      "owner": "经费组",
+      "due": "2026-12-20",
+      "note": ""
+    },
+    {
+      "name": "归档",
+      "limit": "8000",
+      "paid": "8000",
+      "commit": "1800",
+      "ref": "SIM-C2",
+      "owner": "经费组",
+      "due": "2026-12-20",
+      "note": ""
+    }
+  ],
+  "items": [
+    {
+      "status": "待补",
+      "ref": "",
+      "date": "",
+      "owner": "",
+      "due": "",
+      "note": ""
+    },
+    {
+      "status": "待补",
+      "ref": "",
+      "date": "",
+      "owner": "",
+      "due": "",
+      "note": ""
+    },
+    {
+      "status": "待补",
+      "ref": "",
+      "date": "",
+      "owner": "",
+      "due": "",
+      "note": ""
+    },
+    {
+      "status": "待补",
+      "ref": "",
+      "date": "",
+      "owner": "",
+      "due": "",
+      "note": ""
+    },
+    {
+      "status": "待补",
+      "ref": "",
+      "date": "",
+      "owner": "",
+      "due": "",
+      "note": ""
+    },
+    {
+      "status": "待补",
+      "ref": "",
+      "date": "",
+      "owner": "",
+      "due": "",
+      "note": ""
+    },
+    {
+      "status": "待补",
+      "ref": "",
+      "date": "",
+      "owner": "",
+      "due": "",
+      "note": ""
+    },
+    {
+      "status": "待补",
+      "ref": "",
+      "date": "",
+      "owner": "",
+      "due": "",
+      "note": ""
+    },
+    {
+      "status": "待补",
+      "ref": "",
+      "date": "",
+      "owner": "",
+      "due": "",
+      "note": ""
+    },
+    {
+      "status": "待补",
+      "ref": "",
+      "date": "",
+      "owner": "",
+      "due": "",
+      "note": ""
+    },
+    {
+      "status": "待补",
+      "ref": "",
+      "date": "",
+      "owner": "",
+      "due": "",
+      "note": ""
+    },
+    {
+      "status": "待补",
+      "ref": "",
+      "date": "",
+      "owner": "",
+      "due": "",
+      "note": ""
+    }
+  ],
+  "handover": {
+    "recipient": "",
+    "restriction": "",
+    "retention": "",
+    "disposal": "",
+    "deviation": "",
+    "negative": "",
+    "code": "",
+    "open": "",
+    "access": "",
+    "receipt": "",
+    "choice": "尚未决定",
+    "review": ""
+  },
+  "source": null,
+  "history": []
+}

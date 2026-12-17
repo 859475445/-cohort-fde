@@ -1,0 +1,17 @@
+logit adjusted PASS
+logit g0 PASS
+logit g1 PASS
+logit crude PASS
+logit trimmed PASS
+logit interaction PASS
+logit spline PASS
+logit PASS 5 forest intervals, 2 likelihood-ratio tests, 61 pointwise spline intervals
+PASS marginal risks and RD/RR confidence intervals
+cox adjusted PASS
+cox g0 PASS
+cox g1 PASS
+cox crude PASS
+cox trimmed PASS
+cox interaction PASS
+cox spline PASS
+cox PASS 5 forest intervals, 2 likelihood-ratio tests, 61 pointwise spline intervals

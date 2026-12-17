@@ -1,0 +1,220 @@
+{
+  "project": "REGISTRY",
+  "version": "V1",
+  "asof": "2026-12-17",
+  "roles": {
+    "伦理联络人": [
+      "ETH-A",
+      "ETH-B",
+      "ETH-R"
+    ],
+    "合作管理部门": [
+      "EXT-A",
+      "EXT-B",
+      "EXT-R"
+    ],
+    "样本库负责人": [
+      "BANK-A",
+      "BANK-B",
+      "BANK-R"
+    ]
+  },
+  "tasks": {
+    "QC-01": {
+      "role": "伦理联络人",
+      "owner": "ETH-A",
+      "title": "同意范围与二次利用 · 方案版本不一致",
+      "stage": "待处理",
+      "due": "2026-12-18",
+      "ref": null,
+      "timing": "剩余 1 天"
+    },
+    "QC-02": {
+      "role": "伦理联络人",
+      "owner": "ETH-A",
+      "title": "撤回及已分发材料处置 · 有撤回记录，关联范围待查",
+      "stage": "待处理",
+      "due": "2026-12-19",
+      "ref": null,
+      "timing": "剩余 2 天"
+    },
+    "QC-03": {
+      "role": "合作管理部门",
+      "owner": "EXT-A",
+      "title": "接收方与共享边界 · 已过登记的复核日",
+      "stage": "待处理",
+      "due": "2026-12-20",
+      "ref": null,
+      "timing": "剩余 3 天"
+    },
+    "QC-04": {
+      "role": "样本库负责人",
+      "owner": "BANK-A",
+      "title": "POOL-A · 实盘减账面为 -3，核查期间流水和盘点口径",
+      "stage": "待处理",
+      "due": "2026-12-21",
+      "ref": null,
+      "timing": "剩余 4 天"
+    },
+    "QC-05": {
+      "role": "样本库负责人",
+      "owner": "BANK-B",
+      "title": "POOL-A · 存在限制记录，须在受控系统逐项复核",
+      "stage": "待处理",
+      "due": "2026-12-22",
+      "ref": null,
+      "timing": "剩余 5 天"
+    },
+    "QC-06": {
+      "role": "伦理联络人",
+      "owner": "ETH-A",
+      "title": "POOL-A · 登记用途未覆盖 EXT",
+      "stage": "待处理",
+      "due": "2026-12-23",
+      "ref": null,
+      "timing": "剩余 6 天"
+    },
+    "EX-01": {
+      "title": "交接清单版本号缺失",
+      "role": "合作管理部门",
+      "owner": "EXT-A",
+      "stage": "已登记复核",
+      "due": "2026-12-20",
+      "ref": "LOG-11",
+      "review": "LOG-12",
+      "timing": "已登记"
+    }
+  },
+  "pending": {
+    "QC-04": {
+      "sender": "BANK-A",
+      "to": "BANK-B",
+      "ref": "LOG-07",
+      "date": "2026-12-17"
+    }
+  },
+  "schedules": {
+    "POOL-A": {
+      "group": "POOL-A",
+      "last": "2026-11-15",
+      "interval": 30,
+      "lead": 7,
+      "role": "样本库负责人",
+      "due": "2026-12-15",
+      "status": "逾期 2 天"
+    },
+    "POOL-B": {
+      "group": "POOL-B",
+      "last": "2026-11-22",
+      "interval": 30,
+      "lead": 7,
+      "role": "样本库负责人",
+      "due": "2026-12-22",
+      "status": "临近 · 剩余 5 天"
+    }
+  },
+  "unscheduled": [],
+  "authorization": "NOT_EVALUATED",
+  "hashes": {
+    "audit": "d043ba97e71adcb199036545e31cfb1a5c1fa41cbd8ad6bed71e3f9d512b77e7",
+    "plan": "6c048c0955ef1bb5a932131ab3290704220020f4c691130cd515eadee580feb9",
+    "events": "ed83d335e35cb8e3262b0e43745fa7a4b3766cc3a3fe348ac4cc15fe77f9028f"
+  },
+  "events": [
+    {
+      "op": "assign",
+      "key": "QC-01",
+      "actor": "ETH-A",
+      "ref": "LOG-01",
+      "date": "2026-12-17",
+      "due": "2026-12-18"
+    },
+    {
+      "op": "assign",
+      "key": "QC-02",
+      "actor": "ETH-A",
+      "ref": "LOG-02",
+      "date": "2026-12-17",
+      "due": "2026-12-19"
+    },
+    {
+      "op": "assign",
+      "key": "QC-03",
+      "actor": "EXT-A",
+      "ref": "LOG-03",
+      "date": "2026-12-17",
+      "due": "2026-12-20"
+    },
+    {
+      "op": "assign",
+      "key": "QC-04",
+      "actor": "BANK-A",
+      "ref": "LOG-04",
+      "date": "2026-12-17",
+      "due": "2026-12-21"
+    },
+    {
+      "op": "assign",
+      "key": "QC-05",
+      "actor": "BANK-A",
+      "ref": "LOG-05",
+      "date": "2026-12-17",
+      "due": "2026-12-22"
+    },
+    {
+      "op": "assign",
+      "key": "QC-06",
+      "actor": "ETH-A",
+      "ref": "LOG-06",
+      "date": "2026-12-17",
+      "due": "2026-12-23"
+    },
+    {
+      "op": "handover",
+      "key": "QC-04",
+      "actor": "BANK-A",
+      "ref": "LOG-07",
+      "date": "2026-12-17",
+      "to": "BANK-B"
+    },
+    {
+      "op": "handover",
+      "key": "QC-05",
+      "actor": "BANK-A",
+      "ref": "LOG-08",
+      "date": "2026-12-17",
+      "to": "BANK-B"
+    },
+    {
+      "op": "accept",
+      "key": "QC-05",
+      "actor": "BANK-B",
+      "ref": "LOG-09",
+      "date": "2026-12-17"
+    },
+    {
+      "op": "new",
+      "key": "EX-01",
+      "actor": "EXT-A",
+      "ref": "LOG-10",
+      "date": "2026-12-17",
+      "role": "合作管理部门",
+      "title": "交接清单版本号缺失",
+      "due": "2026-12-20"
+    },
+    {
+      "op": "resolve",
+      "key": "EX-01",
+      "actor": "EXT-A",
+      "ref": "LOG-11",
+      "date": "2026-12-17"
+    },
+    {
+      "op": "review",
+      "key": "EX-01",
+      "actor": "EXT-R",
+      "ref": "LOG-12",
+      "date": "2026-12-17"
+    }
+  ]
+}

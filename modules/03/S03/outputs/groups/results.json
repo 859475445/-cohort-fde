@@ -1,0 +1,35 @@
+{
+  "version": "03-RC1",
+  "mode": "simulation",
+  "results": [
+    {
+      "name": "等组",
+      "method": "groups",
+      "params": {
+        "alpha": 0.05,
+        "power": 0.8,
+        "capacity": 1500,
+        "p0": 0.1,
+        "p1": 0.15,
+        "loss": 0.1
+      },
+      "sources": {
+        "alpha": "模拟假设 · 等组",
+        "power": "模拟假设 · 等组",
+        "capacity": "模拟假设 · 等组",
+        "p0": "模拟假设 · 等组",
+        "p1": "模拟假设 · 等组",
+        "loss": "模拟假设 · 等组"
+      },
+      "result": {
+        "每组可分析": 686,
+        "招募人数": 1526,
+        "容量下效能": 0.793847941564041,
+        "容量差额": -26
+      }
+    }
+  ],
+  "hashes": {
+    "config": "4ac9d6f5d5d426a36fd9e53de23b87b5619d5118c1b25ca6e53a30db2f8226ae"
+  }
+}

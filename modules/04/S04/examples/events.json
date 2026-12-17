@@ -1,0 +1,101 @@
+{
+  "audit_hash": "d043ba97e71adcb199036545e31cfb1a5c1fa41cbd8ad6bed71e3f9d512b77e7",
+  "plan_hash": "6c048c0955ef1bb5a932131ab3290704220020f4c691130cd515eadee580feb9",
+  "events": [
+    {
+      "op": "assign",
+      "key": "QC-01",
+      "actor": "ETH-A",
+      "ref": "LOG-01",
+      "date": "2026-12-17",
+      "due": "2026-12-18"
+    },
+    {
+      "op": "assign",
+      "key": "QC-02",
+      "actor": "ETH-A",
+      "ref": "LOG-02",
+      "date": "2026-12-17",
+      "due": "2026-12-19"
+    },
+    {
+      "op": "assign",
+      "key": "QC-03",
+      "actor": "EXT-A",
+      "ref": "LOG-03",
+      "date": "2026-12-17",
+      "due": "2026-12-20"
+    },
+    {
+      "op": "assign",
+      "key": "QC-04",
+      "actor": "BANK-A",
+      "ref": "LOG-04",
+      "date": "2026-12-17",
+      "due": "2026-12-21"
+    },
+    {
+      "op": "assign",
+      "key": "QC-05",
+      "actor": "BANK-A",
+      "ref": "LOG-05",
+      "date": "2026-12-17",
+      "due": "2026-12-22"
+    },
+    {
+      "op": "assign",
+      "key": "QC-06",
+      "actor": "ETH-A",
+      "ref": "LOG-06",
+      "date": "2026-12-17",
+      "due": "2026-12-23"
+    },
+    {
+      "op": "handover",
+      "key": "QC-04",
+      "actor": "BANK-A",
+      "ref": "LOG-07",
+      "date": "2026-12-17",
+      "to": "BANK-B"
+    },
+    {
+      "op": "handover",
+      "key": "QC-05",
+      "actor": "BANK-A",
+      "ref": "LOG-08",
+      "date": "2026-12-17",
+      "to": "BANK-B"
+    },
+    {
+      "op": "accept",
+      "key": "QC-05",
+      "actor": "BANK-B",
+      "ref": "LOG-09",
+      "date": "2026-12-17"
+    },
+    {
+      "op": "new",
+      "key": "EX-01",
+      "actor": "EXT-A",
+      "ref": "LOG-10",
+      "date": "2026-12-17",
+      "role": "合作管理部门",
+      "title": "交接清单版本号缺失",
+      "due": "2026-12-20"
+    },
+    {
+      "op": "resolve",
+      "key": "EX-01",
+      "actor": "EXT-A",
+      "ref": "LOG-11",
+      "date": "2026-12-17"
+    },
+    {
+      "op": "review",
+      "key": "EX-01",
+      "actor": "EXT-R",
+      "ref": "LOG-12",
+      "date": "2026-12-17"
+    }
+  ]
+}

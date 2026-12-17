@@ -1,0 +1,151 @@
+[
+  {
+    "item": {
+      "field": "row_key",
+      "group": "核录",
+      "mode": "核录",
+      "prompt": "模拟行键",
+      "hint": "仅 SIM 加数字，不填真实编号。"
+    },
+    "definition": {
+      "field": "row_key",
+      "label": "虚构基线键",
+      "role": "核重",
+      "when": "基线",
+      "source": "演练",
+      "unit": "代码",
+      "kind": "key",
+      "rule": "synthetic",
+      "missing": "UNK",
+      "status": "模拟",
+      "basis": "演练字典1",
+      "owner": "数据管理员"
+    }
+  },
+  {
+    "item": {
+      "field": "start_day",
+      "group": "核录",
+      "mode": "核录",
+      "prompt": "观察起点",
+      "hint": "按演练访视记录填写。"
+    },
+    "definition": {
+      "field": "start_day",
+      "label": "观察起点",
+      "role": "时间轴",
+      "when": "基线",
+      "source": "演练",
+      "unit": "日",
+      "kind": "date",
+      "rule": "YYYY-MM-DD",
+      "missing": "UNK",
+      "status": "模拟",
+      "basis": "演练字典1",
+      "owner": "协调员"
+    }
+  },
+  {
+    "item": {
+      "field": "survey_day",
+      "group": "核录",
+      "mode": "核录",
+      "prompt": "问卷日期",
+      "hint": "按模拟记录填写。"
+    },
+    "definition": {
+      "field": "survey_day",
+      "label": "问卷完成日",
+      "role": "测量",
+      "when": "基线",
+      "source": "演练",
+      "unit": "日",
+      "kind": "date",
+      "rule": "YYYY-MM-DD",
+      "missing": "UNK",
+      "status": "模拟",
+      "basis": "演练字典1",
+      "owner": "协调员"
+    }
+  },
+  {
+    "item": {
+      "field": "travel",
+      "group": "通勤",
+      "mode": "询问",
+      "prompt": "平时去工作地点最主要的通勤方式是哪一种？",
+      "options": {
+        "WALK": "步行",
+        "CAR": "小汽车",
+        "BUS": "公交车"
+      },
+      "hint": "三个选项仅用于模拟。"
+    },
+    "definition": {
+      "field": "travel",
+      "label": "通勤方式",
+      "role": "暴露",
+      "when": "基线",
+      "source": "演练",
+      "unit": "分类",
+      "kind": "enum",
+      "rule": "WALK|CAR|BUS",
+      "missing": "REF|UNK",
+      "status": "模拟",
+      "basis": "演练字典1",
+      "owner": "协调员"
+    }
+  },
+  {
+    "item": {
+      "field": "minutes",
+      "group": "通勤",
+      "mode": "询问",
+      "prompt": "通常单程需要多少分钟？",
+      "hint": "填写分钟数。"
+    },
+    "definition": {
+      "field": "minutes",
+      "label": "单程用时",
+      "role": "暴露",
+      "when": "基线",
+      "source": "演练",
+      "unit": "min",
+      "kind": "number",
+      "rule": "0:*",
+      "missing": "UNK|REF",
+      "status": "模拟",
+      "basis": "演练字典1",
+      "owner": "协调员"
+    }
+  },
+  {
+    "item": {
+      "field": "activity",
+      "group": "通勤",
+      "mode": "询问",
+      "prompt": "这段通勤中步行活动共多少分钟？",
+      "hint": "只有步行为主要方式时才询问。",
+      "show": [
+        "travel",
+        [
+          "WALK"
+        ]
+      ]
+    },
+    "definition": {
+      "field": "activity",
+      "label": "活动时间",
+      "role": "候选",
+      "when": "基线",
+      "source": "演练",
+      "unit": "min",
+      "kind": "number",
+      "rule": "0:*",
+      "missing": "UNK|REF",
+      "status": "模拟",
+      "basis": "演练字典1",
+      "owner": "协调员"
+    }
+  }
+]

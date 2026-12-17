@@ -1,0 +1,9 @@
+<section id="lab"><h2>模型演练　·　仅使用内置虚构队列</h2>
+<aside>1,200 名虚构成年人，完整观察三年。连续暴露 X 为虚构摄入量，Z 为连续协变量，G 为二元分组。演练独立于下方项目，不读取个人数据，结果不会写入研究计划。</aside>
+<div class="grid"><label>希望比较什么？<select id="family"><option value="logit">Logistic · 三年优势比 OR 与标准化风险</option><option value="cox">Cox · 瞬时风险比 HR</option></select></label><label>样条参考摄入量（10–35 的整数）<input id="reference" type="number" value="20" min="10" max="35" step="1"></label></div>
+<button id="fit" class="main">拟合模型并生成图表</button>
+<details><summary>为什么两种模型、两张图的比值可能不同？</summary>
+<p>Logistic 使用三年末的事件状态，OR 衡量优势之比。Cox 使用事件时间和风险集。样条允许不同起点的 5 克差异具有不同关联，线性模型则用单一斜率概括。改变参考值只改变样条对比。</p>
+<p>全体模型调整 Z 和 G，分组模型在组内调整 Z。交互检验比较有无 X × G 的线性模型。非线性检验比较限制性立方样条与线性模型。敏感性分析包括去除调整项、限制在 11.5 至 38.5 克/日。不同人群和调整集的估计目标可能变化。</p></details>
+<pre id="findings" aria-live="polite"></pre><div id="graph"></div>
+<div id="downloads" hidden><button id="svg">下载矢量图 SVG</button><button id="csv">下载曲线 CSV</button><button id="results">下载演练结果 TXT</button></div></section>

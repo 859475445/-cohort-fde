@@ -1,0 +1,103 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>队列试运行 · Cohort FDE 05</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#183445;font:16px/1.65 system-ui,"Microsoft Yahei",sans-serif}
+header{background:#123545;color:white;padding:30px 6vw}main,header>div{max-width:1040px;margin:auto}main{padding:18px}
+h1{font-size:32px;margin:12px 0}h2{font-size:21px;margin:0 0 10px}small,aside{color:#506979;font-size:14px}
+header small{letter-spacing:2px;color:#9ee1cc}section{padding:22px;background:white;border-radius:14px;margin:15px 0;border:1px solid #dbe5e3}
+button,input,select,textarea{font:inherit;border:1px solid #bed1ce;border-radius:7px;background:white;color:inherit;padding:9px;max-width:100%}
+button{cursor:pointer;margin:5px 5px 5px 0;color:#006c61;font-weight:bold}button:hover,.primary{background:#00685f;color:white}
+label{display:block;margin:9px 0;font-weight:600}input,select,textarea{display:block;width:100%;font-weight:400}textarea{resize:vertical}b{color:#00685f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:6px 14px}
+aside{padding:12px;background:#eaf5f1;border-radius:8px}article{border-top:1px solid #c7d7d6;padding-top:14px;margin-top:16px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.8 system-ui}.warn{color:#92440e;background:#fff2db}output{display:block;font-weight:bold;margin:8px 0;color:#86430d}
+@media print{header,main>section:not(:last-child),button,small{display:none}section{border:none;padding:0}}
+</style>
+<header><div><small>COHORT FDE　 /　 05 PILOT　 ·　 RC1</small><h1>队列研究试运行</h1>先找出最容易出错的环节，再决定改什么、由谁复核。</div></header>
+<main>
+<aside class="warn">离线填写，仅用虚构情景或获准的非敏感汇总。不要填写身份信息、病历、样本编号或审批原件。关闭或刷新前请导出工作单。</aside>
+<section><h2><b>01　</b>你想验证哪一步？</h2>
+<button onclick="loadCase(1)">膳食纤维 · 虚构演练</button><button onclick="loadCase(2)">通勤队列 · 虚构演练</button><button onclick="loadCase(0)">新建空白方案</button>
+<label>研究问题与担忧<textarea id="question" placeholder="用自己的话写下研究方向和最担心的流程"></textarea></label>
+<div class="grid"><label>项目代号与方案版本<input id="project" placeholder="如 STUDY-V1"></label><label>试运行路径<select id="mode"><option>待讨论</option><option>虚构情景走查</option><option>既有记录核查</option><option>前瞻小规模试运行</option><option>已有试运行证据供复核</option></select></label></div>
+<aside id="hint"></aside>
+<label>前序未决项、适用范围与依据索引<textarea id="scope" placeholder="可暂缓。记录哪些来源、窗口、权限或实物需求尚未确认"></textarea></label>
+<div class="grid"><label>依据核对状态<select id="gate"><option>待查</option><option>存在限制或冲突</option><option>已登记机构核对索引</option></select></label><label>项目级索引<input id="ref" placeholder="只填代号"></label></div>
+</section>
+<section><h2><b>02　</b>怎样判断流程有问题？</h2>
+<aside>先写明分母和判据，再录入结果。所有指标按成功比例计算，越高越好。未事先约定的目标只供回顾讨论。分母为零时保留未知。可增加不同环节，分别核对。</aside>
+<div id="metrics"></div><button onclick="add({});update()">＋ 增加一个核查环节</button>
+</section>
+<section><h2><b>03　</b>研究者意见</h2>
+<div class="grid"><label>本轮意见<select id="decision"><option>尚未决定</option><option>继续讨论</option><option>修改并复测</option><option>暂缓相关流程</option><option>确认当前工作单</option></select></label><label>复核角色与日期<input id="review" placeholder="角色代号及日期"></label></div>
+<label>理由、未解决风险与下一步<textarea id="why"></textarea></label>
+<small>确认仅用于记录工作单。系统不会确认伦理、改变研究方案、发起招募或进入下一模块。</small></section>
+<section><h2><b>04　</b>复核工作单</h2><button class="primary" onclick="save()">导出文本工作单</button><button onclick="update();print()">打印 / 保存 PDF</button>
+<pre id="report" aria-live="polite"></pre></section></main>
+<script>
+const el=id=>document.getElementById(id),val=id=>el(id).value.trim(),modes=[
+'先列出缺失的依据。可暂不确定路径，保留问题。',
+'用虚构情景检验字段、分支和交接，成本低。无法判断真实参与率、负担或长期留存。',
+'可检查记录口径与缺漏。先核对使用权限与覆盖范围，缺记录不能直接推断无事件。',
+'可观察实际招募、填表负担和短期随访。需额外人员时间，先由机构核实审查、同意及数据权限。短期结果不能替代长期留存。',
+'列明原试运行的版本、人群和流程变化。相同部分可供复核，改变的环节应单独讨论补测。']
+let example=0,dirty=false
+const fields={name:'指标名称',base:'分母范围与时间窗',success:'分子定义',target:'目标下限（%）',basis:'目标依据与版本',plan:'计划数量与理由',n:'首轮分母',x:'首轮成功数',source:'首轮来源与日期',fix:'问题、整改及回流模块',owner:'责任角色和期限',n2:'复测分母',x2:'复测成功数',proof:'复测依据、版本与日期',audit:'独立复核意见与索引'}
+function add(d){
+ const a=document.createElement('article')
+ a.innerHTML='<div class="grid"></div><label>目标设定时间<select data-k="timing"><option>未说明</option><option>观察前约定</option><option>观察后提出</option></select></label><output></output><button>移除此项</button>'
+ for(let [k,title] of Object.entries(fields)){
+ let l=document.createElement('label'),i=document.createElement('input');l.textContent=title;i.dataset.k=k;i.value=d[k]??'';l.append(i);a.firstChild.append(l)}
+ a.querySelector('select').selectedIndex=d.timing||0
+ a.querySelector('button').onclick=()=>{if(confirm('移除此项及其两轮记录？')){a.remove();dirty=true;update()}}
+ el('metrics').append(a)
+}
+function loadCase(t){
+ if(dirty&&!confirm('打开新方案将替换当前内容。已导出需要保留的工作单吗？'))return
+ example=t;document.querySelectorAll('input,textarea').forEach(i=>i.value='');document.querySelectorAll('select').forEach(i=>i.selectedIndex=0);el('metrics').replaceChildren()
+ if(t){
+ el('project').value=t===1?'FIBER-DEMO-V1':'COMMUTE-DEMO-V1'
+ el('question').value=t===1?'在拟纳入的成年人中，基线每日总膳食纤维摄入量每高 5 克，与随后 3 年内首次发生任何类型糖尿病的风险有何关联？':'通勤方式与一年内首次离职有何关联？'
+ el('scope').value=t===1?'招募来源、基线及首次发病判据、授权和实物需求待查。5 克仅为比较单位。':'人事系统覆盖范围和再入职定义待核。无实物环节。'
+ el('mode').selectedIndex=1
+ let d={base:'本轮全部虚构情景，每个情景计一次',plan:'10 个分支用例，覆盖常规与例外路径，非人数估计',target:'90',basis:'DEMO-V1 教学假设，无通用标准',timing:1,n:10,x:8,source:'SIM-A 2026-12-16',owner:'QC 2026-12-20'}
+ if(t===1){
+ add({...d,name:'膳食回顾期可追溯率',success:'能定位回顾期与基线的关系，并保留克/日原值',fix:'2 例缺回顾期。回到 02 核实表单说明，缺失时补字段。',n2:10,x2:10,proof:'同一组模拟用例 SIM-B 2026-12-17'})
+ add({...d,name:'基线状态分流正确率',success:'按模拟答案区分既往、无病和待核，能定位依据',x:7,fix:'3 例待核误归无病。01 复核判据，02 增设待核分支。'})
+ }else add({...d,name:'离职记录分流正确率',success:'识别首次离职、内部调岗和未覆盖记录',x:9,fix:'内部调岗曾被误记，回到 01 核实事件定义。'})
+ }else add({})
+ dirty=false;update()
+}
+function score(d,n,x,src){
+ if(!n&&!x)return '未录入'
+ if(!n||!x)return '分子或分母缺失，待补'
+ const integer=s=>/^\d+$/.test(s)&&Number.isSafeInteger(+s)
+ if(!integer(n)||!integer(x)||+x>+n)return '计数无效，请核对非负整数及分子范围'
+ if(+n===0)return '分母为零，无法评价'
+ let s=x+'/'+n+'（'+(100*x/n).toFixed(2)+'%）'
+ if(!src||!d.name||!d.base||!d.success)return s+' · 定义或来源待补'
+ if(!/^\d+(\.\d{1,4})?$/.test(d.target)||+d.target>100)return s+' · 目标待核（0–100，最多四位小数）'
+ if(d.timing!=='观察前约定'||!d.basis)return s+' · 仅描述，未记录事先判据及依据'
+ let target=BigInt(Math.round(+d.target*10000))
+ return s+(BigInt(x)*1000000n>=BigInt(n)*target?' · 达到登记目标，仍需复核':' · 低于登记目标，讨论整改')
+}
+function update(){
+ let m=el('mode').selectedIndex;el('hint').textContent=modes[m]
+ let status=el('gate').selectedIndex
+ let lines=['队列试运行工作单  /  05 RC1　'+new Date().toISOString(),example?'虚构教学示例（含修改）':'研究者录入，未经系统核实',val('project')||'版本待填',val('question')||'研究问题待补',val('mode')+'　'+modes[m],val('scope')||'前序事项待核',val('gate')+'　'+val('ref')]
+ if(status===1||m>=2&&(status!==2||!val('ref')))lines.push('暂停涉及真实资料或参与者的相关流程，请交机构核查。')
+ if(!el('metrics').children.length)lines.push('尚无核查指标')
+ Array.from(el('metrics').children).forEach((a,j)=>{
+ let d=Object.fromEntries([...a.querySelectorAll('[data-k]')].map(i=>[i.dataset.k,i.value.trim()]))
+ let s='首轮 '+score(d,d.n,d.x,d.source)+'　复测 '+score(d,d.n2,d.x2,d.proof)
+ if((d.n2||d.x2)&&(!d.fix||!d.owner||!d.source||!d.n||!d.x))s+=' · 整改链待补'
+ a.querySelector('output').textContent=s
+ lines.push('\n'+(j+1)+'　'+(d.name||'未命名')+'　'+d.timing,...Object.keys(fields).slice(1).map(k=>fields[k]+'　'+(d[k]||'未填')),s)
+ })
+ lines.push('\n研究者意见　'+val('decision'),val('review')||'复核角色与日期待填',val('why')||'理由待补','仅比较各项登记目标。比例按原计数判断，小样本不确定性须另评。未核实授权、完成整改或批准启动。')
+ el('report').textContent=lines.join('\n')
+}
+function save(){update();let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([el('report').textContent],{type:'text/plain;charset=utf-8'}));a.download='Pilot-'+Date.now()+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+document.addEventListener('input',()=>{dirty=true;update()});loadCase(0)
+</script></html>

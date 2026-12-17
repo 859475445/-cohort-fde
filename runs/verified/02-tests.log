@@ -1,0 +1,31 @@
+test_cover (test_crf.CRF.test_cover) ... ok
+test_duplicate (test_crf.CRF.test_duplicate) ... ok
+test_integer (test_crf.CRF.test_integer) ... ok
+test_invalid_code (test_crf.CRF.test_invalid_code) ... ok
+test_option (test_crf.CRF.test_option) ... ok
+test_other (test_crf.CRF.test_other) ... ok
+test_output (test_crf.CRF.test_output) ... ok
+test_parent (test_crf.CRF.test_parent) ... ok
+test_reason (test_crf.CRF.test_reason) ... ok
+test_refusal (test_crf.CRF.test_refusal) ... ok
+test_skip (test_crf.CRF.test_skip) ... ok
+test_unexpected (test_crf.CRF.test_unexpected) ... ok
+test_unknown (test_crf.CRF.test_unknown) ... ok
+test_class (test_qc.Test.test_class) ... ok
+test_column (test_qc.Test.test_column) ... ok
+test_denominator (test_qc.Test.test_denominator) ... ok
+test_diff (test_qc.Test.test_diff) ... ok
+test_key (test_qc.Test.test_key) ... ok
+test_na (test_qc.Test.test_na) ... ok
+test_neg (test_qc.Test.test_neg) ... ok
+test_plan (test_qc.Test.test_plan) ... ok
+test_repeat (test_qc.Test.test_repeat) ... ok
+test_scope (test_qc.Test.test_scope) ... ok
+test_time (test_qc.Test.test_time) ... ok
+test_unit (test_qc.Test.test_unit) ... ok
+test_zero (test_qc.Test.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.007s
+
+OK

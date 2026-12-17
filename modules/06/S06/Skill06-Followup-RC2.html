@@ -1,0 +1,322 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>随访工作台 · Cohort FDE 06</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f5;color:#153447;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+header{background:#123348;color:white;padding:32px 5vw}main,header>div{max-width:1080px;margin:auto}main{padding:16px}h1{margin:5px 0;font-size:31px}
+header small{color:#92efd2;letter-spacing:2px}h2{font-size:20px;margin:0 0 12px}section{background:white;margin:14px 0;padding:22px;border:1px solid #d7e2e6;border-radius:16px}
+button,input,select,textarea{background:white;border:1px solid #adc2c7;border-radius:7px;font:inherit;color:inherit;max-width:100%;padding:8px}button{cursor:pointer;font-weight:600;color:#00665e;margin:4px 5px 4px 0}button:hover,.main{background:#00665e;color:white}
+input,select,textarea{display:block;width:100%;margin-top:4px;font-weight:400}textarea{resize:vertical}label{display:block;min-width:0;font-weight:600;margin:6px 0}
+.grid,#cards{display:grid;gap:6px 14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+aside,#cards div{background:#e7f6f2;padding:12px;border-radius:10px;margin:8px 0;font-size:14px}#cards b{display:block;font-size:22px}b{color:#00695f}
+.warn{background:#fff2d9;color:#88400d;white-space:pre-wrap}article{border-top:1px solid #cddddd;margin-top:12px;padding-top:12px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.8 system-ui}small{color:#496776}
+@media print{header,nav,#single> :not(#result),#multi> :not(#mr),button,#cards{display:none}section{border:none;padding:0}}
+[hidden]{display:none!important}#mhead,#agg{display:block}#timeline{overflow-wrap:anywhere}</style></head><body><header><div><small>COHORT FDE　 /　 06 FOLLOW-UP　 ·　 RC2</small><h1>随访工作台</h1>查看随访进度，核对失访口径，记录终点争议。</div></header>
+<main><nav><button id="mb" class="main">多轮管理</button><button id="sb">单轮工作单</button></nav>
+<div id="multi">
+<aside class="warn">仅用虚构或已获准的非敏感汇总。禁止填写个人编号、姓名、联系方式、病历和可识别小组。离线工作，两个页面分别保存。</aside>
+<button id="demoM">载入滚动入组示例</button><button id="newM">新建项目</button><button id="readM">恢复多轮快照</button><input id="mf" type="file" accept=".json" style="display:none">
+<section><h2><b>01　</b>研究与统计日期</h2><div id="mhead" class="grid"></div><aside>先添加同一基线日的入组批次，再设访视时间。每轮按基线后自然日计算，首尾均含。实际按自然月或个人日期排期时，请先按方案换算并拆批。</aside></section>
+<section><h2><b>02　</b>滚动入组与访视计划</h2><div id="batches"></div><button id="plusB">＋ 入组批次</button><div id="rounds"></div><button id="plusR">＋ 随访轮次</button>
+<aside>每组与每轮交叉生成一个窗口。若要带入单轮结果，先切到「单轮工作单」填写或恢复旧快照，再返回下方选中对应行。系统核对日期，批次归属由你确认。</aside>
+<div id="timeline"></div></section>
+<section><h2><b>03　</b>任务日历</h2><aside>日期来自各批次窗口及已带入的工作单。以统计截止日为准，逾期复核保留在表内。仅作团队内部提醒，不代表参与者联系许可。</aside><div id="agenda"></div><button id="ics">导出未来任务 .ics</button></section>
+<section><h2><b>04　</b>累计失访与原因</h2>
+<aside>请在机构系统跨轮、跨批次去重。分母为截至统计日至少一轮已关窗且曾有该轮随访安排的不同人数。曾失访者每人计一次，后续恢复联系仍保留在曾失访中。仅录入这组人中按同一口径核实的汇总。</aside>
+<div id="agg" class="grid"></div><div id="causes"></div><button id="plusC">＋ 首次失访主因</button><small>每人一个主要原因，证据不足计入未知。拒绝本轮、退出、死亡不得直接作为失访原因。</small>
+<div id="stats"></div></section>
+<section id="mr"><h2>多轮复核工作单</h2><button class="main" id="writeM">保存多轮快照</button><button id="reportM">导出文本</button><button id="printM">打印 / 保存 PDF</button><pre id="mreport"></pre></section></div>
+<div id="single" hidden>
+
+<aside class="warn">离线使用。每份工作单限一个同窗批次和一个访视轮次。只填虚构或获准的非敏感汇总，禁止输入个人资料、逐人编号、原始病历或联系方式。关闭前请保存快照。</aside>
+<button id="fiber">膳食纤维 · 模拟</button><button id="work">通勤队列 · 模拟</button><button id="blank">新建空白</button><button id="restore">恢复本地快照</button><input hidden style="display:none" type="file" id="file" accept=".json">
+<section><h2><b>01　</b>这轮随访想了解什么？</h2><div id="story"></div><div id="plan" class="grid"></div><aside id="tip"></aside><div id="basis"></div></section>
+<section><h2><b>02　</b>本轮计划与实际去向</h2>
+<aside>先固定本轮计划人数，按截止日归入互斥类别。完成后又退出者，本轮计入完成，后续联系限制另在机构系统保留。未完成者如状态重叠，先按方案核清唯一去向。空白表示未知，确实没有请填 0。</aside>
+<div class="grid" id="counts"></div><div id="cards"></div><aside id="flags" class="warn" aria-live="polite"></aside>
+</section>
+<section><h2><b>03　</b>终点争议登记</h2>
+<aside>按争议类型汇总。同一线索只计入一个主要争议批次。记录来源、分歧与待办，个人证据和裁定明细留在机构系统。未完成访视也可能有结局记录。</aside>
+<div id="issues"></div><button id="add">＋ 增加争议批次</button></section>
+<section><h2><b>04　</b>研究者复核</h2><div id="review"></div><small>工作单意见只用于记录。程序不联系参与者，不作诊断，不决定删失日期或后续数据使用。</small></section>
+<section id="result"><h2>本轮工作单</h2><button id="save" class="main">保存可恢复快照</button><button id="export">导出文本</button><button id="print">打印 / 保存 PDF</button><pre id="out"></pre></section>
+</div></main>
+<script id="logic">
+const fields={
+story:{question:'研究问题、目标结局和当前困难',upstream:'前序未决项及其影响'},
+plan:{project:'项目、批次、轮次与版本',mode:['随访方式','待讨论','主动访视','既有记录追踪','混合随访'],start:'窗口开始',end:'窗口结束',asof:'统计截止日',access:['权限核对','待核','存在限制','已登记核查索引'],ref:'适用权限索引'},
+basis:{rule:'完成标准、失访定义与依据版本',lossref:'失访人工复核索引与角色（有失访时填写）',source:'本轮汇总来源与分母依据'},
+counts:{total:'本轮原计划人数',inside:'窗口内完成',outside:'窗外完成（方案认可）',pending:'暂未联系上或资料待回',open:'其他待办或尚未尝试',lost:'人工确认失访',withdraw:'退出研究且未完成',refuse:'仅拒绝本轮且未完成',death:'已知死亡且本轮未完成',other:'其他终止或未完成'},
+review:{owner:'待办责任角色',due:'下次人工核查日期',note:'其他未完成原因、退出范围及后续核查',decision:['研究者意见','尚未决定','继续讨论','退回修订','确认本轮工作单'],sign:'复核角色、日期和理由'}};
+const issueFields={kind:['争议类型','待分类','基线既往或新发','不同来源不一致','事件日期或窗口','证据不足','其他'],qty:'线索数',evidence:'来源类别与依据索引',conflict:'分歧及对结局的影响',owner:'复核角色',due:'处理期限',status:['进度','待核查','复核中','已登记人工结论'],record:'人工结论、理由、日期与索引'};
+const tips=['先确认可用来源与接触权限。留空不视为没有事件。','可补充问卷和体验信息，增加参与负担，未接通不能直接登记失访。','减少打扰，仍需核实授权、系统覆盖和更新延迟。无记录不能直接视为未发生。','可能提高覆盖，同时要处理重复线索、事件日期和来源不一致。'];
+const day=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
+const count=s=>/^\d{1,12}$/.test(s);
+const pct=(x,n)=>x+'/'+n+'（'+(100*x/n).toFixed(2)+'%）';
+const lab=v=>Array.isArray(v)?v[0]:v;
+function assess(d){
+ let flags=[],cards=[],stage='日期待核',lines=[],issues=[];
+ const valid=[d.start,d.end,d.asof].every(day)&&d.start<=d.end;
+ if(valid)stage=d.asof<d.start?'尚未开窗':d.asof<=d.end?'窗口内':'已关窗';
+ else flags.push('核对日期及窗口先后顺序。');
+ if(d.access!=='已登记核查索引'||!d.ref)flags.push('暂停涉及真实接触和资料使用的相关操作，交机构核查。');
+ if(d.upstream)flags.push('前序说明需复核，未自动关闭。');
+ if(+d.withdraw)flags.push('核对退出范围。暂停相关联系，后续使用按机构核查结果处理。');
+ if(+d.refuse)flags.push('尊重本轮拒绝，停止本轮接触。后续安排需核实意愿与权限。');
+ if(+d.death)flags.push('已知死亡单列，停止对已故者的联系。分析处理另议。');
+ if(+d.pending||+d.open)flags.push(stage==='已关窗'?'关窗仍有未决项，交负责人核查，禁止自动转失访。':'待办和未联系上均不自动计失访。');
+ const keys=Object.keys(fields.counts),n=+d.total;
+ let ok=valid&&stage!=='尚未开窗';
+ if(!keys.every(k=>count(d[k]))){ok=false;flags.push('各项需填非负整数，缺项不补零。')}
+ else{
+ let diff=n-keys.slice(1).reduce((a,k)=>a+(+d[k]),0);
+ if(diff){ok=false;flags.push('计划数减各去向合计为 '+diff+'，请核对遗漏或重复。')}
+ if(!n){ok=false;flags.push('分母为零，不计算比例。')}
+ }
+ if(!d.rule||!d.source||!d.project||d.mode==='待讨论'){ok=false;flags.push('请补齐项目批次、随访方式、统计定义及来源。')}
+ if(+d.other&&!d.note)flags.push('请补其他未完成原因。');
+ if(ok){
+ cards.push(['本轮完成占比',pct(+d.inside + +d.outside,n)],['窗内完成占比',pct(d.inside,n)],['未决占比',pct(+d.pending + +d.open,n)]);
+ if(stage==='已关窗'&&(!+d.lost||d.lossref))cards.push(['登记失访占比',pct(d.lost,n)]);
+ else flags.push(stage!=='已关窗'?'窗口未结束，仅展示进度，暂不出失访占比。':'缺少失访人工复核索引，暂不出失访占比。')
+ }
+ if(stage==='尚未开窗')flags.push('尚未进入本轮窗口，不计算进度。');
+ d.issues.forEach((a,i)=>{
+ let msg='仍待核查';
+ let complete=+a.qty>0&&count(a.qty)&&a.evidence&&a.conflict&&a.owner&&day(a.due)&&a.kind!=='待分类';
+ if(!complete)msg='登记信息不全，待核';
+ else if(a.status==='已登记人工结论'&&a.record)msg='已录入人工意见，尚未验证原件';
+ else if(a.status==='已登记人工结论')msg='缺少人工结论与索引，仍待核';
+ else if(day(d.asof)&&a.due<d.asof)msg='已逾期，待复核';
+ if(!msg.startsWith('已录入'))flags.push('争议 '+(i+1)+'　'+msg);
+ issues.push('争议 '+(i+1)+'　'+msg,...Object.entries(issueFields).map(([k,v])=>lab(v)+'　'+(a[k]||'未填')))
+ });
+ if(!d.issues.length)issues.push('未登记争议，不推断为零事件。');
+ if(+d.pending||+d.open){if(!day(d.due)||!d.owner)flags.push('补充待办责任角色及核查日期。');else if(day(d.asof)&&d.due<d.asof)flags.push('待办复核已逾期。')}
+ if(d.decision==='确认本轮工作单'&&!d.sign)flags.push('确认意见缺少复核信息。');
+ lines.push('06 Follow-up RC2（单轮兼容版）　'+(d.demo?'虚构示例（含编辑）':'手工输入，待核实'),'生成时间 '+new Date().toISOString(),stage,...cards.map(a=>a.join('　')),'','复核提示',...flags,'');
+ for(let [g,group] of Object.entries(fields)){
+ if(g==='review')lines.push('',...issues,'');
+ for(let [k,v] of Object.entries(group))lines.push(lab(v)+'　'+(d[k]||'未填'))
+ }
+ lines.push('各比例分母均为本轮原计划人数。仅供流程核对，不推断累计失访、发病风险或删失时间。不得据此自动联系、授权或判定终点。');
+ return {stage,cards,flags,report:lines.join('\n')}
+}
+function empty(group){return Object.fromEntries(Object.entries(group).map(([k,v])=>[k,Array.isArray(v)?v[1]:'']))}
+const flat=Object.assign({},...Object.values(fields));
+function sample(i){
+ let d={...empty(flat),demo:!!i,issues:[],format:'FDE06-RC1'};
+ if(!i)return d;
+ Object.assign(d,{project:'DEMO-W1-V1',start:'2026-11-01',end:'2026-11-30',asof:'2026-12-17',source:'SIM-01 虚构同窗汇总，按开窗前名单固定分母',total:'100',inside:'80',outside:'5',pending:'6',open:'2',lost:'2',withdraw:'2',refuse:'1',death:'1',other:'1',owner:'随访协调组',due:'2026-12-20',note:'其他为迁出。撤回范围仍需核实。',lossref:'SIM-R1 复核组',rule:'模拟规则 V1。核心项齐全计完成，关窗后按事先约定核查可用来源与退出状态，人工记录失访。'});
+ if(i===1){
+ Object.assign(d,{question:'成年人基线每日总膳食纤维摄入量每高 5 克，与随后 3 年内首次发生任何类型糖尿病的风险有何关联？',mode:'混合随访',upstream:'05 的 3 个待核情景未复测。招募来源、事件判据和权限待查。此处独立演示一轮，不设定正式访视频次。'});
+ d.issues.push({...empty(issueFields),kind:'基线既往或新发',qty:'4',evidence:'SIM-E1 自报与记录摘要',conflict:'首次记录可能晚于实际发病，需核基线依据，暂不计为新发。',owner:'结局复核组',due:'2026-12-15'})
+ }else Object.assign(d,{project:'COMMUTE-W1-V1',question:'通勤方式与一年内首次离职有何关联？',upstream:'内部调岗定义仍待核实。',mode:'既有记录追踪',end:'2026-12-31',rule:'模拟规则 V2。规定来源覆盖且记录更新完成计完成。未覆盖先待核，不按空白认定失访。',inside:'70',outside:'0',pending:'20',open:'10',lost:'0',withdraw:'0',refuse:'0',death:'0',other:'0',note:'资料待回涉及更新延迟。',lossref:''});
+ return d
+}
+function validate(d){
+ function check(x,g){return x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===Object.keys(g).length&&Object.entries(g).every(([k,v])=>typeof x[k]==='string'&&x[k].length<=2000&&(!Array.isArray(v)||v.slice(1).includes(x[k])))}
+ if(!d||d.format!=='FDE06-RC1'||typeof d.demo!=='boolean'||!Array.isArray(d.issues)||d.issues.length>100)throw Error();
+ let {format,demo,issues,...data}=d;
+ if(!check(data,flat)||!issues.every(x=>check(x,issueFields))||[d.start,d.end,d.asof,d.due,...issues.map(x=>x.due)].some(x=>x&&!day(x)))throw Error();
+ return d
+}
+const H={code:'项目代号与方案版本',topic:'研究问题与前序未决项',cut:'统计截止日',role:'日历责任角色',limit:'权限边界与人工复核意见'};
+const B={id:'入组批次代号',base:'基线日',size:'批次人数（互不重叠）'};
+const R={id:'轮次代号',offset:'基线后第几天',early:'提前天数',late:'延后天数'};
+const A={date:'去重数据截至日',den:'已到评估期去重人数',ever:'曾失访人数',now:'目前仍失访人数',proof:'去重汇总版本与复核角色',definition:'人工失访标准与分母依据'};
+const C={label:'首次失访主因',num:'去重人数'};
+function build(i=false){
+ let m={type:'FDE06-RC2',demo:i,h:empty(H),b:[],r:[],a:empty(A),c:[],links:[]};
+ if(!i)return m;
+ m.h={code:'DEMO-V1',topic:'膳食纤维与三年新发糖尿病。仅演练两轮，基线分流仍待复测。',cut:'2026-12-17',role:'随访协调组',limit:'虚构演练，未核实真实授权。'};
+ m.b=[{id:'A',base:'2026-08-01',size:'100'},{id:'B',base:'2026-09-01',size:'80'},{id:'C',base:'2026-12-01',size:'60'}];
+ m.r=[{id:'W1',offset:'106',early:'14',late:'15'},{id:'W2',offset:'180',early:'7',late:'7'}];
+ m.a={date:m.h.cut,den:'100',ever:'2',now:'1',proof:'SIM-DEDUP-V1 复核组',definition:'A 批首轮关窗，人工去重。按首次确认累计，其中一人后续恢复，未改原轮次去向。'};
+ m.c=[{label:'原联络途径失效',num:'1'},{label:'原因待核',num:'1'}];
+ m.links=[bind(m,m.b[0],m.r[0],sample(1))];return m
+}
+const md=s=>day(s)&&s>='1900-01-01'&&s<='9900-12-31';
+const shift=(s,k)=>new Date(Date.parse(s)+86400000*k).toISOString().slice(0,10);
+const key=(b,r)=>JSON.stringify([b.id,r.id]);
+function bind(m,b,r,d){return {pair:key(b,r),stamp:JSON.stringify([m.h.code,b,r,m.h.cut]),sheet:JSON.parse(JSON.stringify(d))}}
+function checkM(m){
+ const exact=(o,g)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===Object.keys(g).length&&Object.keys(g).every(k=>Object.hasOwn(o,k));
+ const matches=(o,g)=>exact(o,g)&&Object.keys(g).every(k=>typeof o[k]==='string'&&o[k].length<=2000&&(!['date','cut','base'].includes(k)||!o[k]||day(o[k])));
+ if(!exact(m,build())||m.type!=='FDE06-RC2'||typeof m.demo!=='boolean'||!matches(m.h,H)||!matches(m.a,A))throw Error();
+ for(let [k,g] of [['b',B],['r',R],['c',C]])if(!Array.isArray(m[k])||m[k].length>100||!m[k].every(o=>matches(o,g)))throw Error();
+ if(!Array.isArray(m.links)||m.links.length>500||new Set(m.links.map(x=>x.pair)).size!==m.links.length)throw Error();
+ for(let x of m.links)if(!exact(x,{pair:0,stamp:0,sheet:0})||typeof x.pair!=='string'||typeof x.stamp!=='string'||validate(x.sheet).demo!==m.demo)throw Error();
+ return m
+}
+function match(m,row,d){
+ return d.demo===m.demo&&d.start===row.start&&d.end===row.end&&d.asof===m.h.cut&&!!d.project&&count(d.total)&&+d.total<=+row.b.size&&assess(d).cards.length>0
+}
+function compute(m){
+ let rows=[],tasks=[],alerts=[],stats=[],why=[],bound=[],cut=m.h.cut,capacity=0;
+ const uniq=(arr,k)=>arr.every(x=>x[k].trim()&&x[k]===x[k].trim())&&new Set(arr.map(x=>x[k].toUpperCase())).size===arr.length;
+ const good=md(cut)&&m.h.code&&m.b.length&&m.r.length&&uniq(m.b,'id')&&uniq(m.r,'id')&&m.b.length*m.r.length<=500&&m.b.every(b=>md(b.base)&&count(b.size)&&+b.size>0)&&m.r.every(r=>[r.offset,r.early,r.late].every(v=>count(v)&&+v<=30000)&&+r.offset>=+r.early&&+r.offset+ +r.late<=30000);
+ if(!good)alerts.push('先核对项目、日期、唯一代号、正整数批次人数及非负天数。开窗不得早于基线，最晚为基线后 30000 天，最多 500 个窗口。');
+ if(!m.h.role||!m.h.limit)alerts.push('请补责任角色与权限边界，暂停未经核实的真实操作。');
+ if(good)for(let b of m.b){
+ let eligible=false;
+ for(let r of m.r){
+ const target=shift(b.base,+r.offset),start=shift(target,-r.early),end=shift(target,+r.late),tag=b.id+' / '+r.id;
+ let stage=cut<b.base?'计划入组':cut<start?'待开窗':cut<=end?'窗口内':'已关窗';
+ let row={b,r,tag,target,start,end,stage,summary:'无已核对单轮数据'};
+ if(end<cut)eligible=true;
+ const task=(date,title,role=m.h.role)=>tasks.push({date,title,tag,role:role||'责任待定'});
+ for(let [date,title] of [[start,'开窗核对'],[target,'目标日'],[end,'关窗核对']])if(date>=cut)task(date,title);
+ let link=m.links.find(x=>x.pair===key(b,r));
+ if(link&&link.stamp===bind(m,b,r,link.sheet).stamp&&match(m,row,link.sheet)){
+ let d=link.sheet,v=assess(d);bound.push(link);row.summary=d.project+'　'+v.cards.map(x=>x.join(' ')).join('　');
+ alerts.push(...v.flags.map(x=>tag+'　'+x));
+ if((+d.pending||+d.open)&&day(d.due))task(d.due,'待办复核',d.owner);
+ for(let a of d.issues)if(day(a.due)&&!(a.status==='已登记人工结论'&&a.record&&a.owner&&a.evidence&&a.conflict&&count(a.qty)&&+a.qty&&a.kind!=='待分类'))task(a.due,'争议复核',a.owner);
+ }else if(end<cut)task(end,'关窗结果待核');
+ rows.push(row)
+ }
+ if(eligible)capacity+=+b.size;
+ }
+ const stale=m.links.length-bound.length;
+ if(stale)alerts.push(stale+' 份单轮结果与当前计划或日期不符，已停用。请复核后重新带入。');
+ rows.sort((a,b)=>a.target.localeCompare(b.target));tasks.sort((a,b)=>a.date.localeCompare(b.date));
+ const a=m.a;
+ // Distinct batches are disjoint. Within a batch count only the largest known lower bound.
+ let minDen=0,minEver=0;
+ for(let b of m.b){
+ let sheets=rows.filter(x=>x.b===b&&x.end<cut).map(x=>bound.find(l=>l.pair===key(x.b,x.r))?.sheet).filter(Boolean);
+ minDen+=Math.max(0,...sheets.map(d=>+d.total));
+ minEver+=Math.max(0,...sheets.filter(d=>d.lossref).map(d=>+d.lost));
+ }
+
+ if(!good||!capacity)alerts.push('尚无可用的已关窗批次，不报累计比例。');
+ else if(a.date!==cut||!a.proof.trim()||!a.definition.trim()||![a.den,a.ever,a.now].every(count)||+a.den<1||+a.den>capacity||+a.now>+a.ever||+a.ever>+a.den)alerts.push('累计统计待核。检查同日去重依据、人数顺序及分母上限 '+capacity+' 人。');
+ else if(+a.den<minDen||+a.ever<minEver)alerts.push('去重汇总低于已关联的下限。分母至少 '+minDen+' 人，曾失访至少 '+minEver+' 人，请核查范围。');
+ else{
+ stats.push('曾失访占比　'+pct(a.ever,a.den),'目前仍失访占比　'+pct(a.now,a.den),'曾失访但当前未列失访　'+(+a.ever- +a.now)+' 人（具体去向需另核）');
+ if(!+a.ever&&!m.c.length)why.push('无曾失访者，不计算原因构成。');
+ else if(!uniq(m.c,'label')||!m.c.every(x=>count(x.num))||m.c.reduce((s,x)=>s+ +x.num,0)!==+a.ever||!+a.ever)alerts.push('首次失访主因需唯一且合计等于曾失访人数，未输出原因占比。');
+ else why=m.c.map(x=>x.label+'　'+pct(x.num,a.ever));
+ }
+ const describe=(o,g)=>Object.entries(g).map(([k,v])=>v+'　'+(o[k]||'未填')).join('　');
+ const cal=tasks.map(t=>[t.date,t.date<cut?'逾期':t.date===cut?'当日':'待办',t.tag,t.title,t.role].join('　'));
+ const report=['06 多轮随访 RC2　'+(m.demo?'虚构演练（含编辑）':'手工汇总待核'),describe(m.h,H),'批次与轮次',...m.b.map(x=>describe(x,B)),...m.r.map(x=>describe(x,R)),'','时间轴',...rows.map(x=>[x.tag,x.start+' 至 '+x.end,'目标 '+x.target,x.stage,x.summary].join('　')),'','任务日历',...cal,'','跨轮去重',describe(a,A),...stats,...why,'','复核事项',...alerts,'按至少一轮已关窗且有安排的人数统计。观察时长不同，不作生存分析或风险推断。未授权联系或判定事件。',...bound.map(x=>'\n关联工作单\n'+assess(x.sheet).report)].join('\n');
+ return {rows,tasks,alerts,stats,why,report,cal,stale,minDen,minEver}
+}
+function calendar(m){
+ const {tasks}=compute(m),stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',v=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//FDE//06 RC2//ZH'];
+ tasks.forEach((t,i)=>{if(t.date<m.h.cut)return;
+ const d=t.date.replaceAll('-','');
+ let id=0;for(let s of JSON.stringify([m.h.code,t.tag,t.title,i]))id=(Math.imul(id,31)+s.charCodeAt(0))>>>0;
+ v.push('BEGIN:VEVENT','UID:'+id+'-'+d+'@fde.invalid','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+d,'SUMMARY:FDE 06 #'+(i+1)+' '+t.title,'END:VEVENT')});
+ return v.length>3?[...v,'END:VCALENDAR',''].join('\r\n'):''
+}
+</script>
+<script>
+const by=id=>document.getElementById(id);
+let state,dirty=false;
+function form(parent,group,data){
+ for(let [k,v] of Object.entries(group)){
+ let l=document.createElement('label');l.textContent=lab(v);
+ let a=document.createElement(Array.isArray(v)?'select':['question','upstream','rule','note','conflict','record'].includes(k)?'textarea':'input');
+ if(Array.isArray(v))v.slice(1).forEach(x=>a.add(new Option(x,x)));
+ else if(['start','end','asof','due'].includes(k))a.type='date';
+ else{a.maxLength=2000;if(k in fields.counts||k==='qty')a.inputMode='numeric'}
+ a.value=data[k];a.oninput=()=>{data[k]=a.value.trim();dirty=true;render()};
+ l.append(a);parent.append(l)
+ }
+}
+function showIssues(){
+ by('issues').replaceChildren();
+ state.issues.forEach((a,i)=>{
+ let panel=document.createElement('article'),box=document.createElement('div'),btn=document.createElement('button');
+ box.className='grid';panel.textContent='争议批次 '+(i+1);form(box,issueFields,a);btn.textContent='删除此批次';
+ btn.onclick=()=>{if(confirm('删除这条争议登记？已保存的旧快照不变。')){state.issues.splice(i,1);dirty=true;showIssues();render()}};
+ panel.append(box,btn);by('issues').append(panel)
+ })
+}
+function render(){
+ let r=assess(state);
+ by('tip').textContent=tips[fields.plan.mode.indexOf(state.mode)-1];
+ by('cards').replaceChildren();
+ for(let [k,v] of r.cards){let box=document.createElement('div'),b=document.createElement('b');b.textContent=v;box.append(k,b);by('cards').append(box)}
+ by('flags').textContent=[r.stage,...r.flags].join('\n');by('out').textContent=r.report
+}
+function load(d){
+ if(dirty&&!confirm('当前修改将被替换。是否继续？'))return;
+ state=d;dirty=false;
+ for(let [id,g] of Object.entries(fields)){by(id).replaceChildren();form(by(id),g,state)}
+ showIssues();render()
+}
+function download(content,ext,prefix='Followup'){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:ext==='json'?'application/json':ext==='ics'?'text/calendar;charset=utf-8':'text/plain;charset=utf-8'}));a.download=prefix+'-'+Date.now()+'.'+ext;
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+by('blank').onclick=()=>load(sample(0));by('fiber').onclick=()=>load(sample(1));by('work').onclick=()=>load(sample(2));
+by('add').onclick=()=>{if(state.issues.length>=100)return alert('请另建工作单。');state.issues.push(empty(issueFields));dirty=true;showIssues();render()};
+by('save').onclick=()=>{download(JSON.stringify(validate(state),null,2),'json');dirty=false};
+by('restore').onclick=()=>by('file').click();
+by('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(f.size>8000000)throw Error();let d=validate(JSON.parse(await f.text()));load(d)}catch{alert('无法恢复，请检查文件版本、字段和大小。仅使用本工作台的非敏感快照。')}finally{e.target.value=''}};
+by('export').onclick=()=>download(assess(state).report,'txt');by('print').onclick=()=>{render();window.print()};
+load(sample(0));
+</script><script>let multiData,changed=false;
+function switchPage(isMulti){
+ by('multi').hidden=!isMulti;by('single').hidden=isMulti;
+ by('mb').className=isMulti?'main':'';by('sb').className=isMulti?'':'main'
+}
+by('mb').onclick=()=>switchPage(true);by('sb').onclick=()=>switchPage(false);
+function button(title,fn){let a=document.createElement('button');a.textContent=title;a.onclick=fn;return a}
+function multiForm(el,o,group){
+ const wrap=document.createElement('div');wrap.className='grid';
+ for(let [k,v] of Object.entries(group)){
+ const l=document.createElement('label'),a=document.createElement('input');l.textContent=v;
+ if(['date','base','cut'].includes(k))a.type='date';
+ else if(['size','num','offset','early','late','den','ever','now'].includes(k))a.inputMode='numeric';
+ a.maxLength=2000;a.value=o[k];a.oninput=()=>{o[k]=a.value.trim();changed=true;
+ if([B,R].includes(group)||['cut','code'].includes(k)){multiData.a.date='';by('agg').replaceChildren();multiForm(by('agg'),multiData.a,A)}
+ paintM()};l.append(a);wrap.append(l)
+ }el.append(wrap)
+}
+function paintM(){
+ const m=multiData,t=compute(m);
+ by('timeline').replaceChildren();
+ for(let row of t.rows){
+ let p=document.createElement('article'),b=document.createElement('b'),note=document.createElement('div');
+ b.textContent=row.tag+'　'+row.stage;note.textContent=row.start+' 至 '+row.end+'　目标 '+row.target+'　'+row.summary;
+ p.append(b,note);
+ if(['已关窗','窗口内'].includes(row.stage))p.append(button('带入当前单轮',()=>{
+ if(!m.links.some(x=>x.pair===key(row.b,row.r))&&m.links.length>=500)return alert("请先移除失效关联。");
+ if(!match(m,row,state))return alert('检查是否同为演示或同为自建、起止日、截止日、人数与单轮核对结果。');
+ if(m.links.some(x=>x.pair!==key(row.b,row.r)&&x.sheet.project===state.project))return alert('该单轮项目批次代号已被使用，请核对唯一版本。');
+ if(!confirm('请核实 '+state.project+' 属于 '+row.tag+'，并替换该行已有记录。'))return;
+ m.links=m.links.filter(x=>x.pair!==key(row.b,row.r));m.links.push(bind(m,row.b,row.r,state));changed=true;paintM()
+ }));
+ if(m.links.some(x=>x.pair===key(row.b,row.r)))p.append(button('解除关联',()=>{if(confirm('从多轮快照移除此关联？单轮页面保持原样。')){m.links=m.links.filter(x=>x.pair!==key(row.b,row.r));changed=true;paintM()}}));
+ by('timeline').append(p)
+ }
+ if(t.stale)by('timeline').append(button('移除失效关联',()=>{if(confirm('移除过期或无法匹配的关联？请先保存旧版。')){m.links=m.links.filter(x=>t.rows.some(row=>x.pair===key(row.b,row.r)&&x.stamp===bind(m,row.b,row.r,x.sheet).stamp&&match(m,row,x.sheet)));changed=true;paintM()}}))
+ by('agenda').replaceChildren();
+ t.cal.forEach((line,i)=>{let a=document.createElement('aside');if(t.tasks[i].date<m.h.cut)a.className='warn';a.textContent='#'+(i+1)+'　'+line;by('agenda').append(a)});
+ let s=document.createElement('aside'),w=document.createElement('aside');s.style.whiteSpace='pre-wrap';s.textContent=[...t.stats,...t.why].join('\n')||'暂不报告比例';w.className='warn';w.textContent=t.alerts.join('\n')||'仍需人工核对汇总依据。';by('stats').replaceChildren(s,w);by('mreport').textContent=t.report
+}
+function formsM(){
+ let m=multiData;
+ for(let [id,k,g] of [['mhead','h',H],['agg','a',A]]){by(id).replaceChildren();multiForm(by(id),m[k],g)}
+ for(let [id,k,g,plus,title] of [['batches','b',B,'plusB','批次'],['rounds','r',R,'plusR','轮次'],['causes','c',C,'plusC','原因']]){
+ by(id).replaceChildren();
+ m[k].forEach((o,i)=>{let block=document.createElement('article');block.textContent=title+' '+(i+1);multiForm(block,o,g);block.append(button('移除此'+title,()=>{if(confirm('移除此'+title+'？')){m[k].splice(i,1);if(k!=='c')m.a.date='';changed=true;formsM()}}));by(id).append(block)});
+ by(plus).onclick=()=>{if(m[k].length>=100)return alert('请分项目管理。');m[k].push(empty(g));if(k!=='c')m.a.date='';changed=true;formsM()}
+ }paintM()
+}
+function loadM(m){if(changed&&!confirm('替换尚未保存的多轮内容？'))return;multiData=m;changed=false;formsM()}
+by('newM').onclick=()=>loadM(build());by('demoM').onclick=()=>loadM(build(true));
+by('writeM').onclick=()=>{let raw=JSON.stringify(checkM(multiData),null,2);if(new Blob([raw]).size>16000000)return alert('快照过大，请先分批。');download(raw,'json','Rounds');changed=false};
+by('reportM').onclick=()=>download(compute(multiData).report,'txt','Rounds');
+by('printM').onclick=()=>{paintM();window.print()};
+by('ics').onclick=()=>{let s=calendar(multiData);if(!s)return alert('没有当日或未来任务。');if(confirm('日历只含一般任务及序号，可能由日历服务同步。确认无敏感信息后再自行导入。'))download(s,'ics','Tasks')};
+by('readM').onclick=()=>by('mf').click();
+by('mf').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(f.size>16000000)throw Error();loadM(checkM(JSON.parse(await f.text())))}catch{alert('无法读取多轮快照。单轮快照请在单轮页面恢复。')}finally{e.target.value=''}};
+loadM(build());
+</script></body></html>

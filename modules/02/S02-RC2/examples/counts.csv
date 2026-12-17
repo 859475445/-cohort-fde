@@ -1,0 +1,8 @@
+field,expected,observed,missing,na,invalid,unit
+age_years,500,500,0,0,0,年
+baseline_day,500,500,0,0,0,日
+prior_dm,500,490,8,0,2,分类
+fiber_day,500,455,40,0,0,g/day
+diet_tool,500,500,0,0,0,分类
+diet_days,500,90,10,400,0,日
+energy_day,500,493,7,0,0,kJ/day

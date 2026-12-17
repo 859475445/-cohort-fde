@@ -1,0 +1,145 @@
+{
+  "format": "FDE07-RC2",
+  "docs": [],
+  "tracking": {
+    "01": {
+      "owner": "",
+      "due": "",
+      "record": ""
+    },
+    "02": {
+      "owner": "",
+      "due": "",
+      "record": ""
+    },
+    "02Q": {
+      "owner": "",
+      "due": "",
+      "record": ""
+    },
+    "03": {
+      "owner": "",
+      "due": "",
+      "record": ""
+    },
+    "04": {
+      "owner": "",
+      "due": "",
+      "record": ""
+    },
+    "05": {
+      "owner": "",
+      "due": "",
+      "record": ""
+    },
+    "06": {
+      "owner": "",
+      "due": "",
+      "record": ""
+    }
+  },
+  "demo": false,
+  "h": {
+    "question": "",
+    "project": "",
+    "version": "",
+    "asof": "",
+    "purpose": "待讨论",
+    "material": "尚未决定",
+    "up": "",
+    "open": "尚未逐项核实",
+    "trace": ""
+  },
+  "rows": [
+    {
+      "state": "待核",
+      "ref": "",
+      "issued": "",
+      "until": "",
+      "scope": "",
+      "fact": "",
+      "gap": "",
+      "action": "",
+      "owner": "",
+      "due": "",
+      "review": "",
+      "when": ""
+    },
+    {
+      "state": "待核",
+      "ref": "",
+      "issued": "",
+      "until": "",
+      "scope": "",
+      "fact": "",
+      "gap": "",
+      "action": "",
+      "owner": "",
+      "due": "",
+      "review": "",
+      "when": ""
+    },
+    {
+      "state": "待核",
+      "ref": "",
+      "issued": "",
+      "until": "",
+      "scope": "",
+      "fact": "",
+      "gap": "",
+      "action": "",
+      "owner": "",
+      "due": "",
+      "review": "",
+      "when": ""
+    },
+    {
+      "state": "待核",
+      "ref": "",
+      "issued": "",
+      "until": "",
+      "scope": "",
+      "fact": "",
+      "gap": "",
+      "action": "",
+      "owner": "",
+      "due": "",
+      "review": "",
+      "when": ""
+    },
+    {
+      "state": "待核",
+      "ref": "",
+      "issued": "",
+      "until": "",
+      "scope": "",
+      "fact": "",
+      "gap": "",
+      "action": "",
+      "owner": "",
+      "due": "",
+      "review": "",
+      "when": ""
+    },
+    {
+      "state": "待核",
+      "ref": "",
+      "issued": "",
+      "until": "",
+      "scope": "",
+      "fact": "",
+      "gap": "",
+      "action": "",
+      "owner": "",
+      "due": "",
+      "review": "",
+      "when": ""
+    }
+  ],
+  "o": {
+    "choice": "尚未决定",
+    "why": "",
+    "pi": ""
+  },
+  "hist": []
+}

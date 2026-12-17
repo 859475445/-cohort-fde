@@ -1,0 +1,110 @@
+<meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{background:#f4f7f5;color:#143936;margin:5% auto;max-width:850px;padding:16px;font:16px/1.7 system-ui}article,pre{background:white;padding:18px;margin:8px 0;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}a{color:#04695e;font-weight:bold}small{color:#93601a}h2{margin-bottom:0}table{border-collapse:collapse;display:block;overflow:auto}td,th{border:1px solid #ccd8d5;padding:10px}body{padding:20px}h1{line-height:1.35}</style><title>验证报告</title><a href="Start.html">返回工作台</a><h2>验证报告</h2><h1 id="联合验证报告--2026-12-17">联合验证报告 · 2026-12-17</h1>
+<p><strong>结论：十个锁定包可在测试脚本下跑到内部交付草案。可进入研究者试用，尚不能认定为独立完成一次真实队列研究。</strong></p>
+<p>演练沿用膳食纤维问题，未导入参与者资料。测试分两层。先复跑原包各自的测试，再用新文件串联交接。01、02、03、04
+在临时目录内执行 Python，05–10 用 Node 运行 HTML
+中的脚本和模拟页面对象。联合脚本独立读取各模块导出，保留人工选择。</p>
+<table>
+<thead>
+<tr class="header">
+<th>模块</th>
+<th style="text-align: right;">原包检查通过数</th>
+<th>本轮看到的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>01</td>
+<td style="text-align: right;">11</td>
+<td>完整保留每日总摄入量每差 5
+克、三年和任何类型糖尿病，未模拟研究者确认</td>
+</tr>
+<tr class="even">
+<td>02</td>
+<td style="text-align: right;">26</td>
+<td>输出字典、清单和 7 条待确认问题，均为设计缺口</td>
+</tr>
+<tr class="odd">
+<td>03</td>
+<td style="text-align: right;">32</td>
+<td>新结果标记 RC2，未提供足够参数，正式样本量留空</td>
+</tr>
+<tr class="even">
+<td>04</td>
+<td style="text-align: right;">39</td>
+<td>实物必要性未知，保留 V1</td>
+</tr>
+<tr class="odd">
+<td>05</td>
+<td style="text-align: right;">33</td>
+<td>一项从 8/10 到 10/10，另一项 7/10 未复测</td>
+</tr>
+<tr class="even">
+<td>06</td>
+<td style="text-align: right;">94</td>
+<td>模拟 A 批首轮完成 85/100，曾失访 2 人，当前仍失访 1 人</td>
+</tr>
+<tr class="odd">
+<td>07</td>
+<td style="text-align: right;">161</td>
+<td>导入 7/7，4 组来源摘要一致，6/6 维度待复核</td>
+</tr>
+<tr class="even">
+<td>08</td>
+<td style="text-align: right;">60</td>
+<td>继承 R002，仍为暂缓判断</td>
+</tr>
+<tr class="odd">
+<td>09</td>
+<td style="text-align: right;">125</td>
+<td>读取 07 与 08，保留统计分析计划和数据版本缺口</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td style="text-align: right;">60</td>
+<td>识别版本冲突，未代填预算，输出内部草案</td>
+</tr>
+<tr class="odd">
+<td>合计</td>
+<td style="text-align: right;">641</td>
+<td>108 项 Python 单元测试和 533 项 JavaScript 检查，含模拟交互</td>
+</tr>
+</tbody>
+</table>
+<p>这些数量是测试脚本中的检查项，并非 641
+个独立用户场景。附加交接检查与统计复算另计。</p>
+<h2 id="可回查的证据">可回查的证据</h2>
+<ul>
+<li><a href="runs/verified/handoff.log">交接日志</a> 核对 01–06
+七份文件和 07–09 三份文件的 SHA-256 均出现在 <a
+href="runs/verified/10.txt">10 报告</a>。重新生成的 03 为
+RC2，旧内置演练仍保留 RC1。新旧演练请勿混用。</li>
+<li><a href="runs/verified/audit.txt">联合提醒</a> 将 06 的逾期事项与 07
+自有期限分列。旧档案 R001 搭配 R002
+的下游文件，以及修改档案编号，两种导入均被拒绝。</li>
+<li><a href="runs/verified/03-simulation.log">03 模拟</a> 在固定模拟条件
+RR 0.9 下各跑 20,000 次，样本数 6,740 和 4,500 对应拒绝比例 80.235% 和
+62.4%。仅检查程序行为，不能用作本队列样本量。</li>
+<li><a href="runs/verified/09-independent.log">09 独立复算</a> 用 SciPy
+核对模拟 Logistic 和 Cox 模型，以及相应森林图区间和样条。另核对 <a
+href="runs/verified/09-crosscheck.log">6 组汇总
+RR</a>。模拟结果与研究草案分开。</li>
+</ul>
+<h2 id="仍需解决的三个问题">仍需解决的三个问题</h2>
+<ol type="1">
+<li><strong>同一项目的标识不统一。</strong> 教学材料分别用
+fiber-demo、FIBER、FIBER-DEMO-V1 和
+DEMO-V1。本轮仅在固定演练中显式检查对应关系。05 和 06 独立生成，07
+的六维内容部分来自示例模板。下一版应共用项目编号和方案修订号，禁止靠题目相似度关联。</li>
+<li><strong>逾期提醒的统计范围不同。</strong> 07
+总览只统计本模块有期限的材料与维度，显示 0 项。06 另有 1 项任务涉及 4
+条争议线索，截止 12 月 15
+日。联合脚本补充提示，锁定版界面仍需分别核查。建议按来源显示期限、负责人及处理记录。</li>
+<li><strong>材料齐全不等于研究条件齐全。</strong> V2
+为测试人为引入的变更，04 仍为
+V1。招募、基线排除、终点判定、复测和参数依据未决。应先回相应模块复核，不能直接给出效应估计或归档完成结论。</li>
+</ol>
+<h2 id="验证范围">验证范围</h2>
+<p>本轮没有运行 R 脚本。环境缺少 Rscript 及可用 Chromium
+浏览器内核。未进行完整浏览器操作、Windows
+验证或独立研究者试用。未连接机构系统、真实授权、样本、经费和外发渠道。完整测试日志与同轮哈希表保存在
+runs/verified，原包哈希位于 SHA256SUMS。</p>

@@ -1,0 +1,45 @@
+{
+  "mode": "simulation",
+  "method": "cox",
+  "question": "演练：某连续指标每高 2 单位与首次事件的瞬时发生率比。",
+  "horizon": "4 年",
+  "bias": [
+    [
+      "示例边界",
+      "参数均虚构，无法代表具体人群。",
+      "实际设计需要重建参数与方法依据。",
+      "03"
+    ]
+  ],
+  "next": [
+    "仅作算法演练，不能取代统计复核。"
+  ],
+  "scenarios": [
+    {
+      "name": "比例风险",
+      "params": {
+        "alpha": 0.05,
+        "power": 0.8,
+        "capacity": 3000,
+        "hr": 1.2,
+        "unit": 2,
+        "sd": 3,
+        "r2": 0.2,
+        "event_yield": 0.1
+      },
+      "sources": {
+        "alpha": "模拟假设 · 比例风险",
+        "power": "模拟假设 · 比例风险",
+        "capacity": "模拟假设 · 比例风险",
+        "hr": "模拟假设 · 比例风险",
+        "unit": "模拟假设 · 比例风险",
+        "sd": "模拟假设 · 比例风险",
+        "r2": "模拟假设 · 比例风险",
+        "event_yield": "模拟假设 · 比例风险"
+      }
+    }
+  ],
+  "exposure_shape": "continuous",
+  "estimand": "HR",
+  "checks": {}
+}

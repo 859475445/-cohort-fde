@@ -1,0 +1,39 @@
+{
+  "mode": "simulation",
+  "method": "precision",
+  "question": "演练：估计一年内某结局比例，关注置信区间半宽。",
+  "horizon": "1 年",
+  "bias": [
+    [
+      "示例边界",
+      "参数均虚构，无法代表具体人群。",
+      "实际设计需要重建参数与方法依据。",
+      "03"
+    ]
+  ],
+  "next": [
+    "仅作算法演练，不能取代统计复核。"
+  ],
+  "scenarios": [
+    {
+      "name": "精度",
+      "params": {
+        "alpha": 0.05,
+        "capacity": 1000,
+        "p": 0.2,
+        "halfwidth": 0.03,
+        "loss": 0.1
+      },
+      "sources": {
+        "alpha": "模拟假设 · 精度",
+        "capacity": "模拟假设 · 精度",
+        "p": "模拟假设 · 精度",
+        "halfwidth": "模拟假设 · 精度",
+        "loss": "模拟假设 · 精度"
+      }
+    }
+  ],
+  "exposure_shape": "single",
+  "estimand": "proportion",
+  "checks": {}
+}

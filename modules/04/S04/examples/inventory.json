@@ -1,0 +1,100 @@
+{
+  "project": "REGISTRY",
+  "version": "V1",
+  "asof": "2026-12-17",
+  "mode": "existing",
+  "question": "既有队列拟开展扩展研究，哪些材料和用途需要回查？",
+  "rationale": "虚构台账，数字只用于核对逻辑。PRIMARY 为原研究，EXT 为拟议新用途。",
+  "uses": [
+    "EXT"
+  ],
+  "transfer": "yes",
+  "checks": {
+    "purpose": {
+      "ref": "DOC-0",
+      "status": "recorded",
+      "version": "V1",
+      "until": "2027-04-01"
+    },
+    "consent": {
+      "ref": "DOC-1",
+      "status": "recorded",
+      "version": "V0",
+      "until": "2027-04-01"
+    },
+    "withdrawal": {
+      "ref": "DOC-2",
+      "status": "withdrawn",
+      "version": "V1",
+      "until": "2027-04-01"
+    },
+    "oversight": {
+      "ref": "DOC-3",
+      "status": "recorded",
+      "version": "V1",
+      "until": "2027-04-01"
+    },
+    "access": {
+      "ref": "DOC-4",
+      "status": "recorded",
+      "version": "V1",
+      "until": "2027-04-01"
+    },
+    "retention": {
+      "ref": "DOC-5",
+      "status": "recorded",
+      "version": "V1",
+      "until": "2027-04-01"
+    },
+    "sharing": {
+      "ref": "DOC-6",
+      "status": "recorded",
+      "version": "V1",
+      "until": "2026-10-01"
+    },
+    "origin": {
+      "ref": "DOC-7",
+      "status": "recorded",
+      "version": "V1",
+      "until": "2027-04-01"
+    },
+    "jurisdiction": {
+      "ref": "DOC-8",
+      "status": "recorded",
+      "version": "V1",
+      "until": "2027-04-01"
+    }
+  },
+  "stock": [
+    {
+      "group": "POOL-A",
+      "unit": "ITEM",
+      "asof": "2026-12-17",
+      "opening": 100,
+      "received": 20,
+      "returned": 5,
+      "issued": 15,
+      "disposed": 2,
+      "counted": 105,
+      "held": 8,
+      "covered": [
+        "PRIMARY"
+      ]
+    },
+    {
+      "group": "POOL-B",
+      "unit": "ITEM",
+      "asof": "2026-12-17",
+      "opening": 60,
+      "received": 20,
+      "returned": 5,
+      "issued": 15,
+      "disposed": 2,
+      "counted": 68,
+      "held": 0,
+      "covered": [
+        "EXT"
+      ]
+    }
+  ]
+}

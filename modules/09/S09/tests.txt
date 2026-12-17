@@ -1,0 +1,125 @@
+1 恢复 Blank
+2 恢复 Fiber
+3 恢复 TwoGroups
+4 恢复 Linked
+5 继承最新档案
+6 关联 08
+7 保留版本冲突
+8 拦截错配
+9 拦截错配
+10 拦截错配
+11 拦截错配
+12 RR
+13 参照方向
+14 单位保留
+15 连续暴露无粗估计
+16 HR 拦截
+17 RD 拦截
+18 Cox 提示
+19 不计算 timing
+20 不计算 dataset
+21 不计算 window
+22 不计算 unresolved
+23 不计算 planref
+24 不计算 condition
+25 不计算 b
+26 不计算 branch
+27 缺少 project
+28 缺少 version
+29 缺少 sap
+30 缺少 day
+31 缺少 dataset
+32 缺少 question
+33 缺少 hypothesis
+34 缺少 timing
+35 缺少 deviation
+36 缺少 who
+37 缺少 zero
+38 缺少 window
+39 缺少 outcome
+40 缺少 censor
+41 缺少 compete
+42 缺少 sampling
+43 缺少 exposure
+44 缺少 contrast
+45 缺少 measure
+46 缺少 method
+47 缺少 adjust
+48 缺少 assume
+49 缺少 missing
+50 缺少 sensitivity
+51 缺少 multiple
+52 缺少 validation
+53 缺少 branch
+54 缺少 bridge
+55 缺少 stat
+56 缺少 pi
+57 缺少 planref
+58 缺少 condition
+59 缺少 dataref
+60 缺少 horizon
+61 缺少 a
+62 缺少 n1
+63 缺少 e1
+64 缺少 b
+65 缺少 n0
+66 缺少 e0
+67 异常或稀疏 0
+68 异常或稀疏 4
+69 异常或稀疏 200
+70 异常或稀疏 201
+71 异常或稀疏 -1
+72 异常或稀疏 2.1
+73 异常或稀疏 1e2
+74 异常或稀疏 NaN
+75 异常或稀疏 9999999999
+76 阈值边界
+77 非演练需 07
+78 事后修改留痕
+79 清空旧复核
+80 不得追认预设
+81 先改计数仍保留时点
+82 异常快照拒绝
+83 异常快照拒绝
+84 异常快照拒绝
+85 异常快照拒绝
+86 异常快照拒绝
+87 隐藏错误入口
+88 不自动计算
+89 复算显示
+90 无残留
+91 变更暴露清理旧表
+92 手动演练不调用真实模型
+93 可重现
+94 人数
+95 事件
+96 logit 参考值不影响线性模型
+97 logit 非线性对比随参考变化
+98 logit 参考点为一
+99 logit 区间
+100 logit 亚组分母
+101 logit 仅固定期限标准化
+102 logit 复杂模型拟合似然
+103 logit 图无异常值
+104 logit 截尾分析集
+105 logit 端点 10
+106 logit 端点 35
+107 cox 参考值不影响线性模型
+108 cox 非线性对比随参考变化
+109 cox 参考点为一
+110 cox 区间
+111 cox 亚组分母
+112 cox 仅固定期限标准化
+113 cox 复杂模型拟合似然
+114 cox 图无异常值
+115 cox 截尾分析集
+116 cox 端点 10
+117 cox 端点 35
+118 限制外推
+119 限制外推
+120 限制外推
+121 奇异模型停止
+122 界面生成图表
+123 改变参考值清除旧图
+124 界面 Cox 无标准化结果
+125 演练不跨写项目

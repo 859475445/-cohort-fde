@@ -1,0 +1,67 @@
+{
+  "format": "FDE09-RC1",
+  "demo": true,
+  "origin": null,
+  "assay": null,
+  "history": [],
+  "ran": true,
+  "base": {
+    "project": "DEMO-RR",
+    "version": "V1",
+    "sap": "SAP-01",
+    "day": "2026-12-17",
+    "dataset": "SIM-TABLE-V1",
+    "question": "两类通勤方式与一年内首次离职风险有何关联？",
+    "hypothesis": "描述 A 相对 B 的一年粗风险比。",
+    "timing": "查看结果前拟定",
+    "deviation": "首次拟定，无变化"
+  },
+  "population": {
+    "who": "模拟的两个互斥独立组，基线均在职",
+    "zero": "登记日",
+    "window": "1 年",
+    "outcome": "首次离职，排除内部调岗，模拟记录全覆盖",
+    "censor": "均完整观察，无提前删失",
+    "compete": "假设无竞争事件",
+    "sampling": "独立且无匹配、无权重、无聚类"
+  },
+  "model": {
+    "exposure": "独立两组",
+    "contrast": "A 相对 B，B 为参照",
+    "measure": "固定期限风险比 RR",
+    "method": "未调整的两组风险比较",
+    "adjust": "未调整，仅作描述，岗位差异可能混杂。",
+    "assume": "同一固定期限内独立二项计数，核对分母与事件方向。"
+  },
+  "quality": {
+    "missing": "假设本表无缺失，若存在则回查来源后另拟方案。",
+    "sensitivity": "核对内部调岗错分对结局的影响，需另表。",
+    "multiple": "单一演练比较，未规划其他检验。",
+    "validation": "使用独立软件复算风险比和 Katz 区间。",
+    "unresolved": ""
+  },
+  "approval": {
+    "branch": "不涉及新增检测",
+    "bridge": "SIM-NA 教学标记",
+    "stat": "SIM-STAT 虚构",
+    "pi": "SIM-PI 虚构",
+    "planref": "SAP-01"
+  },
+  "summary": {
+    "condition": "独立两组、同一固定期限、无删失、完整结局、无权重且无竞争事件",
+    "dataref": "SIM-TABLE-V1",
+    "horizon": "1 年",
+    "a": "A",
+    "n1": "200",
+    "e1": "20",
+    "b": "B",
+    "n0": "200",
+    "e0": "30"
+  },
+  "audit": {
+    "location": "",
+    "check": "",
+    "note": "",
+    "owner": ""
+  }
+}

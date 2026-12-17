@@ -1,0 +1,205 @@
+<meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{background:#f4f7f5;color:#143936;margin:5% auto;max-width:850px;padding:16px;font:16px/1.7 system-ui}article,pre{background:white;padding:18px;margin:8px 0;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}a{color:#04695e;font-weight:bold}small{color:#93601a}h2{margin-bottom:0}table{border-collapse:collapse;display:block;overflow:auto}td,th{border:1px solid #ccd8d5;padding:10px}body{padding:20px}h1{line-height:1.35}</style><title>使用说明</title><a href="Start.html">返回工作台</a><h2>使用说明</h2><h1 id="cohort-fde">Cohort FDE</h1>
+<p><strong>AI 辅助的队列研究设计与全过程管理框架</strong></p>
+<h2
+id="把队列研究思路转化为可执行的研究方案">把队列研究思路，转化为可执行的研究方案。</h2>
+<p>从一个研究问题开始，辅助研究者梳理文献依据、搭建研究框架、准备研究材料、设计基线采集与随访流程，持续开展队列维护和质量核查，并为统计分析与研究成果交付提供支持。</p>
+<blockquote>
+<p><strong>研究者主导，AI
+辅助，证据可查，过程可溯，结果可核。</strong></p>
+</blockquote>
+<p><a href="https://cohort-fde.mikejorden158.chatgpt.site">在线体验</a>
+· <a href="Framework.md.html">逻辑框架</a> · <a
+href="Validation.md.html">验证报告</a> · <a
+href="Progress.md">版本清单</a></p>
+<h3 id="你可以从哪里开始">你可以从哪里开始？</h3>
+<table>
+<thead>
+<tr class="header">
+<th>当前任务</th>
+<th>建议入口</th>
+<th>可整理的材料</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>有研究问题，准备立项</td>
+<td><a href="modules/01/RC2/guide.html">01</a> · <a href="modules/02/S02-RC2/guide.html">02</a> · <a
+href="modules/03/S03/guide.html">03</a></td>
+<td>问题与纳排草案、伦理准备清单、基线表、变量字典、样本量依据</td>
+</tr>
+<tr class="even">
+<td>组织团队试运行</td>
+<td><a href="modules/04/S04/guide.html">04</a> · <a href="modules/05/S05/Skill05-Pilot.html">05</a></td>
+<td>按需核对样本用途，记录流程缺口、整改与复测</td>
+</tr>
+<tr class="odd">
+<td>维护正在随访的队列</td>
+<td><a href="modules/06/S06/Skill06-Followup-RC2.html">06</a> · <a href="modules/07/S07/Skill07-Readiness-RC3.html">07</a></td>
+<td>批次时间窗、失访汇总、终点争议及六维复核</td>
+</tr>
+<tr class="even">
+<td>用既有队列回答新问题</td>
+<td><a href="modules/07/S07/Skill07-Readiness-RC3.html">07</a> · <a href="modules/08/S08/Skill08-Assay.html">08</a> · <a
+href="modules/09/S09/Skill09-Analysis-RC2.html">09</a></td>
+<td>可用性核对、按需规划专项测量、统计分析计划</td>
+</tr>
+<tr class="odd">
+<td>复核和交接</td>
+<td><a href="modules/10/S10/Skill10-Delivery.html">10</a></td>
+<td>经费差异、材料目录、未决事项与交接记录</td>
+</tr>
+</tbody>
+</table>
+<h3 id="当前版本能做到哪一步">当前版本能做到哪一步？</h3>
+<p>V0.1 提供十个专业模块的 AI
+协作说明、脚本和离线工作台。对话设计需研究者或支持 SKILL.md
+的助手参与。公开演示使用虚构案例，部分交接需手动完成。个人信息采集、联系参与者、正式建模和审批须留在获准的环境中。</p>
+<p>前次联合验证通过 641
+项自动化检查，交付至内部讨论草案。独立研究者全流程试用和 R
+模板实跑仍待完成。请勿向公开仓库、Issues
+或演示页面提交真实个体资料、凭据或未公开研究材料。</p>
+<p>下载仓库 ZIP 并完整解压，双击 <strong>index.html</strong>
+进入离线展示。只看演练无需安装依赖。全套复跑请先准备 Node.js，并运行
+<code>python -m pip install -r requirements.txt</code>。</p>
+<h2 id="用-5-分钟看懂这个项目">用 5 分钟看懂这个项目</h2>
+<ol type="1">
+<li>完整解压联合包，双击 <a
+href="Start.html">Start.html</a>。只看这次演练无需安装软件。点「研究问题」查看已经明确的内容和未决项。</li>
+<li>点「联合提醒」再读「就绪总览」。试着回答为什么收齐七份材料，仍不能开展正式分析。对照
+<a href="runs/verified/06.txt">06 随访</a> 和 <a
+href="runs/verified/07.txt">07 总览</a> 的逾期口径。</li>
+<li>点「交付草案」，在文件开头查找 03-RC2，再用 <a
+href="runs/verified/handoff.log">交接记录</a>
+比对摘要。确认未填写的预算仍然未知。</li>
+<li>进入模块目录，05–10
+可直接打开离线网页。内置演练保留各版历史材料，查看这次复跑请认准
+runs/verified。各网页需自行保存，离开前确认下载成功。</li>
+</ol>
+<h2 id="带着自己的问题开始">带着自己的问题开始</h2>
+<p>先用一句话写研究思路。可补充对象、暴露或分组、比较尺度、结局、起点、期限与数据来源，不知道的地方允许留空。请勿输入姓名、联系方式、病历号或个体记录。用支持
+SKILL.md 的助手加载
+modules/01/RC2/cohort-scope，或按其提纲人工整理。单独运行 Python
+只会登记自由陈述，语义整理需要研究者或助手参与。</p>
+<p>研究者可直接使用下面的提问。</p>
+<blockquote>
+<p>我的研究思路是……。先复述我已经明确的内容，标出证据和待核假设。只追问会改变结论或执行方式的缺口。每轮最多三个问题，每个选项写清适用条件、能回答什么、局限和成本。允许自定义或暂缓。先给讨论稿，等我确认或要求修改。</p>
+</blockquote>
+<p>示例问题为成年人基线每日总膳食纤维摄入量每高 5 克，与随后 3
+年首次发生任何类型糖尿病的风险有何关联？这里比较不同人的基线摄入水平。招募来源未定，系统保留这项选择。</p>
+<table>
+<thead>
+<tr class="header">
+<th>招募选择</th>
+<th>能回答谁的问题</th>
+<th>需要考虑的代价</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>社区抽样</td>
+<td>更接近抽样覆盖地区的成年人</td>
+<td>需要抽样框和追访资源，仍要核查拒访</td>
+</tr>
+<tr class="even">
+<td>体检中心</td>
+<td>首先适用于参加体检的人群</td>
+<td>基线检查可能更齐全，需要评估健康行为差异</td>
+</tr>
+<tr class="odd">
+<td>门诊招募</td>
+<td>首先适用于相应就诊人群</td>
+<td>诊疗与既往风险可能影响暴露和发现结局的机会</td>
+</tr>
+<tr class="even">
+<td>暂缓或自定义</td>
+<td>先保留目标人群</td>
+<td>先核实可触达范围，暂不承诺推广范围或事件率</td>
+</tr>
+</tbody>
+</table>
+<h2 id="五个阶段和十份交付">五个阶段和十份交付</h2>
+<table>
+<thead>
+<tr class="header">
+<th>阶段与锁定版本</th>
+<th>输入与工作</th>
+<th>交付与人工判断</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ⅰ 01 Scope RC2</td>
+<td>研究陈述、证据来源</td>
+<td>问题、范围、纳排、伦理准备。确认讨论基线或继续讨论</td>
+</tr>
+<tr class="even">
+<td>Ⅰ 02 Baseline QC RC2</td>
+<td>范围、研究者整理的变量字典</td>
+<td>CRF、问题表和清单。核实缺失、单位与异常处理</td>
+</tr>
+<tr class="odd">
+<td>Ⅰ 03 Study Design RC2</td>
+<td>范围、字典、效应与事件率依据</td>
+<td>偏倚与效能报告。统计人员复核假设与方法</td>
+</tr>
+<tr class="even">
+<td>Ⅱ 04 Biobank RC2</td>
+<td>用途、样本必要性及许可记录</td>
+<td>适用性与库存核查。无实物需求可记明理由</td>
+</tr>
+<tr class="odd">
+<td>Ⅱ 05 Pilot RC1</td>
+<td>流程、模拟情景与目标</td>
+<td>首测、复测和未决问题。决定是否修订流程</td>
+</tr>
+<tr class="even">
+<td>Ⅲ 06 Follow-up RC2</td>
+<td>批次、观察窗和汇总去向</td>
+<td>失访分母、终点争议和期限。由指定人员判定</td>
+</tr>
+<tr class="odd">
+<td>Ⅲ 07 Readiness RC3</td>
+<td>01–06 七份材料</td>
+<td>数据、伦理、样本、效能、预算、安全六维复核和版本记录</td>
+</tr>
+<tr class="even">
+<td>Ⅳ 08 Assay RC1</td>
+<td>07 修订与授权范围</td>
+<td>记录路径、专项检测或暂缓。按需审查抽样与批次</td>
+</tr>
+<tr class="odd">
+<td>Ⅴ 09 Analysis RC2</td>
+<td>07、适用的 08 和分析计划</td>
+<td>计划、偏离与结果复核。模拟模型单独保存</td>
+</tr>
+<tr class="even">
+<td>Ⅴ 10 Delivery RC1</td>
+<td>07、09、适用的 08、预算凭据</td>
+<td>预算、归档目录、回执和待办。交付由责任人决定</td>
+</tr>
+</tbody>
+</table>
+<p><a href="Framework.md.html">逻辑框架</a> 包含文件交接与回退规则。<a
+href="Validation.md.html">验证报告</a>
+记录通过依据和剩余风险。先前版本包内的进度说明按当时状态保留，当前锁定状态以根目录
+Progress.md 和 SHA256SUMS 为准。</p>
+<h2 id="复跑与环境">复跑与环境</h2>
+<ul>
+<li>Windows 下已安装 Python 3.10+ 可进入 01–04 各目录双击 demo.cmd。01
+回车可暂不决定。05–10 用浏览器打开
+HTML。真实研究请先核对适用授权，并在受控环境保管明文文件。</li>
+<li>全套自动复跑需 Python、NumPy、SciPy 和 Node.js。实测 Python
+3.12.16、NumPy 2.3.5、SciPy 1.17.0、Node
+24.24.0。在已配好依赖的解压目录运行下方命令。Windows 也可双击
+Replay.cmd。脚本不会自动安装依赖。</li>
+<li>脚本只读 packages 中的锁定包，校验后在临时目录运行。每次新建
+runs/replay-*，不会覆盖已有演练。结束标记为 PASS - draft
+only。失败时查看相应日志。时间戳可能改变摘要，请在同一轮内比对。Start.html
+指向随包交付的 verified 快照。</li>
+<li>可选 R 路径另需 R 4.1+ 和 survival。当前未验证
+R、浏览器实际下载、Windows 双击或外部研究者独立完成率。</li>
+</ul>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> run.py</span></code></pre></div>
+<h2 id="使用边界">使用边界</h2>
+<p>锁定软件版本、确认研究草案、获得真实授权是三个独立决定。哈希仅用于比对文件内容，无法证明原始记录真实、签署有效或授权充分。本包无用户权限管理、生产数据库、自动付款或外发功能。证据出处可沿各模块
+cohort-*/references 及交付记录复核，正式立项前须重新核对适用性。</p>

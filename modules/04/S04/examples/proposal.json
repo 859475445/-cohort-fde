@@ -1,0 +1,14 @@
+{
+  "project": "PROPOSAL",
+  "version": "V1",
+  "asof": "2026-12-17",
+  "mode": "new",
+  "question": "虚构队列的辅助研究是否有必要新增实物？",
+  "rationale": "当前仅提出研究设想，先核对替代方案、参与负担和授权路径。",
+  "uses": [
+    "AUX"
+  ],
+  "transfer": "no",
+  "checks": {},
+  "stock": []
+}

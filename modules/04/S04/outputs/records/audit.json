@@ -1,0 +1,18 @@
+{
+  "project": "TRAVEL",
+  "version": "V1",
+  "asof": "2026-12-17",
+  "mode": "none",
+  "question": "通勤时长与一年内首次腰痛有何关联？",
+  "why": "虚构场景，仅使用问卷，不需要实物。",
+  "uses": [],
+  "transfer": "no",
+  "register": [],
+  "balances": [],
+  "notes": [],
+  "authorization": "NOT_EVALUATED",
+  "module": "04-RC2",
+  "hashes": {
+    "input": "b3a76e93658e3d7204206279131748df7a5917b7327693ab63a74c09fac342cc"
+  }
+}

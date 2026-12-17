@@ -1,0 +1,37 @@
+test_adjustment (test_design.Design.test_adjustment) ... ok
+test_cox (test_design.Design.test_cox) ... ok
+test_duplicate_loss (test_design.Design.test_duplicate_loss) ... ok
+test_effect (test_design.Design.test_effect) ... ok
+test_invalid_probability (test_design.Design.test_invalid_probability) ... ok
+test_link (test_design.Design.test_link) ... ok
+test_loss (test_design.Design.test_loss) ... ok
+test_no_source (test_design.Design.test_no_source) ... ok
+test_nonfinite (test_design.Design.test_nonfinite) ... ok
+test_null (test_design.Design.test_null) ... ok
+test_power (test_design.Design.test_power) ... ok
+test_precision (test_design.Design.test_precision) ... ok
+test_reference (test_design.Design.test_reference) ... ok
+test_routing (test_design.Design.test_routing) ... ok
+test_safety (test_design.Design.test_safety) ... ok
+test_scope_change (test_design.Design.test_scope_change) ... ok
+test_two_group (test_design.Design.test_two_group) ... ok
+test_units (test_design.Design.test_units) ... ok
+test_weight (test_design.Design.test_weight) ... ok
+test_zero_variance (test_design.Design.test_zero_variance) ... ok
+test_counts (test_evidence.Tests.test_counts) ... ok
+test_density (test_evidence.Tests.test_density) ... ok
+test_interval (test_evidence.Tests.test_interval) ... ok
+test_no_hr (test_evidence.Tests.test_no_hr) ... ok
+test_no_linear (test_evidence.Tests.test_no_linear) ... ok
+test_no_writeback (test_evidence.Tests.test_no_writeback) ... ok
+test_not_direct (test_evidence.Tests.test_not_direct) ... ok
+test_overlap (test_evidence.Tests.test_overlap) ... ok
+test_reviewer (test_evidence.Tests.test_reviewer) ... ok
+test_scale (test_evidence.Tests.test_scale) ... ok
+test_scenario (test_evidence.Tests.test_scenario) ... ok
+test_snapshot (test_evidence.Tests.test_snapshot) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.457s
+
+OK

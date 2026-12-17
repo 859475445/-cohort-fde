@@ -1,0 +1,67 @@
+{
+  "format": "FDE09-RC1",
+  "demo": true,
+  "origin": null,
+  "assay": null,
+  "history": [],
+  "ran": false,
+  "base": {
+    "project": "FIBER-DEMO",
+    "version": "V1",
+    "sap": "SAP-01",
+    "day": "2026-12-17",
+    "dataset": "",
+    "question": "在拟纳入的成年人中，基线每日总膳食纤维摄入量每高 5 克，与随后 3 年内首次发生任何类型糖尿病的风险有何关联？",
+    "hypothesis": "评估观察性关联，不推断个人改变摄入后的干预效果。",
+    "timing": "查看结果前拟定",
+    "deviation": "首次拟定，无变化"
+  },
+  "population": {
+    "who": "成年人，基线资格及来源待核",
+    "zero": "基线时点，既往糖尿病与待核状态须分开。",
+    "window": "3 年",
+    "outcome": "首次发生任何类型糖尿病。需区分首次记录与实际首次发病。",
+    "censor": "",
+    "compete": "",
+    "sampling": ""
+  },
+  "model": {
+    "exposure": "连续变量",
+    "contrast": "保留克/日连续值，比较相差 5 克/日的不同成年人。参考摄入量待定。",
+    "measure": "待讨论",
+    "method": "待讨论",
+    "adjust": "",
+    "assume": "预先评估线性假设。非线性时指定参考值及其上 5 克的对比。"
+  },
+  "quality": {
+    "missing": "",
+    "sensitivity": "",
+    "multiple": "",
+    "validation": "",
+    "unresolved": "前序基线分流复测和终点争议仍待核。主要效应尺度由研究者确定。"
+  },
+  "approval": {
+    "branch": "待核实",
+    "bridge": "",
+    "stat": "",
+    "pi": "",
+    "planref": ""
+  },
+  "summary": {
+    "condition": "尚未确认",
+    "dataref": "",
+    "horizon": "",
+    "a": "",
+    "n1": "",
+    "e1": "",
+    "b": "",
+    "n0": "",
+    "e0": ""
+  },
+  "audit": {
+    "location": "",
+    "check": "",
+    "note": "",
+    "owner": ""
+  }
+}

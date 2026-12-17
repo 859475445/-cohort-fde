@@ -1,0 +1,34 @@
+{
+  "project": "FIBER",
+  "version": "V1",
+  "asof": "2026-12-17",
+  "mode": "unknown",
+  "question": "在拟纳入的成年人中，基线每日总膳食纤维摄入量每高 5 克，与随后 3 年内首次发生任何类型糖尿病的风险有何关联？",
+  "why": "尚未说明是否需要实物。若既有记录可支持疾病判定，先评估记录覆盖和权限。",
+  "uses": [],
+  "transfer": "unknown",
+  "register": [],
+  "balances": [],
+  "notes": [
+    {
+      "area": "上游遗留",
+      "issue": "是否使用生物样本、跨机构链接或二次利用未知，先核查必要性及依据。",
+      "owner": "研究负责人",
+      "return_to": "01",
+      "status": "待核"
+    },
+    {
+      "area": "必要性",
+      "issue": "先查现有数据能否回答原题，暂不推定需要实物",
+      "owner": "研究负责人",
+      "return_to": "01 / 02",
+      "status": "待核"
+    }
+  ],
+  "authorization": "NOT_EVALUATED",
+  "module": "04-RC2",
+  "hashes": {
+    "input": "46f3aae10cb713fdaf265885c84b9b3ee6fd8a680b0f2f5d7b8bf22594a5e5da",
+    "scope": "a5b56f2dafdbf6ecf001ebd6cfe18341e6a6be327bd6fb0f7bc8511f4899122b"
+  }
+}

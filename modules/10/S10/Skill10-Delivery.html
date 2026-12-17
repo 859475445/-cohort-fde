@@ -1,0 +1,813 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>研究交付与归档 · Cohort FDE 10</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f4;color:#153446;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+header{background:#123548;color:white;padding:28px 5vw}main,header>div{max-width:1060px;margin:auto}main{padding:16px}
+h1{margin:6px 0;font-size:31px}header small{color:#96e4d4;letter-spacing:2px}section,details{background:white;border-radius:14px;border:1px solid #d3e2e2;margin:14px 0;padding:19px}
+button,select,input,textarea{font:inherit;color:inherit;padding:8px;border:1px solid #afc5cb;border-radius:8px;background:white;max-width:100%}button{cursor:pointer;color:#00695f;font-weight:bold;margin:4px 6px 4px 0}
+.main,button:hover{color:white;background:#00695f}input,textarea,select{display:block;width:100%;font-weight:400;margin-top:4px}textarea{resize:vertical}
+h2{font-size:20px;margin:0 0 10px}label{display:block;font-weight:600;min-width:0;margin:5px 0}
+.grid,#tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,212px),1fr));gap:8px 14px}
+#tiles{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}#tiles button{text-align:left;margin:0;padding:12px;white-space:pre-line}
+aside,.gap,.ok,.hold{border-radius:9px;padding:11px 14px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;margin:9px 0}
+aside{background:#edf4f7}.gap{background:#fff1d9;color:#86430a}.ok{background:#def3e9;color:#075849}.hold{background:#fce9e7;color:#922e20}
+summary{font-size:18px;font-weight:bold;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.7 system-ui}small{color:#496676}
+@media print{header,main> :not(#final),button{display:none}section{padding:0;border:0}}
+#kpis,#journey{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr));gap:8px}#kpis div{padding:12px;background:#edf5f4;border-radius:10px;font-size:14px}#kpis b{display:block;font-size:22px;color:#07594f}#journey button{white-space:pre-line;text-align:left;font-size:14px;margin:0;line-height:1.8}#center,#past button{overflow-wrap:anywhere}#past button{text-align:left}.strip{display:flex;justify-content:space-between;margin-bottom:12px}.strip small{color:#096b60}input[readonly]{background:#edf3f4}[hidden]{display:none!important}article{border-top:1px solid #d4e0e5;margin-top:14px;padding-top:12px}#numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}#numbers div{padding:12px;background:#e8f5f2;border-radius:10px}#numbers b{font-size:22px;display:block;color:#026658}.grid>label:has(textarea){grid-column:1/-1}#flags{white-space:pre-wrap}input[readonly]{background:#edf4f7}</style></head><body>
+<header><div><small>COHORT FDE　 /　 10 DELIVERY　 ·　 RC1</small><h1>研究交付与归档</h1>核对经费与版本，列出尚需处理的事项，保留研究者的交付决定。</div></header>
+<main>
+<aside class="gap">离线草案。只填写获准的非敏感汇总、角色与项目级索引。禁止输入个人资料、逐人数据、凭证原件或密码。关闭前请保存快照。</aside>
+<button id="case" class="main">联动演练</button><button id="over">预算超支演练</button><button id="blank">新建空白</button><button id="restore">恢复 10 快照</button><input id="file" type="file" accept=".json" hidden multiple>
+<section><h2>01　项目与交付范围</h2><button id="read">选择 07、08、09 的 JSON</button><aside>一次选择完整的 07 项目档案与 09 快照。涉及检测或 09 已关联 08 时，一并选择 08 快照。重新导入会替换当前工作单，请先保存。</aside><div id="project"></div><aside id="tip"></aside><details><summary>查看上游依据、版本与缺口</summary><pre id="origin"></pre></details></section>
+<section><h2>02　预算对账</h2><aside>按同一币种和截止日填报。未付承诺仅含已约定且未支付的部分，报价不直接计入。空白表示未知，确认无支出填 0。</aside><div id="costs"></div><button id="more">＋ 新增科目</button><div id="numbers"></div><pre id="math"></pre></section>
+<section><h2>03　归档目录</h2><aside>逐项填写机构系统内的版本索引、日期和责任角色。标记不适用时请写依据。此处只保存目录，不复制研究原件。</aside><div id="items"></div></section>
+<section><h2>04　交接与保留安排</h2><div id="handover"></div><small>调整上游、预算或归档依据后，原复核意见移入历史。程序不发送材料、不代签、不批准共享，也不执行删除或销毁。</small></section>
+<section id="final"><h2>交付与归档目录</h2><aside id="flags" class="gap"></aside><button id="save" class="main">保存可恢复快照</button><button id="export">导出复核清单</button><button id="manifest">导出来源清单</button><button id="print">打印 / 保存 PDF</button><pre id="out"></pre></section></main>
+<script>
+const prior09=(()=>{
+
+const prior=(()=>{
+
+const upstream=(()=>{
+
+const dims=[
+['伦理','01','机构审查、同意或适用决定是否覆盖本版研究目的、数据来源、共享和退出安排？','核对适用范围和撤回限制，未核实前暂停相关真实使用。'],
+['样本','04 / 08','研究问题是否确需实物？如涉及，授权用途、库存限制、样本质量与检测范围能否对应？','记录必要性。无实物也要登记人工适用性依据，有实物则回查 04，检测规划交 08 复核。'],
+['数据','02 / 05 / 06','纳排、基线、暴露、结局和缺失口径是否一致？整改是否复测，终点争议与随访分母是否可追溯？','02 核对字段，05 复测，06 复核终点。定义变化回 01，并重审 03 和 09。'],
+['效能','03','主要估计量、效应尺度、可用人数或事件数、失访假设和精度依据是否匹配？','核对方法和输入来源。描述性研究可说明精度依据，不直接套用固定功效阈值。'],
+['预算','10','经费版本是否覆盖随访、复核、数据管理及适用的检测成本？资金缺口是否有处置记录？','先由经费负责人核对现有预算并登记索引，10 后续归档。不必等待 10 开发。'],
+['安全','01','参与者负担与风险、访问控制、数据最小化、异常报告和应急责任是否有依据？','由项目及安全责任角色核实。存在风险时暂停受影响的操作，按机构程序处理。']];
+const H={question:'研究问题与拟开展的具体工作',project:'项目代号',version:'研究方案版本',asof:'核查基准日',purpose:['本次用途','待讨论','方案预审','专项检测准备','正式分析准备'],material:['实物样本','尚未决定','仅使用已有数据','涉及实物样本'],up:'上游材料版本清单与未决项索引（01–06）',open:['上游适用项与未决事项','尚未逐项核实','仍有未决事项','已人工核对无未决项'],trace:'上游核对记录索引与责任角色'};
+const F={state:['依据状态','待核','已有依据','存在冲突','受限或撤回'],ref:'依据代号、版本与原文位置',issued:'依据日期',until:'有效截止或下次复核日',scope:'依据覆盖的方案版本',fact:'可复算值或范围说明',gap:'未决问题或相反口径',action:'下一步或处置说明',owner:'责任角色',due:'整改期限',review:'线下复核索引与复核角色',when:'线下复核日期'};
+const O={choice:['本轮意见','尚未决定','继续讨论','退回补证','确认当前工作单'],why:'理由及仍需保留的风险',pi:'项目负责人复核索引与日期'};
+const group=i=>i===1?{...F,state:[...F.state,'不适用（仅数据）']}:F;
+const label=v=>Array.isArray(v)?v[0]:v,empty=g=>Object.fromEntries(Object.entries(g).map(([k,v])=>[k,Array.isArray(v)?v[1]:'']));
+const date=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&s>='1900-01-01'&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
+function draft(){return {format:'FDE07-RC2',docs:[],tracking:freshTrack(),demo:false,h:empty(H),rows:dims.map((_,i)=>empty(group(i))),o:empty(O),hist:[]}}
+function validate(m){
+ if(m&&m.format==='FDE07-RC1'&&!('docs' in m)&&!('tracking' in m))m={...m,format:'FDE07-RC2',docs:[],tracking:freshTrack()};
+ const exact=(a,b)=>a&&typeof a==='object'&&!Array.isArray(a)&&Object.keys(a).length===Object.keys(b).length&&Object.keys(b).every(k=>Object.hasOwn(a,k));
+ const check=(o,g)=>exact(o,g)&&Object.entries(g).every(([k,v])=>typeof o[k]==='string'&&o[k]===o[k].trim()&&o[k].length<=2000&&(!Array.isArray(v)||v.slice(1).includes(o[k]))&&(!['asof','until','issued','when','due'].includes(k)||!o[k]||date(o[k])));
+ if(!m||!Array.isArray(m.docs)||m.docs.length>7||!m.docs.every(checkDoc)||new Set(m.docs.map(x=>x.slot)).size!==m.docs.length||!exact(m.tracking,freshTrack())||!Object.values(m.tracking).every(x=>check(x,{owner:'',due:'',record:''})))throw Error('联动格式异常');
+ if(!exact(m,draft())||m.format!=='FDE07-RC2'||typeof m.demo!=='boolean'||!check(m.h,H)||!check(m.o,O)||!Array.isArray(m.rows)||m.rows.length!==6||!m.rows.every((r,i)=>check(r,group(i)))||!Array.isArray(m.hist)||!m.hist.every(x=>typeof x==='string'&&x.length<=60000))throw Error('快照格式错误');
+ return m
+}
+function assess(m){
+ let {h}=m,top=[],closed=[],lines=[],tips=['请先选本次要讨论的工作。','可先讨论方案、核对公开资料、使用虚构数据走查。','准备检测前需核对实物、用途、批次与限制。此页不发起检测。','按本次分析人群、数据版本和终点定义核对，不调用真实数据。'];
+ if(!h.question||!h.project||!h.version||!h.up||!date(h.asof)||h.purpose==='待讨论')top.push('补齐研究问题、项目、版本、用途、基准日及上游索引。');
+ if(h.open!=='已人工核对无未决项'||!h.trace)top.push('复核 01–06 的适用范围、未决问题及处理索引，不能仅凭软件版本确认。');
+ if(h.purpose==='专项检测准备'&&h.material!=='涉及实物样本')top.push('专项检测准备与当前实物路径不一致，请先讨论是否仅使用既有结果。');
+ let rows=m.rows.map((r,i)=>{
+ let [name,route,q,next]=dims[i],problems=[],critical=['存在冲突','受限或撤回'].includes(r.state);
+ if(critical||r.state==='待核')problems.push(r.state);
+ if(i===1){
+ if(h.material==='尚未决定')problems.push('先确认实物适用性');
+ if(h.material==='仅使用已有数据'&&r.state!=='不适用（仅数据）')problems.push('需人工登记不适用依据');
+ if(h.material!=='仅使用已有数据'&&r.state==='不适用（仅数据）')problems.push('不适用声明与实物路径不符');
+ }
+ if(r.state==='存在冲突'&&!r.gap)problems.push('补记相反口径及来源');
+ if(!r.ref||!r.fact||!r.owner)problems.push('缺少出处、范围说明或责任角色');
+ if(!h.version||r.scope!==h.version)problems.push('方案版本待核');
+ if(!date(r.issued)||!date(r.until)||!date(h.asof))problems.push('日期待核');
+ else if(r.issued>h.asof||r.issued>r.until)problems.push('依据日期顺序异常');
+ else if(r.until<h.asof)problems.push('已过登记期限');
+ if(r.gap)problems.push('未决事项仍开放');
+ if(!r.review||!date(r.when))problems.push('缺少线下复核索引或日期');
+ else if(r.when<r.issued||r.when>h.asof||r.when>r.until)problems.push('复核日期不在有效范围');
+ if(problems.length){
+ if(!r.action||!date(r.due))problems.push('补处理计划及期限');
+ else if(r.due<h.asof)problems.push('整改已逾期');
+ }else closed.push(name);
+ let state=critical?'暂停相关操作':problems.length?'待补核':r.state==='不适用（仅数据）'?'已登记不适用':'已登记复核';
+ lines.push('\n'+name+'　'+state+'　回流 '+route,q,...Object.entries(group(i)).map(([k,v])=>label(v)+'　'+(r[k]||'未填')),problems.join(' · '),problems.length?next:'如上游材料变化请重审。');
+ return {state,problems,critical,route,name,next}
+ });
+ if(m.o.choice==='确认当前工作单'&&(!m.o.pi||!m.o.why))top.push('确认意见缺少负责人索引或理由。');
+ if(['继续讨论','退回补证'].includes(m.o.choice))top.push('研究者选择继续讨论或退回补证。');
+ const link=inspect(m);
+ if(m.docs.length){
+ top.push(...link.stop);
+ for(let {k} of link.tasks){
+ let v=m.tracking[k];
+ if(k==='03'&&m.docs.find(x=>x.slot===k).version!=='03-RC2'&&!v.record)top.push('03 版本差异需在处理说明中明确记录版本核查结论及索引。');
+ if(!v.owner||!date(v.due)||!v.record)top.push(k+' 的处理记录待补'+(date(v.due)&&v.due<h.asof?'，已逾期':'')+' → '+routes[k])
+ }
+ }
+ let pending=rows.filter(x=>x.problems.length),summary=top.length||pending.length?'保留草案，暂不转入正式分析或实物操作。':'六维登记项齐备，交项目负责人和职能负责人复核。';
+ let queue=pending.sort((a,b)=>Number(b.critical)-Number(a.critical)).map(x=>x.name+' → '+x.route+'　'+x.next);
+ let guidance=tips[H.purpose.indexOf(h.purpose)-1];
+ let report=['07 就绪复核记录 RC3　'+(m.demo?'虚构演练（含修改）':'手工登记，未验证原件'),...Object.entries(H).map(([k,v])=>label(v)+'　'+(h[k]||'未填')),guidance,summary,...top,...queue,link.report,...lines,'\n研究者意见',...Object.entries(O).map(([k,v])=>label(v)+'　'+(m.o[k]||'未填')),'上游变化时，07 及相关 08、09、10 材料待重审。登记不代表授权、伦理决定或项目批准。','历史变更（本地记录，非签名）',...m.hist].join('\n');
+ return {rows,top,summary,queue,report,guidance}
+}
+function modify(m,index,k,v){
+ let target=index===-1?m.h:index===-2?m.o:m.rows[index];if(target[k]===v)return;
+ let h=m.hist,ts=new Date().toISOString();
+ if(index===-1&&m.docs.length&&!['trace','open'].includes(k)){
+ m.hist.push(ts+'　原联动处理 '+JSON.stringify(m.tracking));m.tracking=freshTrack();
+ if(m.h.trace)m.hist.push(ts+'　原上游复核 '+m.h.trace);
+ m.h.trace='';m.h.open='尚未逐项核实'
+ }
+ if(index!==-2){
+ if(index===-1&&!['asof','open','trace'].includes(k)&&m.h.trace){h.push(ts+'　原上游记录 '+m.h.trace);m.h.trace='';m.h.open='尚未逐项核实'}
+ let affected=index===-1&&k!=='asof'?m.rows:index>=0&&k!=='review'&&k!=='when'?[target]:[];
+ for(let r of affected)if(r.review||r.when){
+ h.push(ts+'　'+dims[m.rows.indexOf(r)][0]+'　重审前 '+JSON.stringify(r));r.review='';r.when=''
+ }
+ if(m.o.pi||m.o.choice!=='尚未决定'||m.o.why){h.push(ts+'　原意见 '+JSON.stringify(m.o));m.o=empty(O)}
+ }
+ if(target[k]&&['gap','state','ref','version','up','review','when','asof','material','purpose','choice','pi'].includes(k))h.push(ts+'　'+(index<0?'项目':dims[index][0])+'　'+k+'　原值 '+target[k]);
+ target[k]=v
+}
+function example(n){
+ let m=draft();if(!n)return m;m.demo=true;
+ m.h={open:n===1?'仍有未决事项':'已人工核对无未决项',trace:n===1?'':'SIM-UP-V1 项目组',project:n===1?'FIBER-DEMO':'COMMUTE-DEMO',version:'V1',asof:'2026-12-17',purpose:'正式分析准备',material:n===1?'尚未决定':'仅使用已有数据',question:n===1?'成年人基线每日总膳食纤维摄入量每高 5 克，与随后 3 年内首次发生任何类型糖尿病的风险有何关联？':'通勤方式与一年内首次离职有何关联？',up:n===1?'01–04 RC2、05 RC2、06 RC2 各自的示例，非同一真实项目。':'虚构清单 SIM-01 至 SIM-06 V1，仅测试登记流程。'};
+ if(n===1){
+ let issues=['招募来源、实际用途与授权路径待核。','04 未确认实物必要性。','05 的 3 个模拟待核情景未复测。06 的 4 条虚构争议线索仍需核实，不能合并计数。','03 尚未确定主要估计量和正式计算参数。','未提供本项目分项预算。','未提供访问权限与异常处置依据。'];
+ m.rows.forEach((r,i)=>Object.assign(r,{state:i===2?'存在冲突':'待核',gap:issues[i],action:dims[i][3],owner:['伦理联络','样本管理','数据与终点复核','统计复核','经费管理','安全管理'][i]}))
+ }else{
+ let facts=['虚构用途与同意范围一致','仅使用汇总记录，无实物用途','调岗与离职已按规则区分，模拟复测已记录','虚构精度工作单已核对目标与分母','模拟分项资源覆盖复核工作','模拟访问范围、异常升级与退出规则已登记'];
+ m.rows.forEach((r,i)=>Object.assign(r,{state:i===1?'不适用（仅数据）':'已有依据',ref:'SIM-'+(i+1)+' V1 §2',scope:'V1',fact:facts[i],owner:dims[i][0]+'组',issued:'2026-11-01',until:'2027-01-31',when:'2026-12-05',review:'模拟复核组 SIM-R'+i}))
+ }
+ return m
+}
+const slots={'01':'研究范围','02':'基线清单','02Q':'基线问题表','03':'设计结果','04':'样本核查','05':'试运行','06':'随访'};
+const routes={'01':'01 研究负责人 → 伦理、数据、安全','02':'02 数据组 → 数据','02Q':'02 质控组 → 数据','03':'03 统计组 → 效能','04':'04 样本组 → 样本、伦理','05':'05 试运行组 → 数据、安全','06':'06 随访组 → 数据、效能'};
+const str=x=>typeof x==='string'&&x.trim()!==''&&x.length<=2000;
+const hashOk=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
+function need(v,msg='文件格式不完整或不在支持清单中'){if(!v)throw Error(msg)}
+function csv(s){
+ let rows=[],row=[],v='',quoted=false;
+ for(let i=0;i<s.length;i++){
+ let c=s[i];
+ if(c==='"'){if(quoted&&s[i+1]==='"'){v+='"';i++}else quoted=!quoted}
+ else if(!quoted&&(c===','||c==='\n')){row.push(v);v='';if(c==='\n'){if(row.some(Boolean))rows.push(row);row=[]}}
+ else v+=c
+ }
+ need(!quoted);if(v||row.length)rows.push([...row,v]);
+ need(rows.shift()?.join(',')==='变量,问题,数量,建议,角色,处理状态,处理依据,复核版本'&&rows.every(x=>x.length===8&&str(x[0])&&str(x[1])));
+ return rows
+}
+function fileRow(){return {plan:'',slot:'',digest:'',scope:'',dict:'',question:'',code:'',version:'',mode:'',asof:'',demo:false,notes:[]}}
+function parseFile(raw,digest){
+ need(hashOk(digest));let s=raw.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').trim(),d=fileRow();d.digest=digest;
+ const note=t=>{if(d.notes.length<30)d.notes.push(t.slice(0,300));else if(d.notes.length===30)d.notes.push('还有其他项目，请复核来源全文。')};
+ if(s.startsWith('队列试运行工作单')){
+ let a=s.split('\n');need(a[0].includes('05 RC1')&&s.includes('研究者意见　')&&s.includes('复测')&&s.includes('仅比较各项登记目标'));
+ d.slot='05';d.version='05 RC1';d.code=a[2]||'';d.question=a[3]||'';d.demo=a[1].includes('虚构');d.mode='文本导出';
+ if(!a[2]||!a[3]||a[2].includes('待填')||a[3].includes('待补'))note('项目版本或研究问题待补');
+ if(!s.includes('已登记机构核对索引'))note('核对试运行权限及适用路径');
+ let item='指标',n=0;
+ for(let line of a){
+ if(/^\d+　/.test(line))item=line.split('　')[1]||'未命名';
+ if(/^独立复核意见与索引　未填/.test(line))note(item+' · 缺独立复核记录');
+ if(/^首轮 /.test(line)&&line.includes('　复测 ')){n++;note(item+' · '+line)}
+ }
+ if(!n)note('未检出完整的两轮记录行，回查原工作单');
+ note('核查多行文本、项目代号和研究问题的对应关系');
+ }else if(s.startsWith('变量,问题,')){
+ let r=csv(s);d.slot='02Q';d.mode='问题表';let open=r.filter(x=>!x[5]||/待|未|冲突/.test(x[5])||!x[6]||!x[7]);
+ note('共 '+r.length+' 项，待核或缺依据 '+open.length+' 项。需核对与 02 清单同批。');
+ open.slice(0,12).forEach(x=>note(x[0]+' · '+x[1]+' → '+x[4]))
+ }else if(/^# 01　队列研究设计草案/.test(s)){
+ d.slot='01';d.code=s.split('\n')[0].split('｜').pop().trim();d.question=s.match(/^当前问题　(.+)$/m)?.[1]||'';need(str(d.question)&&s.includes('|事项|状态|'));d.mode='草案 MD';
+ note('MD 无法比对 JSON 摘要，建议换用 01 范围 JSON');
+ for(let l of s.split('\n'))if(/^\|[^|]+\|(待核|候选|冲突)\|/.test(l))note(l.split('|').slice(1,3).join(' · '))
+ }else{
+ let x=JSON.parse(s);need(x&&typeof x==='object'&&!Array.isArray(x));
+ if(str(x.summary)&&Array.isArray(x.items)&&x.sources&&str(x.code)){
+ d.slot='01';d.code=x.code;d.question=x.summary;d.mode='范围 JSON';d.demo=/demo/i.test(x.code);
+ need(x.items.length&&x.items.every(a=>Array.isArray(a)&&str(a[0])&&str(a[1])&&str(a[2])));
+ x.items.filter(a=>a[1]!=='已述').forEach(a=>note(a[0]+' · '+a[1]+' · '+a[2]));
+ }else if(/^02-RC\d+$/.test(x.version)&&hashOk(x.sha256?.dictionary)&&str(x.mode)){
+ d.slot='02';d.version=x.version;d.mode=x.mode;d.dict=x.sha256.dictionary;d.scope=x.sha256.scope||'';d.demo=x.mode==='synthetic';
+ if(x.mode==='plan')note('只有设计方案，缺少实际基线质控结果');
+ }else if(/^03-RC\d+$/.test(x.version)&&Array.isArray(x.results)&&hashOk(x.hashes?.config)&&str(x.mode)){
+ d.slot='03';d.version=x.version;d.mode=x.mode;d.scope=x.hashes.scope||'';d.dict=x.hashes.dictionary||'';d.demo=x.mode==='simulation';
+ if(!x.results.length)note('未输出正式样本量或精度计算，需复核目标与输入');
+ else note('结果 '+x.results.length+' 组，核对计算假设、使用范围与统计复核索引');
+ }else if(/^04-RC\d+$/.test(x.module)&&str(x.project)&&str(x.question)&&str(x.version)&&date(x.asof)&&Array.isArray(x.notes)&&Array.isArray(x.register)&&['none','unknown','existing','new','both'].includes(x.mode)){
+ d.slot='04';d.version=x.module;d.code=x.project;d.question=x.question;d.scope=x.hashes?.scope||'';d.mode=x.mode;d.asof=x.asof;d.plan=x.version;
+ if(x.mode==='unknown')note('实物必要性待讨论');
+ x.notes.forEach(y=>{need(str(y.issue));note(y.area+' · '+y.issue+' → '+y.return_to)});
+ note('用途和授权仍需人工查验');
+ }else if(x.type==='FDE06-RC2'||x.format==='FDE06-RC1'){
+ d.slot='06';d.version=x.type||x.format;d.demo=x.demo;let multi=!!x.type;
+ need(typeof x.demo==='boolean');d.mode=multi?'多轮':'单轮兼容格式';
+ d.code=multi?x.h.code:x.project;d.asof=multi?x.h.cut:x.asof;d.question=multi?x.h.topic:x.question;
+ need(str(d.code)&&date(d.asof)&&str(d.question));
+ if(multi){
+ need(Array.isArray(x.links)&&Array.isArray(x.r)&&Array.isArray(x.b)&&x.a);
+ if(!x.links.length)note('未关联单轮工作单');
+ if(x.a.date!==x.h.cut||!x.a.proof||!x.a.definition)note('跨轮去重汇总日期或复核依据待核');
+ note('复核轮次覆盖、失效关联及去重分母，不相加各轮人数');
+ }
+ for(let y of multi?x.links:[{sheet:x}]){
+ let v=y.sheet;need(v?.format==='FDE06-RC1'&&Array.isArray(v.issues)&&v.demo===d.demo);
+ if(multi){let b=x.b.find(b=>x.r.some(r=>JSON.stringify([b.id,r.id])===y.pair&&JSON.stringify([x.h.code,b,r,x.h.cut])===y.stamp));
+ if(!b||v.asof!==d.asof){note('存在失效关联，退回 06 核对');continue}}
+ if(v.access!=='已登记核查索引'||!v.ref)note('随访权限待核');
+ if(v.upstream)note('前序说明 · '+v.upstream);
+ if(+v.pending||+v.open)note('本轮待回 '+v.pending+'，其他待办 '+v.open+'，期限 '+v.due);
+ if(+v.lost&&!v.lossref)note('失访缺人工依据');
+ v.issues.forEach(a=>{if(a.status!=='已登记人工结论'||!a.record||!a.evidence||!a.owner)note('终点争议 · '+a.kind+' · '+a.qty+' 条 · '+a.owner+' · '+a.due+(date(a.due)&&a.due<d.asof?' 已逾期':''))});
+ }
+ }else throw Error('不支持该文件。请只选上游标准化交付物。')
+ }
+ need(checkDoc(d));return d
+}
+function checkDoc(d){
+ const shape=fileRow();return d&&Object.keys(d).every(k=>Object.hasOwn(shape,k))&&Object.keys(shape).every(k=>typeof d[k]===typeof shape[k]&&(typeof d[k]!=='string'||d[k].length<=2000))&&Object.hasOwn(slots,d.slot)&&hashOk(d.digest)&&(!d.scope||hashOk(d.scope))&&(!d.dict||hashOk(d.dict))&&Array.isArray(d.notes)&&d.notes.length<=31&&d.notes.every(x=>typeof x==='string'&&x.length<=300)
+}
+function combine(old,list){
+ let seen=new Set();for(let d of list){need(checkDoc(d));need(!seen.has(d.slot),'同批选入同一模块的多份版本，请先选定一份。');seen.add(d.slot)}
+ need(list.length);
+ let replaced=old.some(d=>d.slot==='02'&&list.some(x=>x.slot==='02'&&x.digest!==d.digest));
+ return [...old.filter(d=>!seen.has(d.slot)&&!(replaced&&d.slot==='02Q')),...list].sort((a,b)=>a.slot.localeCompare(b.slot))
+}
+function inspect(m){
+ const docs=m.docs,by=k=>docs.find(d=>d.slot===k),tasks=[],stop=[],pass=[];
+ if(!docs.length)return {tasks,stop,pass,report:'未联动导入，按人工清单复核。'};
+ const s=by('01'),q=by('02'),z=by('03'),u=by('04');
+ for(let k of Object.keys(slots)){
+ let d=by(k);
+ if(!d){stop.push(k+' 缺少'+slots[k]+' → '+routes[k]);continue}
+ let a=[...d.notes];
+ if(d.demo)a.unshift('含模拟标记，仅供演练');
+ if(['02','03','04'].includes(k)){
+ if(d.version!==k+'-RC2')a.unshift('版本差异：锁定包 '+k+'-RC2，文件标记 '+d.version+'。核实生成器与来源版本');
+ if(!d.scope||s?.mode!=='范围 JSON')a.push('缺可比的 01 JSON 摘要，人工核对版本');
+ else if(d.scope!==s.digest)stop.push(k+' 与 01 文件摘要不符，核对原件并重新导出 → '+routes[k]);
+ else pass.push('01 ↔ '+k+' 范围摘要一致');
+ }
+ if(d.asof&&date(m.h.asof)&&d.asof>m.h.asof)stop.push(k+' 来源晚于基准日，核对截止日期');
+ if(k==='04'){
+ if(m.h.version&&u.plan!==m.h.version)stop.push('04 方案 '+u.plan+' 与当前 '+m.h.version+' 不同');
+ if(m.h.project&&m.h.project!==u.code)stop.push('04 项目代号与当前项目不一致');
+ if(m.h.material!=='尚未决定'&&u.mode!=='unknown'&&(u.mode==='none')!==(m.h.material==='仅使用已有数据'))stop.push('04 实物路径与当前声明冲突');
+ }
+ if(s&&['04','05'].includes(k)&&d.question!==s.question)stop.push(k+' 与 01 研究问题文本不同，请核对同版来源');
+ if(k==='06')a.push('核对汇总轮次及主题归属，06 主题为自由文本');
+ if(d.code)a.push('来源代号 '+d.code+'，需核实映射');
+ if(!a.length)a.push('核对来源、范围和版本');
+ tasks.push({k,a})
+ }
+ if(q&&z){
+ if(!z.dict)tasks.find(t=>t.k==='03').a.push('缺 03 字典摘要，核对统计输入');
+ else if(q.dict!==z.dict)stop.push('02 与 03 字典摘要不符，核对字段后重跑 03');
+ else pass.push('02 ↔ 03 字典摘要一致')
+ }
+ if(docs.some(d=>d.demo)&&!m.demo)stop.push('当前材料含模拟数据，不能作为实际项目证据');
+ const report=['联动检查 · 仅供研究者复核',...stop,...pass,...tasks.flatMap(({k,a})=>{
+ let d=by(k),v=m.tracking[k];
+ return ['\n'+k+' '+slots[k]+'　'+d.version+' '+d.mode+' '+d.asof+' '+d.plan,'SHA-256 '+d.digest,d.question,...a.map(x=>'• '+x),routes[k],'经办 '+(v.owner||'待填')+'　期限 '+(v.due||'待填')+'　处理及复核索引 '+(v.record||'未登记')]
+ })].join('\n');
+ return {tasks,stop,pass,report}
+}
+function freshTrack(){return Object.fromEntries(Object.keys(slots).map(k=>[k,{owner:'',due:'',record:''}]))}
+function applyDocs(m,docs){
+ let before=m.docs.map(d=>d.digest).join(),next=docs.map(d=>d.digest).join();if(before===next)return;
+ let ts=new Date().toISOString();
+ for(let d of m.docs)m.hist.push(ts+'　原联动 '+JSON.stringify([d,m.tracking[d.slot]]));
+ m.docs=docs;m.tracking=freshTrack();
+ let s=docs.find(x=>x.slot==='01');
+ 
+ for(let r of m.rows){if(r.review||r.when)m.hist.push(ts+'　原复核 '+JSON.stringify(r));r.review='';r.when=''}
+ m.hist.push(ts+'　原上游及意见 '+JSON.stringify([m.h,m.o]));
+ m.o=empty(O);m.h.trace='';m.h.open='尚未逐项核实';m.h.up=docs.map(x=>x.slot+' '+x.version+' '+x.digest.slice(0,12)).join(' / ');
+}
+const clone=x=>JSON.parse(JSON.stringify(x));
+const revision=n=>'R'+String(n).padStart(3,'0');
+const archiveTag='Cohort-FDE-Project-1';
+const ident=(book,entry)=>book.id+' / '+revision(entry.seq)+' / '+entry.uid;
+function diff(a,b){
+ if(!a)return ['首次建档'];
+ const changes=[],show=v=>String(v||'未填').slice(0,110);
+ for(let k of Object.keys(H))if(a.h[k]!==b.h[k])changes.push(label(H[k])+'　'+show(a.h[k])+' → '+show(b.h[k]));
+ for(let k of Object.keys(slots)){
+ let x=a.docs.find(d=>d.slot===k),y=b.docs.find(d=>d.slot===k);
+ if(x?.digest!==y?.digest)changes.push(k+' '+slots[k]+'　'+(x?.digest.slice(0,12)||'缺件')+' → '+(y?.digest.slice(0,12)||'缺件'));
+ if(JSON.stringify(a.tracking[k])!==JSON.stringify(b.tracking[k]))changes.push(k+' 整改记录变化');
+ }
+ b.rows.forEach((r,i)=>{
+ let f=Object.keys(r).filter(k=>r[k]!==a.rows[i][k]);
+ if(f.length)changes.push(dims[i][0]+'　'+f.map(k=>label(F[k])+'（'+show(a.rows[i][k])+' → '+show(r[k])+'）').join('、')+(a.rows[i].review&&!r.review?'（旧意见待重审）':''))
+ });
+ if(JSON.stringify(a.o)!==JSON.stringify(b.o))changes.push('研究者意见有变更');
+ if(!changes.length&&JSON.stringify(a.hist)!==JSON.stringify(b.hist))changes.push('仅变更历史更新');
+ return changes
+}
+function uuid8(){return Array.from(crypto.getRandomValues(new Uint8Array(6)),v=>v.toString(16).padStart(2,'0')).join('').toUpperCase()}
+function commit(book,current,reason,uid,now){
+ validate(current);
+ need(current.h.project&&current.h.version&&current.h.question,'请填写项目代号、研究方案版本和研究问题，或先保存临时快照。');
+ need(!book||book.id===current.h.project&&book.demo===current.demo,'项目代号或演练属性不一致，请另建项目。');
+ guardProject(book,current,current.docs);
+ need(current.demo||!current.docs.some(d=>d.demo),'模拟材料请在演练项目内归档。');
+ let last=book?.versions.at(-1);
+ if(last&&!diff(last.data,current).length)return book;
+ need(str(reason.trim())&&reason.trim().length<=500,'请简述本次修改，便于下一位复核者追溯。');
+ let b=book?{...book,versions:[...book.versions]}:{type:archiveTag,id:current.h.project,demo:current.demo,versions:[]};
+ b.versions.push({seq:b.versions.length+1,uid,parent:last?.uid||'',time:now,reason:reason.trim(),data:clone(current)});
+ return validateBook(b)
+}
+function validateBook(b){
+ need(b?.type===archiveTag&&str(b.id)&&typeof b.demo==='boolean'&&Array.isArray(b.versions)&&b.versions.length>0&&Object.keys(b).length===4,'项目档案格式有误');
+ let prev='',seen=new Set();
+ for(let [i,v] of b.versions.entries()){
+ need(v&&Object.keys(v).length===6&&v.seq===i+1&&v.parent===prev&&typeof v.uid==='string'&&/^[A-F0-9]{12}$/.test(v.uid)&&!seen.has(v.uid)&&str(v.time)&&Number.isFinite(Date.parse(v.time))&&str(v.reason)&&v.reason.length<=500,'修订顺序、编号或记录有误');
+ need(v.data?.format==='FDE07-RC2'&&validate(v.data).h.project===b.id&&v.data.demo===b.demo&&v.data.h.version&&v.data.h.question,'存在跨项目或不完整的版本');
+ guardProject(b,v.data,v.data.docs);prev=v.uid;seen.add(prev)
+ }return b
+}
+function reopen(book,seq){
+ let v=book.versions[seq-1];need(v,'不存在该修订');
+ let x=clone(v.data);x.hist.push(new Date().toISOString()+'　从 '+ident(book,v)+' 复制为待重审草稿，保留旧版供查阅。');
+ x.h.trace='';x.h.open='尚未逐项核实';x.o=empty(O);x.tracking=freshTrack();
+ for(let r of x.rows){r.review='';r.when=''}
+ return x
+}
+function guardProject(book,x,list){
+ const bank=list.find(d=>d.slot==='04'),id=book?.id||x.h.project;
+ need(!bank||!id||bank.code===id,'04 项目代号不同，请先核对来源或另建档案。');
+ if(book&&!book.demo)need(!list.some(d=>d.demo),'当前为非演练档案，请另开演练。')
+}
+function propose(x,docs){
+ let bank=docs.find(d=>d.slot==='04'),scope=docs.find(d=>d.slot==='01');
+ let changes={};
+ for(let [k,v] of Object.entries({project:bank?.code,version:bank?.plan,question:scope?.question||bank?.question})){
+ if(!x.h[k]&&str(v))changes[k]=v
+ }
+ return changes
+}
+function overview(x,book){
+ let a=assess(x),last=book?.versions.at(-1),dirty=!last||diff(last.data,x).length>0;
+ let id=last?ident(book,last)+(dirty?' 后的未归档草稿':''):'未建档草稿';
+ let tasks=[],expired=[],steps=[];
+ for(let k of Object.keys(slots)){
+ let d=x.docs.find(y=>y.slot===k),t=x.tracking[k];
+ let open=!d||!t.owner||!t.record||!date(t.due);
+ if(d&&open)tasks.push(k);
+ if(d&&!t.record&&date(t.due)&&date(x.h.asof)&&t.due<x.h.asof)expired.push(k+' '+slots[k]+' · '+t.owner+' · '+t.due);
+ steps.push([k+' '+slots[k],d?d.version||'未标版本':'—',d?d.digest.slice(0,12):'—',d?(open?'待复核':'已登记处理'):'未导入'])
+ }
+ let issues=a.rows.filter(y=>y.problems.length);
+ x.rows.forEach((r,i)=>{if(a.rows[i].problems.length&&date(x.h.asof)&&date(r.due)&&r.due<x.h.asof)expired.push(dims[i][0]+' · '+r.owner+' · '+r.due)});
+ const blocks=inspect(x).stop;
+ let todo=[...blocks,...expired.map(s=>'逾期 '+s),...a.queue,...a.top.filter(s=>!blocks.includes(s))];
+ let title=(x.h.project||'新项目')+'　'+(x.demo?'虚构演练':'项目草案')+'　方案 '+(x.h.version||'待填');
+ let info=[['已导入材料',x.docs.length+' / 7'],['待处理材料',tasks.length+' 份'],['待核维度',issues.length+' / 6'],['逾期记录',expired.length+' 项']];
+ let report=[title,id,'软件 07 RC3　核查基准 '+(x.h.asof||'未填'),x.h.question,info.map(z=>z.join(' ')).join('　'),a.summary,...steps.map(z=>z.join('　')),'07 六维核查　'+a.summary,'08 专项检测　'+(x.h.material==='仅使用已有数据'?'仅数据路径，适用性待人工核实':'是否启用待研究者判断')+'　｜　09 分析、10 交付　未自动推进',...todo,'修订历史（UTC）',...(book?.versions||[]).map(v=>ident(book,v)+'　'+v.time+'　方案 '+v.data.h.version+'　'+v.reason)].join('\n');
+ return {id,title,steps,todo,info,report,dirty}
+}
+
+return {validateBook,assess,date,ident}
+})();
+const base={project:'项目代号',version:'研究方案版本',asof:'本次核查日期',question:'研究问题与拟比较的人群',path:['本次路径','暂缓判断','仅复用已有结果','拟新增检测'],why:'路径理由与测量的增量价值',source:'证据版本、项目级位置与日期',rights:'用途、访问和回传权限的外部核查索引',limitations:'现有记录覆盖、单位、时点和可比性限制'};
+const guides=['先说明已有信息还缺什么。未选路径时不推算检测量。','可省去新增检测成本。需核实已有结果的来源、缺失、单位、时间和选择偏倚，数据使用权限仍要核查。','新增测量可补充特定信息，也会改变可测人群、预算和误差来源。请回到 04、07 核实实物用途。'];
+const design={target:'拟测指标、测量时点与研究角色',strategy:['抽样设计','待讨论','全体符合条件者','分层内等概率随机抽样','复杂抽样或其他'],frame:'抽样框版本、覆盖和排除依据',stats:'03 规模依据、统计假设及 09 分析约定',stock:'04 可用范围与限制索引',axis:'分组因素与其他潜在批次混杂因素'};
+const strategyTips=['先确认目标人群与抽样框，不提供默认比例。','覆盖抽样框内全体。核对未覆盖者和资源，不能据此排除选择偏倚。','仅在层内简单随机、不放回时，计划纳入概率为该层计划人数除以符合条件人数。比例不同时，09 需核实目标量、权重与方差。','例如巢式病例对照或病例队列。须由统计师核查风险集、重叠与纳入概率。此处只核对已去重的工作量，不计算简单概率。'];
+const group={label:'比较组代号',eligible:'符合条件人数',planned:'计划主要测量人数'};
+const lot={label:'批次代号',capacity:'总容量',qc:'质控占位',reserve:'复测预留'};
+const cost={currency:'币种',unit:'每人主要测量单价',fixed:'每批固定费用',other:'其他费用合计',budget:'可用预算',quote:'报价版本、日期及计费范围'};
+const quality={blind:'盲法、分配复核与解盲权限',criteria:'平台质量标准、失败与复测规则索引',returns:'回传字段、单位、缺失码、版本及验收规则',partner:['合作方式','待确认','机构内部','外部合作']};
+const vendor={agreement:'外部用途、接收方与协议版本',transfer:'交接、访问、保留与后续处置约定',contact:'异常责任角色、复核与退回安排'};
+const review={conflict:'未决事项、相反口径及处理计划',owner:'责任角色',due:'复核期限',platform:'平台或资料负责人意见索引及日期',statistician:'统计师意见索引及日期',choice:['本轮研究者意见','尚未决定','继续讨论','退回修改','确认本轮工作单'],reason:'研究者理由与日期'};
+const defs={base,design,cost,quality,vendor,review},label=v=>Array.isArray(v)?v[0]:v,empty=g=>Object.fromEntries(Object.entries(g).map(([k,v])=>[k,Array.isArray(v)?v[1]:'']));
+const count=s=>/^\d{1,6}$/.test(s),money=s=>/^\d{1,7}(\.\d{1,2})?$/.test(s),cents=s=>Math.round(Number(s)*100),date=upstream.date;
+function fresh(){let x={format:'FDE08-RC1',demo:false,origin:null,groups:[],lots:[],history:[]};for(let [k,g] of Object.entries(defs))x[k]=empty(g);return x}
+function from07(b){
+ upstream.validateBook(b);let v=b.versions.at(-1),m=v.data,h=m.h,a=upstream.assess(m),x=fresh();
+ x.demo=b.demo;x.origin={id:upstream.ident(b,v),project:b.id,version:h.version,question:h.question,asof:h.asof,material:h.material,purpose:h.purpose,summary:a.summary,flags:[...a.top,...a.queue,...m.rows.flatMap((r,i)=>r.gap?[a.rows[i].name+' · '+r.gap]:[])]};
+ Object.assign(x.base,{project:b.id,version:h.version,question:h.question,asof:h.asof});return x
+}
+function trial(i){
+ let x=fresh();if(!i)return x;x.demo=true;
+ Object.assign(x.base,{project:i===1?'FIBER-RECORDS':'NUTRI-DEMO',version:'V1',asof:'2026-12-17',question:i===1?'基线每日膳食纤维摄入量每高 5 克与成年人三年内首次发生任何类型糖尿病有何关联？':'基线营养指标与成年人后续健康结局有何关联？',path:i===1?'仅复用已有结果':'拟新增检测',why:i===1?'假设已有记录可供结局初筛，先核对基线病史和覆盖。':'原资料缺少目标营养指标，演练资源与分组核对。',source:'SIM-01 V1 2026-12-17',limitations:'现有记录可能漏掉系统外事件。'});
+ if(i===1)return x;
+ Object.assign(x.design,{target:'虚构基线营养指标，用于暴露比较',strategy:'分层内等概率随机抽样',frame:'SIM-F1 两个互斥比较组，各 100 人',stats:'仅演练容量，正式规模与分析权重待核',axis:'暴露组别，另需核查中心和采集时间'});
+ x.groups=[{label:'A',eligible:'100',planned:'40'},{label:'B',eligible:'100',planned:'40'}];
+ x.lots=[0,1].map(j=>({label:'L'+(j+1),capacity:'50',qc:'6',reserve:'4',allocation:i===3?(j?['0','40']:['40','0']):['20','20']}));
+ Object.assign(x.cost,{currency:'CNY',unit:'100',fixed:'300',other:'400',budget:'9500',quote:'教学假设，固定费含质控和预留，非实际报价'});
+ x.quality.partner='外部合作';return x
+}
+function verify(x){
+ function shape(o,g){return o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===Object.keys(g).length&&Object.keys(g).every(k=>Object.hasOwn(o,k))}
+ function valid(o,g){return shape(o,g)&&Object.entries(g).every(([k,v])=>typeof o[k]==='string'&&o[k].length<=2000&&o[k]===o[k].trim()&&(!Array.isArray(v)||v.slice(1).includes(o[k]))&&(!['due','asof'].includes(k)||!o[k]||date(o[k])))}
+ if(!shape(x,fresh())||x.format!=='FDE08-RC1'||typeof x.demo!=='boolean'||!Object.entries(defs).every(([k,g])=>valid(x[k],g))||!Array.isArray(x.groups)||x.groups.length>30||!x.groups.every(g=>valid(g,group))||!Array.isArray(x.lots)||x.lots.length>100||!Array.isArray(x.history)||!x.history.every(s=>typeof s==='string'&&s.length<15000))throw Error();
+ for(let r of x.lots){let {allocation,...b}=r;if(!valid(b,lot)||!Array.isArray(allocation)||allocation.length!==x.groups.length||!allocation.every(v=>typeof v==='string'&&v.length<=2000))throw Error()}
+ let o=x.origin;if(o!==null){let {flags,...r}=o;if(!shape(r,{id:0,project:0,version:0,question:0,asof:0,material:0,purpose:0,summary:0})||!Object.values(r).every(v=>typeof v==='string'&&v.length<=10000)||!Array.isArray(flags)||!flags.every(v=>typeof v==='string'&&v.length<=10000))throw Error()}
+ return x
+}
+function evaluate(x){
+ const b=x.base,d=x.design,c=x.cost,g=x.groups,l=x.lots,r=x.review,o=x.origin;
+ let flags=[],math=[],cards=[],extra=b.path==='拟新增检测',use=b.path==='仅复用已有结果',total=null,price=null;
+ const required=(obj,keys,route)=>{let missing=keys.filter(k=>!obj[k]);if(missing.length)flags.push(route+'　补充 '+missing.map(k=>label(Object.values(defs).find(v=>Object.hasOwn(v,k))[k])).join('、'))};
+ required(b,['project','version','asof','question','source','why','rights','limitations'],'01 / 02');
+ if(o){
+ if(o.project!==b.project||o.version!==b.version||o.question!==b.question)flags.push('07　项目、方案或问题已变更，重新核查并读取档案。');
+ if(!date(o.asof)||!date(b.asof)||o.asof!==b.asof)flags.push('07　核查基准日不同或缺失，回查材料时效。');
+ if(o.flags.length||o.summary.includes('保留草案'))flags.push('07　仍有上游未决事项，保留草案。');
+ if(extra&&(o.material!=='涉及实物样本'||o.purpose!=='专项检测准备'))flags.push('04 / 07　上游未确认本次实物检测路径，请重审。');
+ }else flags.push('07　未读取项目档案，仅供独立预审。');
+ if(!extra&&!use)flags.push('01　先讨论检测是否能补充回答研究问题。');
+ if(use&&o&&o.material==='涉及实物样本')flags.push('07　复用路径与原档案实物范围不同，请确认适用性。');
+ if(use)math.push('当前路径跳过新增抽样、批次与费用核算。请将来源差异、缺失及单位核查交给 02 和 09。');
+ if(extra){
+ required(d,['target','frame','stats','stock','axis'],'03 / 04');
+ if(d.strategy==='待讨论')flags.push('03　尚未选择抽样设计。');
+ if(d.strategy==='复杂抽样或其他')flags.push('03 / 09　需独立核查抽样概率与方差，未作简单比例推算。');
+ const distinct=a=>new Set(a.map(z=>z.label.toUpperCase())).size===a.length&&a.every(z=>z.label);
+ let good=g.length>0&&distinct(g)&&g.every(z=>count(z.eligible)&&count(z.planned)&&+z.eligible>0&&+z.planned<=+z.eligible);
+ if(!good)flags.push('03　比较组须有唯一代号，分母为正整数，计划人数不得超过符合条件人数。');
+ else{
+ total=g.reduce((s,z)=>s+ +z.planned,0);cards.push(['计划主要测量',total+' 人']);
+ if(!total)flags.push('03　计划人数为零，暂不估价。');
+ for(let z of g){
+ let p=+z.planned,n=+z.eligible;
+ if(!p)flags.push('03　'+z.label+' 组未覆盖，核实推断范围。');
+ if(d.strategy==='全体符合条件者'&&p!==n)flags.push('03　'+z.label+' 组的计划人数与全体设计不一致。');
+ math.push(z.label+'　计划 '+p+' / '+n+(d.strategy==='分层内等概率随机抽样'?'　条件纳入概率 '+(100*p/n).toFixed(2)+'%':''))
+ }
+ }
+ let valid=good&&l.length>0&&distinct(l)&&l.every(z=>[z.capacity,z.qc,z.reserve,...z.allocation].every(count)&&+z.capacity>0&&z.allocation.length===g.length);
+ let balanced=valid;
+ if(!valid)flags.push('08　补全批次、各组分配和非负整数占位，批次代号不得重复。');
+ else{
+ let net=0;
+ for(let z of l){
+ let room=z.capacity-z.qc-z.reserve,used=z.allocation.reduce((a,b)=>a+ +b,0);net+=room;
+ math.push(z.label+'　'+z.capacity+' − '+z.qc+' − '+z.reserve+' = '+room+' 可用，已分配 '+used+'　'+g.map((v,i)=>v.label+' '+z.allocation[i]).join(' / '));
+ if(room<used){balanced=false;flags.push('08　'+z.label+' 超容量 '+(used-room)+' 个位置。')}
+ if(!used){balanced=false;flags.push('08　'+z.label+' 未分配，核实是否仍计固定费。')}
+ if(!+z.qc||!+z.reserve)flags.push('08　'+z.label+' 质控或预留为零，需核查原因。')
+ }
+ cards.push(['主要测量净容量',net+' 位']);
+ g.forEach((z,i)=>{let sum=l.reduce((a,v)=>a+ +v.allocation[i],0);if(sum!==+z.planned){balanced=false;flags.push('08　'+z.label+' 分配合计 '+sum+'，计划 '+z.planned+'。')}});
+ if(balanced&&g.length>1&&l.length>1&&g.every(z=>+z.planned)){
+ let pairs=0,missing=0;
+ for(let i=0;i<g.length;i++)for(let j=i+1;j<g.length;j++){pairs++;if(!l.some(z=>+z.allocation[i]&&+z.allocation[j]))missing++}
+ if(missing===pairs)flags.push('08 / 09　比较组与批次完全重合，无法从现有分配中区分组别与批次影响。请重审分配。');
+ else if(missing)flags.push('08 / 09　有 '+missing+' 对组别没有共同批次，需评估可比性。');
+ else if(g.some((z,i)=>g.some((y,j)=>l.some(t=>t.allocation[i]*y.planned!==t.allocation[j]*z.planned))))flags.push('08 / 09　不同组的批次分布不一致，需评估不平衡。');
+ else math.push('登记组别在各批次的相对分布一致。仍需独立核查中心、日期和其他因素。')
+ }else if(balanced)math.push('缺少多个组或多个有效批次，不能评估跨组批次重合。')
+ }
+ required(c,['currency','quote'],'10');
+ if(total&&l.length&&c.currency&&[c.unit,c.fixed,c.other,c.budget].every(money)){
+ let cost=total*cents(c.unit)+l.length*cents(c.fixed)+cents(c.other);
+ if(Number.isSafeInteger(cost)){
+ price=cost/100;let left=(cents(c.budget)-cost)/100;
+ cards.push(['计划估价',price.toFixed(2)+' '+c.currency],['预算余量',left.toFixed(2)+' '+c.currency]);
+ math.push('按计划估价 '+total+' × '+c.unit+' + '+l.length+' × '+c.fixed+' + '+c.other+' = '+price.toFixed(2)+' '+c.currency+'。不代表批次可行或实际报价。');
+ if(left<0)flags.push('10　超预算 '+(-left).toFixed(2)+' '+c.currency+'。')
+ }else flags.push('10　金额过大，请独立复算。')
+ }else flags.push('10　核对计划、批次数、同一币种和非负金额，最多两位小数。');
+ required(x.quality,['blind','criteria','returns'],'08');
+ if(x.quality.partner==='待确认')flags.push('08　确认内部或外部合作。');
+ if(x.quality.partner==='外部合作')required(x.vendor,Object.keys(vendor),'01 / 04 / 08');
+ }
+ required(r,['platform','statistician','owner','due'],'人工复核');
+ if(r.conflict)flags.push('未决事项保留，不能由工作单确认消除。');
+ if(date(r.due)&&r.due<b.asof&&(!r.platform||!r.statistician||r.conflict))flags.push('复核期限已过，请核查进度。');
+ if(r.choice==='退回修改'||r.choice==='继续讨论')flags.push('保留研究者意见，不自动推进。');
+ if(r.choice==='确认本轮工作单'&&!r.reason)flags.push('补充确认理由与日期。');
+ const show=(k)=>Object.entries(defs[k]).map(([f,v])=>label(v)+'　'+(x[k][f]||'待填'));
+ const outcome=flags.length?'保留草案，先处理待核项。':'登记项已填写，交平台、统计师与研究负责人独立核实。';
+ let report=['08 Assay RC1　'+(x.demo?'虚构演练（含编辑）':'项目级讨论稿'),...show('base'),guides[base.path.indexOf(b.path)-1],o?'07 来源 '+o.id+'　'+o.summary:'07 档案待核',...(o?o.flags:[]),...(extra?['',...show('design'),strategyTips[design.strategy.indexOf(d.strategy)-1],...show('cost'),...show('quality'),...(x.quality.partner==='外部合作'?show('vendor'):[]),'原始汇总（比较组顺序对应各批分配）',JSON.stringify(g),JSON.stringify(l)]:[]),'',...math,...cards.map(z=>z.join('　')),'',outcome,...flags,...show('review'),'本工作单不构成授权、抽样名单、实验指令或检测委托。不自动进入 09。','变更记录',...x.history].join('\n');
+ return {total,price,math,flags,cards,report,outcome}
+}
+function revise(x,reason){
+ let r=x.review;
+ if(r.platform||r.statistician||r.choice!=='尚未决定'||r.reason){
+ x.history.push(new Date().toISOString()+' '+reason+'，旧复核记录 '+JSON.stringify(r));
+ r.platform='';r.statistician='';r.choice='尚未决定';r.reason=''
+ }
+}
+function removeGroup(x,i){x.groups.splice(i,1);x.lots.forEach(t=>t.allocation.splice(i,1))}
+
+return {upstream,verify,evaluate,date};
+})();
+const fields={
+base:{project:'项目代号',version:'研究方案版本',sap:'分析计划版本',day:'计划日期',dataset:'数据版本与汇总来源位置',question:'研究问题',hypothesis:'主要假设与研究目的',timing:['拟定时点','尚未确认','查看结果前拟定','已看结果后拟定'],deviation:'相对原计划的偏离、理由与原版本（无变化请注明）'},
+population:{who:'目标人群与分析集纳排',zero:'时间起点与基线资格',window:'观察期限',outcome:'主要终点、来源与判定规则',censor:'失访、随访结束及删失规则',compete:'竞争事件与处理依据',sampling:'抽样、聚类、匹配与权重'},
+model:{exposure:['暴露形式','待讨论','连续变量','独立两组','其他设计'],contrast:'暴露单位、比较尺度、参考值',measure:['主要效应尺度','待讨论','固定期限风险比 RR','固定期限风险差 RD','瞬时风险比 HR','其他或自定义','固定期限优势比 OR'],method:['拟用方法','待讨论','未调整的两组风险比较','回归后标准化风险','对数链接风险模型','Cox 比例风险模型','累计发生函数','其他或自定义','Logistic 回归','限制性立方样条（注明基础模型）'],adjust:'混杂因素、选择依据与调整集',assume:'模型假设、诊断与非线性处理'},
+quality:{missing:'缺失模式、主分析与替代策略',sensitivity:'敏感性分析及其针对的偏倚',multiple:'次要终点、亚组、交互与多重比较',validation:'验证策略、软件版本与复算安排',unresolved:'未决事项与相反口径（没有可留空）'},
+approval:{branch:['08 适用性','待核实','不涉及新增检测','涉及新增检测'],bridge:'08 适用性、版本衔接与外部复核索引',stat:'统计师线下复核索引及日期',pi:'项目负责人线下复核索引及日期',planref:'已复核计划版本（须与上方一致）'},
+summary:{condition:['汇总表适用条件','尚未确认','独立两组、同一固定期限、无删失、完整结局、无权重且无竞争事件','不满足或不确定'],dataref:'本表来源及数据版本（须与上方一致）',horizon:'本表期限（须与上方一致）',a:'比较组名称',n1:'比较组人数',e1:'比较组事件人数',b:'参照组名称',n0:'参照组人数',e0:'参照组事件人数'},
+audit:{location:'外部结果位置、分析代码与版本',check:'分母、方向、单位、置信区间与假设诊断复核',note:'结果差异、限制与处理意见',owner:'复核角色与日期'}};
+const lab=v=>Array.isArray(v)?v[0]:v;
+function blank(){
+ let x={format:'FDE09-RC1',demo:false,origin:null,assay:null,history:[],ran:false};
+ for(let [g,def] of Object.entries(fields))x[g]=Object.fromEntries(Object.entries(def).map(([k,v])=>[k,Array.isArray(v)?v[1]:'']));
+ return x
+}
+const fiberQ='在拟纳入的成年人中，基线每日总膳食纤维摄入量每高 5 克，与随后 3 年内首次发生任何类型糖尿病的风险有何关联？';
+function example(i){
+ let x=blank();if(!i)return x;x.demo=true;
+ Object.assign(x.base,{project:i===1?'FIBER-DEMO':'DEMO-RR',version:'V1',sap:'SAP-01',day:'2026-12-17',timing:'查看结果前拟定',deviation:'首次拟定，无变化'});
+ if(i===1){
+ Object.assign(x.base,{question:fiberQ,hypothesis:'评估观察性关联，不推断个人改变摄入后的干预效果。'});
+ Object.assign(x.population,{who:'成年人，基线资格及来源待核',zero:'基线时点，既往糖尿病与待核状态须分开。',window:'3 年',outcome:'首次发生任何类型糖尿病。需区分首次记录与实际首次发病。'});
+ Object.assign(x.model,{exposure:'连续变量',contrast:'保留克/日连续值，比较相差 5 克/日的不同成年人。参考摄入量待定。',assume:'预先评估线性假设。非线性时指定参考值及其上 5 克的对比。'});
+ x.quality.unresolved='前序基线分流复测和终点争议仍待核。主要效应尺度由研究者确定。';return x
+ }
+ Object.assign(x.base,{dataset:'SIM-TABLE-V1',question:'两类通勤方式与一年内首次离职风险有何关联？',hypothesis:'描述 A 相对 B 的一年粗风险比。'});
+ Object.assign(x.population,{who:'模拟的两个互斥独立组，基线均在职',zero:'登记日',window:'1 年',outcome:'首次离职，排除内部调岗，模拟记录全覆盖',censor:'均完整观察，无提前删失',compete:'假设无竞争事件',sampling:'独立且无匹配、无权重、无聚类'});
+ Object.assign(x.model,{exposure:'独立两组',contrast:'A 相对 B，B 为参照',measure:'固定期限风险比 RR',method:'未调整的两组风险比较',adjust:'未调整，仅作描述，岗位差异可能混杂。',assume:'同一固定期限内独立二项计数，核对分母与事件方向。'});
+ Object.assign(x.quality,{missing:'假设本表无缺失，若存在则回查来源后另拟方案。',sensitivity:'核对内部调岗错分对结局的影响，需另表。',multiple:'单一演练比较，未规划其他检验。',validation:'使用独立软件复算风险比和 Katz 区间。'});
+ Object.assign(x.approval,{branch:'不涉及新增检测',bridge:'SIM-NA 教学标记',stat:'SIM-STAT 虚构',pi:'SIM-PI 虚构',planref:'SAP-01'});
+ Object.assign(x.summary,{condition:fields.summary.condition[2],dataref:x.base.dataset,horizon:x.population.window,a:'A',n1:'200',e1:'20',b:'B',n0:'200',e0:'30'});
+ return x
+}
+function read07(book){
+ prior.upstream.validateBook(book);let v=book.versions.at(-1),m=v.data,h=m.h,a=prior.upstream.assess(m),x=blank();
+ x.demo=book.demo;x.origin={id:prior.upstream.ident(book,v),project:book.id,version:h.version,day:h.asof,question:h.question,material:h.material,flags:[...a.top,...a.queue,...m.rows.filter(r=>r.gap).map(r=>r.gap)]};
+ if(h.purpose!=='正式分析准备')x.origin.flags.push('07 的用途不是正式分析准备。');
+ if(m.o.choice!=='确认当前工作单'||!m.o.pi||!m.o.why)x.origin.flags.push('07 尚缺研究者确认记录。');
+ Object.assign(x.base,{project:book.id,version:h.version,question:h.question});
+ return x
+}
+function read08(x,y){
+ prior.verify(y);
+ if(!x.origin||x.demo!==y.demo||y.base.project!==x.base.project||y.base.version!==x.base.version||y.base.question!==x.base.question)throw Error('请先导入同项目、同方案和同研究问题的 07 档案。');
+ let t=prior.evaluate(y),flags=[...t.flags];
+ if(y.review.choice!=='确认本轮工作单')flags.push('08 仍需研究者确认。');
+ if(y.origin&&y.origin.project!==x.base.project)throw Error();
+ if(!y.origin?.id)flags.push('08 未关联上游修订。');
+ return {id:y.origin?.id||'',path:y.base.path,source:y.base.source,summary:[y.design.strategy,y.design.stats,y.quality.returns].filter(Boolean).join(' · '),flags}
+}
+function verify(x){
+ const same=(a,b)=>a&&typeof a==='object'&&!Array.isArray(a)&&Object.keys(a).length===Object.keys(b).length&&Object.keys(b).every(k=>Object.hasOwn(a,k));
+ function link(o,keys){return o===null||same(o,Object.fromEntries([...keys,'flags'].map(k=>[k,0])))&&keys.every(k=>typeof o[k]==='string'&&o[k].length<=10000)&&Array.isArray(o.flags)&&o.flags.every(s=>typeof s==='string'&&s.length<=20000)}
+ if(!same(x,blank())||x.format!=='FDE09-RC1'||typeof x.demo!=='boolean'||typeof x.ran!=='boolean'||!Array.isArray(x.history)||!x.history.every(s=>typeof s==='string'&&s.length<=250000)||!link(x.origin,['id','project','version','day','question','material'])||!link(x.assay,['id','path','source','summary']))throw Error();
+ for(let [g,def] of Object.entries(fields))if(!same(x[g],def)||!Object.entries(def).every(([k,v])=>typeof x[g][k]==='string'&&x[g][k]===x[g][k].trim()&&x[g][k].length<=2000&&(!Array.isArray(v)||v.slice(1).includes(x[g][k]))))throw Error();
+ if(x.base.day&&!prior.date(x.base.day))throw Error();
+ if(x.origin&&['project','version','question'].some(k=>x.base[k]!==x.origin[k]))throw Error();
+ return x
+}
+function hints(x){
+ let m=x.model,lines=[];
+ if(m.exposure==='连续变量')lines.push('连续暴露须保留原始尺度。两组汇总不能恢复每单位关联。若存在非线性，先指定参考值及对比位置。');
+ lines.push(['先选想回答的问题。固定期限内相差多少和随时间的瞬时关联需要不同解释。','RR 比较同一时点两种情形下的累计风险之比。若需调整，考虑标准化风险或合适的对数链接模型。','RD 比较累计风险之差，用百分点表达。应报告期限、参考风险和目标人群。','HR 比较尚处风险集者的瞬时发生率。需核查时间信息与比例风险假设，不能直接解释为固定期限风险比。','写清目标量、假设与解释单位，交统计师核对。','OR 比较事件优势，不能直接解释为风险比。核实固定期限内结局完整性。'][fields.model.measure.indexOf(m.measure)-1]);
+ if(m.method==='累计发生函数')lines.push('竞争事件可能阻止主要事件发生，先确定事件类型和时间。比较固定时点的累计发生估计，不能将竞争事件简单当作普通失访。');
+ if(m.method==='回归后标准化风险')lines.push('先明确标准化人群和比较值，再汇总两套预测风险。检查模型形式、数据支持范围和不确定性估计。');
+ if(m.method.startsWith('限制性'))lines.push('样条是函数形式。记录基础模型、节点、参考值、数据支持范围及非线性检验。');
+ if(m.method==='Logistic 回归')lines.push('若目标为风险差或风险比，请补充标准化人群、对比位置和区间估计。');
+ return lines.join('\n')
+}
+function crude(s){
+ let v=[s.n1,s.e1,s.n0,s.e0];
+ if(!v.every(a=>/^\d{1,9}$/.test(a)))return {error:'人数须为不超过九位的非负整数，空白不补零。'};
+ let [n,a,m,b]=v.map(Number);
+ if(!n||!m||a>n||b>m)return {error:'分母须为正，事件数不能超过组内人数。'};
+ if(Math.min(a,b,n-a,m-b)<5)return {error:'有格数低于 5，暂停本工具的近似区间，回交统计师复核。'};
+ const p=a/n,q=b/m,rr=p/q,se=Math.sqrt(1/a-1/n+1/b-1/m),half=1.959963984540054*se;
+ return {p,q,rr,se,lo:rr*Math.exp(-half),hi:rr*Math.exp(half)}
+}
+function evaluate(x){
+ let b=x.base,p=x.population,m=x.model,r=x.approval,s=x.summary,flags=[],block=[],a=x.assay,o=x.origin;
+ for(let g of ['base','population','model','quality','approval']){
+ let missing=Object.entries(fields[g]).filter(([k,v])=>k!=='unresolved'&&(!x[g][k]||Array.isArray(v)&&x[g][k]===v[1])).map(([k,v])=>lab(v));
+ if(missing.length)flags.push('待补　'+missing.join('、'))
+ }
+ if(x.quality.unresolved)flags.push('未决　'+x.quality.unresolved);
+ if(!o&&!x.demo)flags.push('缺 07 项目档案，可起草计划。');
+ if(o){
+ flags.push(...o.flags.map(v=>'07　'+v));
+ if(!prior.date(o.day))flags.push('核对 07 基准日。');
+ if(o.material==='涉及实物样本'&&r.branch==='不涉及新增检测')flags.push('04 / 07 的实物范围与 08 路径需复核。')
+ }
+ if(a){
+ flags.push(...a.flags.map(v=>'08　'+v));
+ if(!o||a.id!==o.id&&!r.bridge)flags.push('08 引用的 07 修订不同，需回查版本衔接及外部复核索引。');
+ if(a.path==='拟新增检测'&&r.branch!=='涉及新增检测'||a.path==='仅复用已有结果'&&r.branch!=='不涉及新增检测')flags.push('08 的路径与计划声明不一致。')
+ }
+ if(r.branch==='涉及新增检测'&&!a)flags.push('请提供匹配的 08 检测审阅记录。');
+ if(r.planref!==b.sap)flags.push('线下复核的计划版本与当前版本不一致。');
+ if(b.timing==='已看结果后拟定')block.push('已看结果后拟定，仅标作探索，不能追认预设。');
+ if(m.exposure!=='独立两组'&&m.method==='未调整的两组风险比较')flags.push('暴露形式与两组比较方法不符。');
+ if(m.measure==='固定期限风险差 RD'&&m.method==='对数链接风险模型')flags.push('对数链接系数不能直接作为风险差，请补充标准化对比方法。');
+ if(m.method==='Cox 比例风险模型'&&m.measure.includes('固定期限'))flags.push('Cox 系数不是固定期限风险。若用于估计绝对风险，请说明基线风险与标准化方法。');
+ if(m.measure==='瞬时风险比 HR'&&['Logistic 回归','累计发生函数','未调整的两组风险比较','对数链接风险模型'].includes(m.method))flags.push('所选方法与 HR 不匹配。');
+ if(m.measure==='固定期限优势比 OR'&&['对数链接风险模型','累计发生函数','未调整的两组风险比较'].includes(m.method))flags.push('当前方法不能直接给出计划中的 OR。');
+ if(m.exposure!=='独立两组'||m.measure!=='固定期限风险比 RR'||m.method!=='未调整的两组风险比较')block.push('仅对独立两组的固定期限粗 RR 提供内置复算。其他设计请在受控环境分析。');
+ if(s.condition!==fields.summary.condition[2])block.push('须人工核实完整结局、独立性、期限、无删失、无权重与无竞争事件。');
+ if(!s.a||!s.b||s.a.toUpperCase()===s.b.toUpperCase())block.push('请区分比较组和参照组。');
+ if(!s.dataref||s.dataref!==b.dataset||!s.horizon||s.horizon!==p.window)block.push('汇总表的数据版本或期限与计划不一致。');
+ let result=null;
+ if(x.ran&&!flags.length&&!block.length){
+ let v=crude(s);if(v.error)block.push(v.error);else result=v
+ }
+ let output=result?['比较组 '+s.a+'　'+s.e1+'/'+s.n1+' = '+(100*result.p).toFixed(2)+'%','参照组 '+s.b+'　'+s.e0+'/'+s.n0+' = '+(100*result.q).toFixed(2)+'%','粗 RR '+result.rr.toPrecision(5)+'　近似 95% CI '+result.lo.toPrecision(5)+' 至 '+result.hi.toPrecision(5),'log(RR) 标准误 '+result.se.toPrecision(6)+'　Katz 对数区间','未调整混杂，不能作因果解释。区间包含 1 时不能据此认定等效或没有关联。'].join('\n'):x.ran?'未生成估计，请检查计划与复算条件。':'尚未复算。';
+ let status=flags.length?'保留草案，尚有待核事项。':'计划字段已登记，仍需人工核实原件与方法。';
+ let report=['09 Analysis RC2　'+(x.demo?'虚构演练（含编辑）':'统计分析计划讨论稿'),o?'07　'+o.id+'　核查基准日 '+o.day:'未读取 07',a?'08　'+[a.id,a.path,a.source,a.summary].join('　'):'未读取 08',status,b.timing==='已看结果后拟定'?'事后探索，禁止追认预设。':'计划时点为人工声明。',hints(x)];
+ Object.entries(fields).forEach(([g,def],i)=>report.push('\n'+['研究问题与版本','分析集和时间轴','目标量与方法','稳健性','线下复核','汇总复算','结果复核'][i],...Object.entries(def).map(([k,v])=>lab(v)+'　'+(x[g][k]||'未填'))));
+ report.push('\n复算结果',output,'计划待核',...flags,'内置计算限制',...block,'变更与偏离记录',...x.history,'不得自动定稿、代签或传送至 10。');
+ return {flags,block,result,output,status,report:report.join('\n')}
+}
+function edit(x,g,k,v){
+ if(x[g][k]===v)return;
+ if(g==='audit'){if(x[g][k])x.history.push(new Date().toISOString()+' 复核变更 '+k+' 原值 '+x[g][k]);x[g][k]=v;return}
+ let old=evaluate(x),seen=!!old.result;
+ if(x[g][k]||seen||x.approval.planref||Object.values(x.audit).some(Boolean)){
+ let memo={field:lab(fields[g][k]),old:x[g][k],new:v,sap:x.base.sap,approval:x.approval,audit:x.audit};
+ if(seen){memo.summary=x.summary;memo.result=old.output;memo.tag='研究结果已展示'}
+ x.history.push(new Date().toISOString()+'　'+JSON.stringify(memo))
+ }
+ x.ran=false;x.audit=blank().audit;
+ if(g!=='summary'&&g!=='approval'){
+ x.approval.stat='';x.approval.pi='';x.approval.planref='';
+ if(seen||x.history.some(v=>v.includes('研究结果已展示'))||x.base.timing==='已看结果后拟定')x.base.timing='已看结果后拟定';
+ if((seen||x.history.some(v=>v.includes('研究结果已展示')))&&k!=='deviation')x.base.deviation=''
+ }
+ if(g==='approval'&&['bridge','branch'].includes(k)){x.approval.stat='';x.approval.pi='';x.approval.planref=''}
+ if(k!=='timing'||x.base.timing!=='已看结果后拟定')x[g][k]=v;
+ if(g==='model'&&['measure','method','exposure'].includes(k)){if(x.summary.dataref||x.summary.n1||x.summary.n0)x.history.push('原汇总输入 '+JSON.stringify(x.summary));x.summary=blank().summary}
+}
+function attach(x,y){
+ let a=read08(x,y);if(JSON.stringify(a)===JSON.stringify(x.assay))return;
+ let t=evaluate(x);if(t.result)x.base.timing='已看结果后拟定';
+ x.history.push(new Date().toISOString()+'　08 新关联，原复核及结果 '+JSON.stringify([x.approval,x.audit,t.output,x.assay?.id||'无']));
+ x.assay=a;x.approval=blank().approval;x.ran=false;x.audit=blank().audit
+}
+'use strict';
+// Fixed synthetic cohort only. No person-level input in the browser.
+
+return {read07,read08,verify,evaluate,prior}
+})();
+const fixtures=[{"hash":"9e111c215efcf43b815b2bb6e6dfaf5e0b04abf4cef50396fbc725332b4c0cd0","data":{"type":"Cohort-FDE-Project-1","id":"FIBER","demo":true,"versions":[{"seq":1,"uid":"A00000000001","parent":"","time":"2026-12-17T07:00:00Z","reason":"首次导入六模块演练材料","data":{"format":"FDE07-RC2","docs":[{"plan":"","slot":"01","digest":"a5b56f2dafdbf6ecf001ebd6cfe18341e6a6be327bd6fb0f7bc8511f4899122b","scope":"","dict":"","question":"在拟纳入的成年人中，基线每日总膳食纤维摄入量每高 5 克，与随后 3 年内首次发生任何类型糖尿病的风险有何关联？","code":"fiber-demo","version":"","mode":"范围 JSON","asof":"","demo":true,"notes":["effect · 候选 · 可讨论调整后的三年风险差或风险比。每 5 克统一概括前需检查尺度与线性。","include · 候选 · 来自拟定来源、在基线达到成年标准且属于新发风险人群。年龄界值、抽样框和判定依据待定。","exclude · 候选 · 拟排除基线时已经患糖尿病者。既往妊娠糖尿病等特殊病史另列待审，不能一律排除。","verify · 待核 · 基线资格与首次发病均需统一核实。既往病史不清者暂列待核；明确妊娠期等类型、判定来源和日期冲突处理。","exit · 候选 · 退出、失访和缺失单独记录，不能以三年后是否完成随访反定基线资格。","design · 候选 · 新建已明确。拟采用前瞻性观察队列，是否具备连续随访条件待核。","source · 待核 · 社区、体检中心或其他来源尚未选定。","space · 待核 · 中心、地区、入组起止期未定。每人 3 年随访不等于整个项目仅需 3 年。","measurement · 待核 · 膳食评估工具、回顾期、换算依据、随访频率和统一结局核实路径待议。","limits · 候选 · 不能直接推断个人增加摄入的干预效果，也不能将总体结局解释成 2 型特异风险。","jurisdiction · 待核 · 负责人确认研究地区、主管机构和审查途径。无机构结论。","materials · 待核 · 准备方案与科学依据、团队资质及经费、招募文本、同意资料、来源证明、利益冲突和发布安排。按地区核对完整清单。","rights · 待核 · 负责人说明风险、异常发现反馈、知情同意与退出后处置，提交机构核实。","data · 待核 · 数据管理员说明最小采集范围、访问和保存期限、共享与销毁安排。","special · 待核 · 是否使用生物样本、跨机构链接或二次利用未知，先核查必要性及依据。"]},{"plan":"","slot":"02","digest":"bb8cd4e27f39611f3b684bc849f5ae47b109e331489f02851d724af03c341a7d","scope":"a5b56f2dafdbf6ecf001ebd6cfe18341e6a6be327bd6fb0f7bc8511f4899122b","dict":"90884d9ca0c96467f72149e79fb8813333491fbcb0344a9c9138f229070c8fbe","question":"","code":"","version":"02-RC2","mode":"plan","asof":"","demo":false,"notes":["只有设计方案，缺少实际基线质控结果"]},{"plan":"","slot":"02Q","digest":"2622f7aae2fba6c41fa161a4bb5831282b3db287560fb1f8162748f7010d99ba","scope":"","dict":"","question":"","code":"","version":"","mode":"问题表","asof":"","demo":false,"notes":["共 7 项，待核或缺依据 7 项。需核对与 02 清单同批。","age_years · 设计待确认 → 协调员","baseline_day · 设计待确认 → 协调员","prior_dm · 设计待确认 → 研究负责人","fiber_day · 设计待确认 → 营养研究员","diet_tool · 设计待确认 → 营养研究员","diet_days · 设计待确认 → 营养研究员","energy_day · 设计待确认 → 统计师"]},{"plan":"","slot":"03","digest":"e8d01587c705b651e8639fa753a493cb8fb4df8a56dff9cd3c996550f4ad2de0","scope":"a5b56f2dafdbf6ecf001ebd6cfe18341e6a6be327bd6fb0f7bc8511f4899122b","dict":"90884d9ca0c96467f72149e79fb8813333491fbcb0344a9c9138f229070c8fbe","question":"","code":"","version":"03-RC1","mode":"planning","asof":"","demo":false,"notes":["未输出正式样本量或精度计算，需复核目标与输入"]},{"plan":"V1","slot":"04","digest":"5ec1c6980baeb94c8b77fe5228241532fda3715f639f6b8577d5c7f59f90feb2","scope":"a5b56f2dafdbf6ecf001ebd6cfe18341e6a6be327bd6fb0f7bc8511f4899122b","dict":"","question":"在拟纳入的成年人中，基线每日总膳食纤维摄入量每高 5 克，与随后 3 年内首次发生任何类型糖尿病的风险有何关联？","code":"FIBER","version":"04-RC2","mode":"unknown","asof":"2026-12-17","demo":false,"notes":["实物必要性待讨论","上游遗留 · 是否使用生物样本、跨机构链接或二次利用未知，先核查必要性及依据。 → 01","必要性 · 先查现有数据能否回答原题，暂不推定需要实物 → 01 / 02","用途和授权仍需人工查验"]},{"plan":"","slot":"05","digest":"e723e7fdd4ed892c5742f91b2f831779384c9e8dd1cf55afb760bb42f2679b6c","scope":"","dict":"","question":"在拟纳入的成年人中，基线每日总膳食纤维摄入量每高 5 克，与随后 3 年内首次发生任何类型糖尿病的风险有何关联？","code":"FIBER-DEMO-V1","version":"05 RC1","mode":"文本导出","asof":"","demo":true,"notes":["核对试运行权限及适用路径","膳食回顾期可追溯率 · 缺独立复核记录","膳食回顾期可追溯率 · 首轮 8/10（80.00%） · 低于登记目标，讨论整改　复测 10/10（100.00%） · 达到登记目标，仍需复核","基线状态分流正确率 · 缺独立复核记录","基线状态分流正确率 · 首轮 7/10（70.00%） · 低于登记目标，讨论整改　复测 未录入","核查多行文本、项目代号和研究问题的对应关系"]},{"plan":"","slot":"06","digest":"ac4ea6c276905c2354dadbc1a05f2902f4db5f69b2ada07d7a6a98609ef94bb5","scope":"","dict":"","question":"膳食纤维与三年新发糖尿病。仅演练两轮，基线分流仍待复测。","code":"DEMO-V1","version":"FDE06-RC2","mode":"多轮","asof":"2026-12-17","demo":true,"notes":["复核轮次覆盖、失效关联及去重分母，不相加各轮人数","随访权限待核","前序说明 · 05 的 3 个待核情景未复测。招募来源、事件判据和权限待查。此处独立演示一轮，不设定正式访视频次。","本轮待回 6，其他待办 2，期限 2026-12-20","终点争议 · 基线既往或新发 · 4 条 · 结局复核组 · 2026-12-15 已逾期"]}],"tracking":{"01":{"owner":"","due":"","record":""},"02":{"owner":"","due":"","record":""},"02Q":{"owner":"","due":"","record":""},"03":{"owner":"","due":"","record":""},"04":{"owner":"","due":"","record":""},"05":{"owner":"","due":"","record":""},"06":{"owner":"","due":"","record":""}},"demo":true,"h":{"open":"尚未逐项核实","trace":"","project":"FIBER","version":"V1","asof":"2026-12-17","purpose":"正式分析准备","material":"尚未决定","question":"成年人基线每日总膳食纤维摄入量每高 5 克，与随后 3 年内首次发生任何类型糖尿病的风险有何关联？","up":"01  a5b56f2dafdb / 02 02-RC2 bb8cd4e27f39 / 02Q  2622f7aae2fb / 03 03-RC1 e8d01587c705 / 04 04-RC2 5ec1c6980bae / 05 05 RC1 e723e7fdd4ed / 06 FDE06-RC2 ac4ea6c27690"},"rows":[{"state":"待核","ref":"","issued":"","until":"","scope":"","fact":"","gap":"招募来源、实际用途与授权路径待核。","action":"核对适用范围和撤回限制，未核实前暂停相关真实使用。","owner":"伦理联络","due":"","review":"","when":""},{"state":"待核","ref":"","issued":"","until":"","scope":"","fact":"","gap":"04 未确认实物必要性。","action":"记录必要性。无实物也要登记人工适用性依据，有实物则回查 04，检测规划交 08 复核。","owner":"样本管理","due":"","review":"","when":""},{"state":"存在冲突","ref":"","issued":"","until":"","scope":"","fact":"","gap":"05 的 3 个模拟待核情景未复测。06 的 4 条虚构争议线索仍需核实，不能合并计数。","action":"02 核对字段，05 复测，06 复核终点。定义变化回 01，并重审 03 和 09。","owner":"数据与终点复核","due":"","review":"","when":""},{"state":"待核","ref":"","issued":"","until":"","scope":"","fact":"","gap":"03 尚未确定主要估计量和正式计算参数。","action":"核对方法和输入来源。描述性研究可说明精度依据，不直接套用固定功效阈值。","owner":"统计复核","due":"","review":"","when":""},{"state":"待核","ref":"","issued":"","until":"","scope":"","fact":"","gap":"未提供本项目分项预算。","action":"先由经费负责人核对现有预算并登记索引，10 后续归档。不必等待 10 开发。","owner":"经费管理","due":"","review":"","when":""},{"state":"待核","ref":"","issued":"","until":"","scope":"","fact":"","gap":"未提供访问权限与异常处置依据。","action":"由项目及安全责任角色核实。存在风险时暂停受影响的操作，按机构程序处理。","owner":"安全管理","due":"","review":"","when":""}],"o":{"choice":"尚未决定","why":"","pi":""},"hist":["2026-12-17T08:19:48.419Z　原上游及意见 [{\"open\":\"仍有未决事项\",\"trace\":\"\",\"project\":\"FIBER\",\"version\":\"V1\",\"asof\":\"2026-12-17\",\"purpose\":\"正式分析准备\",\"material\":\"尚未决定\",\"question\":\"成年人基线每日总膳食纤维摄入量每高 5 克，与随后 3 年内首次发生任何类型糖尿病的风险有何关联？\",\"up\":\"01–04 RC2、05 RC2、06 RC2 各自的示例，非同一真实项目。\"},{\"choice\":\"尚未决定\",\"why\":\"\",\"pi\":\"\"}]"]}},{"seq":2,"uid":"A00000000002","parent":"A00000000001","time":"2026-12-17T08:00:00Z","reason":"演示方案版本变更及到期任务","data":{"format":"FDE07-RC2","docs":[{"plan":"","slot":"01","digest":"a5b56f2dafdbf6ecf001ebd6cfe18341e6a6be327bd6fb0f7bc8511f4899122b","scope":"","dict":"","question":"在拟纳入的成年人中，基线每日总膳食纤维摄入量每高 5 克，与随后 3 年内首次发生任何类型糖尿病的风险有何关联？","code":"fiber-demo","version":"","mode":"范围 JSON","asof":"","demo":true,"notes":["effect · 候选 · 可讨论调整后的三年风险差或风险比。每 5 克统一概括前需检查尺度与线性。","include · 候选 · 来自拟定来源、在基线达到成年标准且属于新发风险人群。年龄界值、抽样框和判定依据待定。","exclude · 候选 · 拟排除基线时已经患糖尿病者。既往妊娠糖尿病等特殊病史另列待审，不能一律排除。","verify · 待核 · 基线资格与首次发病均需统一核实。既往病史不清者暂列待核；明确妊娠期等类型、判定来源和日期冲突处理。","exit · 候选 · 退出、失访和缺失单独记录，不能以三年后是否完成随访反定基线资格。","design · 候选 · 新建已明确。拟采用前瞻性观察队列，是否具备连续随访条件待核。","source · 待核 · 社区、体检中心或其他来源尚未选定。","space · 待核 · 中心、地区、入组起止期未定。每人 3 年随访不等于整个项目仅需 3 年。","measurement · 待核 · 膳食评估工具、回顾期、换算依据、随访频率和统一结局核实路径待议。","limits · 候选 · 不能直接推断个人增加摄入的干预效果，也不能将总体结局解释成 2 型特异风险。","jurisdiction · 待核 · 负责人确认研究地区、主管机构和审查途径。无机构结论。","materials · 待核 · 准备方案与科学依据、团队资质及经费、招募文本、同意资料、来源证明、利益冲突和发布安排。按地区核对完整清单。","rights · 待核 · 负责人说明风险、异常发现反馈、知情同意与退出后处置，提交机构核实。","data · 待核 · 数据管理员说明最小采集范围、访问和保存期限、共享与销毁安排。","special · 待核 · 是否使用生物样本、跨机构链接或二次利用未知，先核查必要性及依据。"]},{"plan":"","slot":"02","digest":"bb8cd4e27f39611f3b684bc849f5ae47b109e331489f02851d724af03c341a7d","scope":"a5b56f2dafdbf6ecf001ebd6cfe18341e6a6be327bd6fb0f7bc8511f4899122b","dict":"90884d9ca0c96467f72149e79fb8813333491fbcb0344a9c9138f229070c8fbe","question":"","code":"","version":"02-RC2","mode":"plan","asof":"","demo":false,"notes":["只有设计方案，缺少实际基线质控结果"]},{"plan":"","slot":"02Q","digest":"2622f7aae2fba6c41fa161a4bb5831282b3db287560fb1f8162748f7010d99ba","scope":"","dict":"","question":"","code":"","version":"","mode":"问题表","asof":"","demo":false,"notes":["共 7 项，待核或缺依据 7 项。需核对与 02 清单同批。","age_years · 设计待确认 → 协调员","baseline_day · 设计待确认 → 协调员","prior_dm · 设计待确认 → 研究负责人","fiber_day · 设计待确认 → 营养研究员","diet_tool · 设计待确认 → 营养研究员","diet_days · 设计待确认 → 营养研究员","energy_day · 设计待确认 → 统计师"]},{"plan":"","slot":"03","digest":"e8d01587c705b651e8639fa753a493cb8fb4df8a56dff9cd3c996550f4ad2de0","scope":"a5b56f2dafdbf6ecf001ebd6cfe18341e6a6be327bd6fb0f7bc8511f4899122b","dict":"90884d9ca0c96467f72149e79fb8813333491fbcb0344a9c9138f229070c8fbe","question":"","code":"","version":"03-RC1","mode":"planning","asof":"","demo":false,"notes":["未输出正式样本量或精度计算，需复核目标与输入"]},{"plan":"V1","slot":"04","digest":"5ec1c6980baeb94c8b77fe5228241532fda3715f639f6b8577d5c7f59f90feb2","scope":"a5b56f2dafdbf6ecf001ebd6cfe18341e6a6be327bd6fb0f7bc8511f4899122b","dict":"","question":"在拟纳入的成年人中，基线每日总膳食纤维摄入量每高 5 克，与随后 3 年内首次发生任何类型糖尿病的风险有何关联？","code":"FIBER","version":"04-RC2","mode":"unknown","asof":"2026-12-17","demo":false,"notes":["实物必要性待讨论","上游遗留 · 是否使用生物样本、跨机构链接或二次利用未知，先核查必要性及依据。 → 01","必要性 · 先查现有数据能否回答原题，暂不推定需要实物 → 01 / 02","用途和授权仍需人工查验"]},{"plan":"","slot":"05","digest":"e723e7fdd4ed892c5742f91b2f831779384c9e8dd1cf55afb760bb42f2679b6c","scope":"","dict":"","question":"在拟纳入的成年人中，基线每日总膳食纤维摄入量每高 5 克，与随后 3 年内首次发生任何类型糖尿病的风险有何关联？","code":"FIBER-DEMO-V1","version":"05 RC1","mode":"文本导出","asof":"","demo":true,"notes":["核对试运行权限及适用路径","膳食回顾期可追溯率 · 缺独立复核记录","膳食回顾期可追溯率 · 首轮 8/10（80.00%） · 低于登记目标，讨论整改　复测 10/10（100.00%） · 达到登记目标，仍需复核","基线状态分流正确率 · 缺独立复核记录","基线状态分流正确率 · 首轮 7/10（70.00%） · 低于登记目标，讨论整改　复测 未录入","核查多行文本、项目代号和研究问题的对应关系"]},{"plan":"","slot":"06","digest":"ac4ea6c276905c2354dadbc1a05f2902f4db5f69b2ada07d7a6a98609ef94bb5","scope":"","dict":"","question":"膳食纤维与三年新发糖尿病。仅演练两轮，基线分流仍待复测。","code":"DEMO-V1","version":"FDE06-RC2","mode":"多轮","asof":"2026-12-17","demo":true,"notes":["复核轮次覆盖、失效关联及去重分母，不相加各轮人数","随访权限待核","前序说明 · 05 的 3 个待核情景未复测。招募来源、事件判据和权限待查。此处独立演示一轮，不设定正式访视频次。","本轮待回 6，其他待办 2，期限 2026-12-20","终点争议 · 基线既往或新发 · 4 条 · 结局复核组 · 2026-12-15 已逾期"]}],"tracking":{"01":{"owner":"","due":"","record":""},"02":{"owner":"","due":"","record":""},"02Q":{"owner":"","due":"","record":""},"03":{"owner":"","due":"","record":""},"04":{"owner":"","due":"","record":""},"05":{"owner":"","due":"","record":""},"06":{"owner":"","due":"","record":""}},"demo":true,"h":{"open":"尚未逐项核实","trace":"","project":"FIBER","version":"V2","asof":"2026-12-17","purpose":"正式分析准备","material":"尚未决定","question":"成年人基线每日总膳食纤维摄入量每高 5 克，与随后 3 年内首次发生任何类型糖尿病的风险有何关联？","up":"01  a5b56f2dafdb / 02 02-RC2 bb8cd4e27f39 / 02Q  2622f7aae2fb / 03 03-RC1 e8d01587c705 / 04 04-RC2 5ec1c6980bae / 05 05 RC1 e723e7fdd4ed / 06 FDE06-RC2 ac4ea6c27690"},"rows":[{"state":"待核","ref":"","issued":"","until":"","scope":"","fact":"","gap":"招募来源、实际用途与授权路径待核。","action":"核对适用范围和撤回限制，未核实前暂停相关真实使用。","owner":"伦理联络","due":"","review":"","when":""},{"state":"待核","ref":"","issued":"","until":"","scope":"","fact":"","gap":"04 未确认实物必要性。","action":"记录必要性。无实物也要登记人工适用性依据，有实物则回查 04，检测规划交 08 复核。","owner":"样本管理","due":"","review":"","when":""},{"state":"存在冲突","ref":"","issued":"","until":"","scope":"","fact":"","gap":"05 的 3 个模拟待核情景未复测。06 的 4 条虚构争议线索仍需核实，不能合并计数。","action":"复测基线分流并复核终点。","owner":"数据与终点复核","due":"2026-12-16","review":"","when":""},{"state":"待核","ref":"","issued":"","until":"","scope":"","fact":"","gap":"03 尚未确定主要估计量和正式计算参数。","action":"核对方法和输入来源。描述性研究可说明精度依据，不直接套用固定功效阈值。","owner":"统计复核","due":"","review":"","when":""},{"state":"待核","ref":"","issued":"","until":"","scope":"","fact":"","gap":"未提供本项目分项预算。","action":"先由经费负责人核对现有预算并登记索引，10 后续归档。不必等待 10 开发。","owner":"经费管理","due":"","review":"","when":""},{"state":"待核","ref":"","issued":"","until":"","scope":"","fact":"","gap":"未提供访问权限与异常处置依据。","action":"由项目及安全责任角色核实。存在风险时暂停受影响的操作，按机构程序处理。","owner":"安全管理","due":"","review":"","when":""}],"o":{"choice":"尚未决定","why":"","pi":""},"hist":["2026-12-17T08:19:48.419Z　原上游及意见 [{\"open\":\"仍有未决事项\",\"trace\":\"\",\"project\":\"FIBER\",\"version\":\"V1\",\"asof\":\"2026-12-17\",\"purpose\":\"正式分析准备\",\"material\":\"尚未决定\",\"question\":\"成年人基线每日总膳食纤维摄入量每高 5 克，与随后 3 年内首次发生任何类型糖尿病的风险有何关联？\",\"up\":\"01–04 RC2、05 RC2、06 RC2 各自的示例，非同一真实项目。\"},{\"choice\":\"尚未决定\",\"why\":\"\",\"pi\":\"\"}]","2026-12-17T08:19:48.420Z　原联动处理 {\"01\":{\"owner\":\"\",\"due\":\"\",\"record\":\"\"},\"02\":{\"owner\":\"\",\"due\":\"\",\"record\":\"\"},\"02Q\":{\"owner\":\"\",\"due\":\"\",\"record\":\"\"},\"03\":{\"owner\":\"\",\"due\":\"\",\"record\":\"\"},\"04\":{\"owner\":\"\",\"due\":\"\",\"record\":\"\"},\"05\":{\"owner\":\"\",\"due\":\"\",\"record\":\"\"},\"06\":{\"owner\":\"\",\"due\":\"\",\"record\":\"\"}}","2026-12-17T08:19:48.420Z　项目　version　原值 V1"]}}]}},{"hash":"c98fab3474075c473a6c2f0912f65b4cef6d6f30a1126458d3d68b7e6ca1e459","data":{"format":"FDE08-RC1","demo":true,"origin":{"id":"FIBER / R002 / A00000000002","project":"FIBER","version":"V2","question":"成年人基线每日总膳食纤维摄入量每高 5 克，与随后 3 年内首次发生任何类型糖尿病的风险有何关联？","asof":"2026-12-17","material":"尚未决定","purpose":"正式分析准备","summary":"保留草案，暂不转入正式分析或实物操作。","flags":["复核 01–06 的适用范围、未决问题及处理索引，不能仅凭软件版本确认。","04 方案 V1 与当前 V2 不同","01 的处理记录待补 → 01 研究负责人 → 伦理、数据、安全","02 的处理记录待补 → 02 数据组 → 数据","02Q 的处理记录待补 → 02 质控组 → 数据","03 版本差异需在处理说明中明确记录版本核查结论及索引。","03 的处理记录待补 → 03 统计组 → 效能","04 的处理记录待补 → 04 样本组 → 样本、伦理","05 的处理记录待补 → 05 试运行组 → 数据、安全","06 的处理记录待补 → 06 随访组 → 数据、效能","数据 → 02 / 05 / 06　02 核对字段，05 复测，06 复核终点。定义变化回 01，并重审 03 和 09。","伦理 → 01　核对适用范围和撤回限制，未核实前暂停相关真实使用。","样本 → 04 / 08　记录必要性。无实物也要登记人工适用性依据，有实物则回查 04，检测规划交 08 复核。","效能 → 03　核对方法和输入来源。描述性研究可说明精度依据，不直接套用固定功效阈值。","预算 → 10　先由经费负责人核对现有预算并登记索引，10 后续归档。不必等待 10 开发。","安全 → 01　由项目及安全责任角色核实。存在风险时暂停受影响的操作，按机构程序处理。","伦理 · 招募来源、实际用途与授权路径待核。","样本 · 04 未确认实物必要性。","数据 · 05 的 3 个模拟待核情景未复测。06 的 4 条虚构争议线索仍需核实，不能合并计数。","效能 · 03 尚未确定主要估计量和正式计算参数。","预算 · 未提供本项目分项预算。","安全 · 未提供访问权限与异常处置依据。"]},"groups":[],"lots":[],"history":[],"base":{"project":"FIBER","version":"V2","asof":"2026-12-17","question":"成年人基线每日总膳食纤维摄入量每高 5 克，与随后 3 年内首次发生任何类型糖尿病的风险有何关联？","path":"暂缓判断","why":"","source":"","rights":"","limitations":""},"design":{"target":"","strategy":"待讨论","frame":"","stats":"","stock":"","axis":""},"cost":{"currency":"","unit":"","fixed":"","other":"","budget":"","quote":""},"quality":{"blind":"","criteria":"","returns":"","partner":"待确认"},"vendor":{"agreement":"","transfer":"","contact":""},"review":{"conflict":"","owner":"","due":"","platform":"","statistician":"","choice":"尚未决定","reason":""}}},{"hash":"75ba7029216be04c00568fe9867047f58b704c871e09e11c9d164d5dcb125348","data":{"format":"FDE09-RC1","demo":true,"origin":{"id":"FIBER / R002 / A00000000002","project":"FIBER","version":"V2","day":"2026-12-17","question":"成年人基线每日总膳食纤维摄入量每高 5 克，与随后 3 年内首次发生任何类型糖尿病的风险有何关联？","material":"尚未决定","flags":["复核 01–06 的适用范围、未决问题及处理索引，不能仅凭软件版本确认。","04 方案 V1 与当前 V2 不同","01 的处理记录待补 → 01 研究负责人 → 伦理、数据、安全","02 的处理记录待补 → 02 数据组 → 数据","02Q 的处理记录待补 → 02 质控组 → 数据","03 版本差异需在处理说明中明确记录版本核查结论及索引。","03 的处理记录待补 → 03 统计组 → 效能","04 的处理记录待补 → 04 样本组 → 样本、伦理","05 的处理记录待补 → 05 试运行组 → 数据、安全","06 的处理记录待补 → 06 随访组 → 数据、效能","数据 → 02 / 05 / 06　02 核对字段，05 复测，06 复核终点。定义变化回 01，并重审 03 和 09。","伦理 → 01　核对适用范围和撤回限制，未核实前暂停相关真实使用。","样本 → 04 / 08　记录必要性。无实物也要登记人工适用性依据，有实物则回查 04，检测规划交 08 复核。","效能 → 03　核对方法和输入来源。描述性研究可说明精度依据，不直接套用固定功效阈值。","预算 → 10　先由经费负责人核对现有预算并登记索引，10 后续归档。不必等待 10 开发。","安全 → 01　由项目及安全责任角色核实。存在风险时暂停受影响的操作，按机构程序处理。","招募来源、实际用途与授权路径待核。","04 未确认实物必要性。","05 的 3 个模拟待核情景未复测。06 的 4 条虚构争议线索仍需核实，不能合并计数。","03 尚未确定主要估计量和正式计算参数。","未提供本项目分项预算。","未提供访问权限与异常处置依据。","07 尚缺研究者确认记录。"]},"assay":{"id":"FIBER / R002 / A00000000002","path":"暂缓判断","source":"","summary":"待讨论","flags":["01 / 02　补充 证据版本、项目级位置与日期、路径理由与测量的增量价值、用途、访问和回传权限的外部核查索引、现有记录覆盖、单位、时点和可比性限制","07　仍有上游未决事项，保留草案。","01　先讨论检测是否能补充回答研究问题。","人工复核　补充 平台或资料负责人意见索引及日期、统计师意见索引及日期、责任角色、复核期限","08 仍需研究者确认。"]},"history":["2026-12-17T09:02:50.481Z　08 新关联，原复核及结果 [{\"branch\":\"待核实\",\"bridge\":\"\",\"stat\":\"\",\"pi\":\"\",\"planref\":\"\"},{\"location\":\"\",\"check\":\"\",\"note\":\"\",\"owner\":\"\"},\"尚未复算。\",\"无\"]"],"ran":false,"base":{"project":"FIBER","version":"V2","sap":"","day":"","dataset":"","question":"成年人基线每日总膳食纤维摄入量每高 5 克，与随后 3 年内首次发生任何类型糖尿病的风险有何关联？","hypothesis":"","timing":"尚未确认","deviation":""},"population":{"who":"","zero":"","window":"","outcome":"","censor":"","compete":"","sampling":""},"model":{"exposure":"待讨论","contrast":"","measure":"待讨论","method":"待讨论","adjust":"","assume":""},"quality":{"missing":"","sensitivity":"","multiple":"","validation":"","unresolved":""},"approval":{"branch":"待核实","bridge":"","stat":"","pi":"","planref":""},"summary":{"condition":"尚未确认","dataref":"","horizon":"","a":"","n1":"","e1":"","b":"","n0":"","e0":""},"audit":{"location":"","check":"","note":"","owner":""}}}];
+const titles=['01　研究范围、修订与伦理决定','02　字典、质控与数据冻结','03　研究设计及统计依据','04　样本用途与限制','05　试运行、整改与复测','06　随访去向与终点争议','07　六维复核与未决事项','08　专项检测与交接','09　分析计划、代码、环境及偏离','10　预算及财务核对','10　报告规范、局限及全部结果（含阴性结果）','10　共享范围、访问限制与复核依据'];
+const project={id:'项目代号',version:'方案版本',release:'交付批次与版本',date:'核算与复核基准日',question:'研究问题',purpose:['交付用途','待讨论','内部复核','机构归档','对外共享准备'],currency:'币种代号（如 CNY）',budget:'核定总额度',basis:'批准预算版本与截止口径'};
+const tips=['先确定需要给谁、为什么交付。','保留全部缺口供团队复核，内部草案不可视为结题。','核实机构归档目录、接收记录、保留依据与责任角色。','另行核查接收方、共享范围和权限。此页含内部索引，请勿直接对外发送。'];
+const cost={name:'科目代号',limit:'核定额度',paid:'已支付',commit:'已承诺未付',ref:'凭据版本及位置',owner:'责任角色',due:'核对期限',note:'差异原因与处理'};
+const item={status:['当前状态','待补','存在冲突','已登记复核','不适用'],ref:'版本、位置与依据',date:'依据日期',owner:'责任角色',due:'复核期限',note:'未决问题、下一步或不适用理由'};
+const handover={recipient:'接收角色与交付内容',restriction:'访问与共享限制',retention:'保留期限、起算点与适用依据',disposal:'到期复查、暂停处置与销毁责任',deviation:'方案偏离、原口径与处理索引',negative:'预设结局及阴性结果报告位置',code:'代码版本、环境和独立复核记录',open:'尚未解决的问题（无则留空）',access:'接收方权限、审查或适用依据索引',receipt:'机构接收或回执索引（仅据实记录）',choice:['研究者意见','尚未决定','继续讨论','退回修订','确认本轮工作单'],review:'项目负责人复核索引、日期与理由'};
+const date=prior09.prior.date,label=v=>Array.isArray(v)?v[0]:v,empty=g=>Object.fromEntries(Object.entries(g).map(([k,v])=>[k,Array.isArray(v)?v[1]:'']));
+function fresh(){return {format:'FDE10-RC1',demo:false,project:empty(project),costs:[empty(cost)],items:titles.map(()=>empty(item)),handover:empty(handover),source:null,history:[]}}
+function need(ok){if(!ok)throw Error('格式或来源不一致')}
+function importSet(files){
+ let b=files.find(f=>f.data.type==='Cohort-FDE-Project-1'),a=files.find(f=>f.data.format==='FDE08-RC1'),p=files.find(f=>f.data.format==='FDE09-RC1');
+ need(b&&p&&files.length===(a?3:2));
+ let x=fresh(),s=prior09.read07(b.data),v=b.data.versions.at(-1),m=v.data,y=prior09.verify(p.data);
+ need(y.demo===s.demo&&['project','version','question'].every(k=>y.base[k]===s.base[k]));
+ let gaps=[...s.origin.flags],refs=m.docs.map(d=>d.slot+'　'+d.version+'　'+d.digest);
+ for(let [f,n] of [[b,'07'],[a,'08'],[p,'09']])if(f){need(/^[a-f0-9]{64}$/.test(f.hash));refs.push(n+'　SHA-256　'+f.hash)}
+ if(!m.docs.length)gaps.push('07 仅有手工清单，请另核 01–06 的材料归属。');
+ if(!y.origin||y.origin.id!==s.origin.id)gaps.push('09 来源修订与 07 不一致，退回分析复核。');
+ if(y.origin&&JSON.stringify(y.origin.flags)!==JSON.stringify(s.origin.flags))gaps.push('09 引用的上游缺口与当前 07 不同。');
+ let quote='';
+ if(a){
+ let linked=prior09.read08(s,a.data),t=prior09.prior.evaluate(a.data);
+ if(linked.id!==s.origin.id)gaps.push('08 引用其他 07 修订，核查版本衔接。');
+ if(JSON.stringify(y.assay)!==JSON.stringify(linked))gaps.push('09 保存的 08 摘要与本次文件不一致。');
+ if(t.price!==null)quote='08 计划估价 '+t.price.toFixed(2)+' '+a.data.cost.currency+'，未自动入账。';
+ gaps.push(...linked.flags.map(g=>'08　'+g))
+ }else if(y.assay||y.approval.branch!=='不涉及新增检测'||s.origin.material!=='仅使用已有数据')gaps.push('08 依据缺失或适用性未确定。');
+ gaps.push(...prior09.evaluate(y).flags.map(g=>'09　'+g));
+ if(Object.values(y.audit).some(v=>!v))gaps.push('09 结果位置、方向核查与人工复核记录未齐。');
+ if(y.base.timing==='已看结果后拟定')gaps.push('09 为事后探索，核对报告标注，不得追认为预设。');
+ x.demo=s.demo;Object.assign(x.project,{id:s.base.project,version:s.base.version,question:s.base.question,date:s.origin.day});
+ refs.push('07 修订 '+s.origin.id,'08 '+(a?a.data.base.path:'未附'),'09 SAP '+(y.base.sap||'待补')+'　数据版本 '+(y.base.dataset||'待补'),'09 偏离说明 '+(y.base.deviation||'未填'),'09 历史变更 '+y.history.length+' 条，须回查原快照。');
+ x.source={id:x.project.id,version:x.project.version,question:x.project.question,date:s.origin.day,refs,gaps:[...new Set(gaps)],quote};
+ return x
+}
+function validate(x){
+ const shape=(o,g)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===Object.keys(g).length&&Object.keys(g).every(k=>Object.hasOwn(o,k));
+ const valid=(o,g)=>shape(o,g)&&Object.entries(g).every(([k,v])=>typeof o[k]==='string'&&o[k].length<=2000&&o[k]===o[k].trim()&&(!Array.isArray(v)||v.slice(1).includes(o[k]))&&(!['due','date'].includes(k)||!o[k]||date(o[k])));
+ const list=a=>Array.isArray(a)&&a.every(v=>typeof v==='string'&&v.length<50000);
+ need(shape(x,fresh())&&x.format==='FDE10-RC1'&&typeof x.demo==='boolean'&&valid(x.project,project)&&valid(x.handover,handover)&&Array.isArray(x.costs)&&x.costs.length<=100&&x.costs.every(c=>valid(c,cost))&&Array.isArray(x.items)&&x.items.length===titles.length&&x.items.every(t=>valid(t,item))&&list(x.history));
+ let s=x.source;if(s!==null)need(shape(s,{id:0,version:0,date:0,question:0,refs:0,gaps:0,quote:0})&&list(s.refs)&&list(s.gaps)&&typeof s.quote==='string'&&typeof s.date==='string'&&['id','version','question'].every(k=>s[k]===x.project[k]));
+ return x
+}
+function cents(v){if(!/^\d{1,10}(\.\d{1,2})?$/.test(v))return null;let [p,q='']=v.split('.');return Number(p)*100+Number(q.padEnd(2,'0'))}
+const fmt=n=>(n/100).toFixed(2);
+function assess(x){
+ let p=x.project,h=x.handover,s=x.source,flags=[],lines=[],cards=[],total=null,used=0,allocated=0,paid=0,commit=0,limit=cents(p.budget);
+ let miss=(o,g,skip=[])=>Object.keys(g).filter(k=>!skip.includes(k)&&!o[k]).map(k=>label(g[k])).join('、');
+ if(!s)flags.push('缺少上游来源，当前为手工草案。');
+ else{if(s.gaps.length)flags.push('上游仍有 '+s.gaps.length+' 条待核提示，见来源清单。');if(!date(s.date)||s.date>p.date)flags.push('交付日与 07 基准日需核对。')}
+ if(miss(p,project)||p.purpose==='待讨论')flags.push('补充交付用途和项目资料。'+miss(p,project));
+ const code=/^[A-Z]{3}$/.test(p.currency);
+ if(!code||limit===null)flags.push('币种用三位大写代号，金额非负且最多两位小数。');
+ let valid=x.costs.length>0&&code&&limit!==null,seen=new Set();
+ for(let [i,c] of x.costs.entries()){
+ const id=c.name||'第 '+(i+1)+' 行',v=[c.limit,c.paid,c.commit].map(cents);
+ if(!c.name||seen.has(c.name.toUpperCase())||v.includes(null)){valid=false;flags.push(id+'　检查空白、重复科目或无效金额。')}
+ else{
+ const [a,b,d]=v;allocated+=a;paid+=b;commit+=d;let free=a-b-d;
+ lines.push(id+'　可用 '+fmt(free)+' = '+fmt(a)+' − '+fmt(b)+' − '+fmt(d));
+ if(free<0)flags.push(id+'　科目超额 '+fmt(-free)+'，须核对调剂或差异依据。')
+ }
+ seen.add(c.name.toUpperCase());
+ if(!c.ref||!c.owner||!c.due)flags.push(id+'　缺凭据、责任或核对期限。');
+ if(date(c.due)&&c.due<p.date&&!c.ref)flags.push(id+'　凭据核对逾期。')
+ }
+ if(valid){
+ used=paid+commit;total=limit-used;
+ cards=[['核定总额',fmt(limit)],['已支付',fmt(paid)],['承诺未付',fmt(commit)],['尚可安排',fmt(total)]];
+ lines.push('科目合计 '+fmt(allocated)+'　总额减科目 '+fmt(limit-allocated)+'　'+p.currency);
+ if(allocated!==limit)flags.push('预算总额与科目合计不平，请核查未分配或重复预算。');
+ if(total<0)flags.push('项目超额 '+fmt(-total)+' '+p.currency);
+ if(commit>0)flags.push('仍有未付承诺 '+fmt(commit)+' '+p.currency+'，核对结算及后续责任。')
+ }else flags.push('预算数据不完整，暂不显示项目总计。');
+ x.items.forEach((v,i)=>{
+ let name=titles[i],pending=['待补','存在冲突'].includes(v.status);
+ if(pending)flags.push(name+'　'+v.status+(date(v.due)&&v.due<p.date?'，已逾期':'')+' → '+(v.owner||'待分工'));
+ if(!v.ref||!v.owner||!v.date||v.date>p.date||!v.due||(v.status==='不适用'||pending)&&!v.note)flags.push(name+'　核对出处、日期、责任、期限及理由。');
+ if(v.status==='不适用'&&[0,6,8,9,10,11].includes(i))flags.push(name+'　核心范围仍需项目负责人核查。')
+ });
+ let missing=miss(h,handover,['open','receipt']);
+ if(missing)flags.push('交接待补　'+missing);
+ if(h.open)flags.push('保留未决事项　'+h.open);
+ if(p.purpose==='机构归档'&&!h.receipt)flags.push('无接收回执，不能视为完成归档。');
+ if(p.purpose==='对外共享准备')flags.push('外部共享须单独复核范围与接收权限，不生成外发包。');
+ if(h.choice!=='确认本轮工作单')flags.push('研究者尚未确认本轮工作单。');
+ let status=flags.length?'保留草案，先处理待核项。':'登记项已填写，仍由机构核实原件与交付决定。';
+ const describe=(o,g)=>Object.entries(g).map(([k,v])=>label(v)+'　'+(o[k]||'未填')).join('　');
+ const manifest=[x.demo?'虚构演练，非真实交付':'内部复核目录',describe(p,project),...(s?[...s.refs,s.quote,...s.gaps]:['未关联上游']),...x.items.map((v,i)=>titles[i]+'　'+describe(v,item))].join('\n');
+ const report=['10 Delivery RC1　'+status,manifest,'\n预算对账',...x.costs.map(c=>describe(c,cost)),...cards.map(c=>c.join('　')),...lines,'\n交接与治理',describe(h,handover),'\n待核清单',...flags,'\n变更记录',...x.history,'仅为复核目录，未传输、销毁、签署或正式归档研究材料。'].join('\n');
+ return {flags,status,cards,total,lines,manifest,report}
+}
+function example(over=false){
+ let x=over?fresh():importSet(fixtures);x.demo=true;
+ Object.assign(x.project,{purpose:'内部复核',currency:'CNY',budget:'30000',basis:'SIM-BUD V1 2026-12-17',release:'D001'});
+ if(over)Object.assign(x.project,{id:'COST-DEMO',version:'V1',date:'2026-12-17',question:'模拟预算差异复核'});
+ x.costs=[['随访','12000','9000','1500'],['数据复核','10000',over?'10200':'7800',over?'800':'2000'],['归档','8000',over?'8000':'3500',over?'1800':'0']].map(([name,limit,paid,commit],i)=>({name,limit,paid,commit,ref:'SIM-C'+i,owner:'经费组',due:'2026-12-20',note:''}));
+ if(!over){
+ x.items[3]={status:'存在冲突',ref:'04 V1 与 07 V2',date:'2026-12-17',owner:'样本管理组',due:'2026-12-20',note:'核实同一方案版本及适用性'};
+ x.items[8]={status:'待补',ref:'09 Linked',date:'2026-12-17',owner:'统计组',due:'2026-12-21',note:'统计计划、代码和结果仍待复核'}
+ }return x
+}
+function change(x,k){
+ let h=x.handover;
+ if(h.review||h.choice!=='尚未决定'||h.receipt){
+ x.history.push(new Date().toISOString()+' '+k+'　原意见 '+h.choice+'　'+h.review+'　原回执 '+h.receipt);
+ h.review='';h.choice='尚未决定';h.receipt=''
+ }
+}
+</script>
+<script>
+const el=id=>document.getElementById(id);
+let x,dirty=false,restore=false,panels=[];
+function render(){
+ let t=assess(x);el('out').textContent=t.report;el('origin').textContent=x.source?[...x.source.refs,x.source.quote,...x.source.gaps].join('\n'):'尚未关联上游。';
+ el('tip').textContent=(x.demo?'虚构演练。':'')+tips[project.purpose.indexOf(x.project.purpose)-1];
+ el('flags').textContent=[t.status,...t.flags].join('\n');el('math').textContent=t.lines.join('\n');
+ el('numbers').replaceChildren();for(let [k,v] of t.cards){let d=document.createElement('div'),b=document.createElement('b');b.textContent=v;d.append(k,b);el('numbers').append(d)}
+ panels.forEach((h,i)=>h.textContent=titles[i]+'　·　'+x.items[i].status)
+}
+function form(root,o,g){
+ let box=document.createElement('div');box.className='grid';
+ for(let [k,title] of Object.entries(g)){
+ let l=document.createElement('label'),a=document.createElement(Array.isArray(title)?'select':['question','note','open','disposal','deviation'].includes(k)?'textarea':'input');
+ l.textContent=label(title);
+ if(Array.isArray(title))title.slice(1).forEach(v=>a.add(new Option(v,v)));
+ else if(k==='date'||k==='due')a.type='date';else a.maxLength=2000;
+ if(x.source&&o===x.project&&['id','version','question'].includes(k))a.readOnly=true;
+ a.value=o[k];a.onchange=()=>{
+ let v=a.value.trim();if(v===o[k])return;
+ if(!['review','choice','receipt'].includes(k)){
+ change(x,label(title));for(let [key,node] of reviewFields)node.value=x.handover[key]
+ }
+ if(o[k])x.history.push(new Date().toISOString()+' '+(g===cost?'科目 '+o.name:g===item?titles[x.items.indexOf(o)]:'项目')+' '+label(title)+' 原值 '+o[k]);
+ o[k]=v;dirty=true;render()
+ };
+ if(g===handover&&['review','choice','receipt'].includes(k))reviewFields.push([k,a]);
+ l.append(a);box.append(l)
+ }root.append(box)
+}
+let reviewFields=[];
+function draw(){
+ panels=[];reviewFields=[];
+ for(let k of ['project','costs','items','handover'])el(k).replaceChildren();
+ form(el('project'),x.project,project);form(el('handover'),x.handover,handover);
+ x.costs.forEach((c,i)=>{
+ let div=document.createElement('article'),b=document.createElement('button');form(div,c,cost);b.textContent='移除此科目';b.onclick=()=>{if(confirm('从当前草案移除该科目？将保留历史。')){change(x,'移除科目');x.history.push(new Date().toISOString()+' 移除 '+JSON.stringify(c));x.costs.splice(i,1);dirty=true;draw()}};div.append(b);el('costs').append(div)
+ });
+ x.items.forEach(v=>{let d=document.createElement('details'),s=document.createElement('summary');panels.push(s);d.append(s);form(d,v,item);el('items').append(d)});
+ render()
+}
+function load(v){validate(v);if(dirty&&!confirm('替换当前工作单？请先保存需要保留的草稿。'))return;x=v;dirty=false;draw()}
+el('case').onclick=()=>load(example());el('over').onclick=()=>load(example(true));el('blank').onclick=()=>load(fresh());
+el('more').onclick=()=>{if(x.costs.length>=100)return alert('最多 100 行');change(x,'增加科目');x.costs.push(empty(cost));dirty=true;draw()};
+el('read').onclick=()=>{restore=false;el('file').click()};el('restore').onclick=()=>{restore=true;el('file').click()};
+async function read(files,isRestore){
+ need(isRestore?files.length===1:files.length===2||files.length===3);
+ let parsed=[];
+ for(let f of files){
+ need(f.size<=32000000);let bytes=await f.arrayBuffer(),data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+ if(isRestore)return validate(data);
+ let hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
+ parsed.push({hash,data})
+ }return importSet(parsed)
+}
+el('file').onchange=async e=>{let input=e.target;if(!input.files.length)return;try{load(await read(Array.from(input.files),restore))}catch{alert('未替换当前工作单。请核对文件类型、大小、项目、研究问题、方案版本与演练标记。')}finally{input.value=''}};
+function save(type){
+ let text=type==='json'?JSON.stringify(validate(x),null,2):assess(x)[type],f=new Blob([text],{type:type==='json'?'application/json':'text/plain;charset=utf-8'});
+ if(f.size>32000000)return alert('文件过大，请分批核对。');
+ let a=document.createElement('a');a.href=URL.createObjectURL(f);a.download='Delivery-'+type+'-'+Date.now()+(type==='json'?'.json':'.txt');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+el('save').onclick=()=>save('json');el('export').onclick=()=>save('report');el('manifest').onclick=()=>save('manifest');el('print').onclick=()=>window.print();
+load(fresh())
+</script></body></html>

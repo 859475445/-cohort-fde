@@ -1,0 +1,87 @@
+{
+  "format": "FDE08-RC1",
+  "demo": true,
+  "origin": null,
+  "groups": [
+    {
+      "label": "A",
+      "eligible": "100",
+      "planned": "40"
+    },
+    {
+      "label": "B",
+      "eligible": "100",
+      "planned": "40"
+    }
+  ],
+  "lots": [
+    {
+      "label": "L1",
+      "capacity": "50",
+      "qc": "6",
+      "reserve": "4",
+      "allocation": [
+        "40",
+        "0"
+      ]
+    },
+    {
+      "label": "L2",
+      "capacity": "50",
+      "qc": "6",
+      "reserve": "4",
+      "allocation": [
+        "0",
+        "40"
+      ]
+    }
+  ],
+  "history": [],
+  "base": {
+    "project": "NUTRI-DEMO",
+    "version": "V1",
+    "asof": "2026-12-17",
+    "question": "基线营养指标与成年人后续健康结局有何关联？",
+    "path": "拟新增检测",
+    "why": "原资料缺少目标营养指标，演练资源与分组核对。",
+    "source": "SIM-01 V1 2026-12-17",
+    "rights": "",
+    "limitations": "现有记录可能漏掉系统外事件。"
+  },
+  "design": {
+    "target": "虚构基线营养指标，用于暴露比较",
+    "strategy": "分层内等概率随机抽样",
+    "frame": "SIM-F1 两个互斥比较组，各 100 人",
+    "stats": "仅演练容量，正式规模与分析权重待核",
+    "stock": "",
+    "axis": "暴露组别，另需核查中心和采集时间"
+  },
+  "cost": {
+    "currency": "CNY",
+    "unit": "100",
+    "fixed": "300",
+    "other": "400",
+    "budget": "9500",
+    "quote": "教学假设，固定费含质控和预留，非实际报价"
+  },
+  "quality": {
+    "blind": "",
+    "criteria": "",
+    "returns": "",
+    "partner": "外部合作"
+  },
+  "vendor": {
+    "agreement": "",
+    "transfer": "",
+    "contact": ""
+  },
+  "review": {
+    "conflict": "",
+    "owner": "",
+    "due": "",
+    "platform": "",
+    "statistician": "",
+    "choice": "尚未决定",
+    "reason": ""
+  }
+}

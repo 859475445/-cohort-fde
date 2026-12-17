@@ -1,0 +1,12 @@
+{
+  "project":"REGISTRY","version":"V1",
+  "roles":[
+    {"role":"伦理联络人","owner":"ETH-A","backup":"ETH-B","reviewer":"ETH-R"},
+    {"role":"合作管理部门","owner":"EXT-A","backup":"EXT-B","reviewer":"EXT-R"},
+    {"role":"样本库负责人","owner":"BANK-A","backup":"BANK-B","reviewer":"BANK-R"}
+  ],
+  "schedules":[
+    {"group":"POOL-A","last":"2026-11-15","interval":30,"lead":7,"role":"样本库负责人"},
+    {"group":"POOL-B","last":"2026-11-22","interval":30,"lead":7,"role":"样本库负责人"}
+  ]
+}

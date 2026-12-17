@@ -1,0 +1,55 @@
+{
+  "format": "FDE08-RC1",
+  "demo": true,
+  "origin": null,
+  "groups": [],
+  "lots": [],
+  "history": [],
+  "base": {
+    "project": "FIBER-RECORDS",
+    "version": "V1",
+    "asof": "2026-12-17",
+    "question": "基线每日膳食纤维摄入量每高 5 克与成年人三年内首次发生任何类型糖尿病有何关联？",
+    "path": "仅复用已有结果",
+    "why": "假设已有记录可供结局初筛，先核对基线病史和覆盖。",
+    "source": "SIM-01 V1 2026-12-17",
+    "rights": "",
+    "limitations": "现有记录可能漏掉系统外事件。"
+  },
+  "design": {
+    "target": "",
+    "strategy": "待讨论",
+    "frame": "",
+    "stats": "",
+    "stock": "",
+    "axis": ""
+  },
+  "cost": {
+    "currency": "",
+    "unit": "",
+    "fixed": "",
+    "other": "",
+    "budget": "",
+    "quote": ""
+  },
+  "quality": {
+    "blind": "",
+    "criteria": "",
+    "returns": "",
+    "partner": "待确认"
+  },
+  "vendor": {
+    "agreement": "",
+    "transfer": "",
+    "contact": ""
+  },
+  "review": {
+    "conflict": "",
+    "owner": "",
+    "due": "",
+    "platform": "",
+    "statistician": "",
+    "choice": "尚未决定",
+    "reason": ""
+  }
+}

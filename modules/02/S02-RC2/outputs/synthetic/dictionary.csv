@@ -1,0 +1,7 @@
+field,label,role,when,source,unit,kind,rule,missing,status,basis,owner
+row_key,虚构基线键,核重,基线,演练,代码,key,synthetic,UNK,模拟,演练字典1,数据管理员
+start_day,观察起点,时间轴,基线,演练,日,date,YYYY-MM-DD,UNK,模拟,演练字典1,协调员
+survey_day,问卷完成日,测量,基线,演练,日,date,YYYY-MM-DD,UNK,模拟,演练字典1,协调员
+travel,通勤方式,暴露,基线,演练,分类,enum,WALK|CAR|BUS,REF|UNK,模拟,演练字典1,协调员
+minutes,单程用时,暴露,基线,演练,min,number,0:*,UNK|REF,模拟,演练字典1,协调员
+activity,活动时间,候选,基线,演练,min,number,0:*,UNK|REF,模拟,演练字典1,协调员

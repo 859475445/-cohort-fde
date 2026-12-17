@@ -1,0 +1,39 @@
+{
+  "version": "03-RC1",
+  "mode": "simulation",
+  "results": [
+    {
+      "name": "比例风险",
+      "method": "cox",
+      "params": {
+        "alpha": 0.05,
+        "power": 0.8,
+        "capacity": 3000,
+        "hr": 1.2,
+        "unit": 2,
+        "sd": 3,
+        "r2": 0.2,
+        "event_yield": 0.1
+      },
+      "sources": {
+        "alpha": "模拟假设 · 比例风险",
+        "power": "模拟假设 · 比例风险",
+        "capacity": "模拟假设 · 比例风险",
+        "hr": "模拟假设 · 比例风险",
+        "unit": "模拟假设 · 比例风险",
+        "sd": "模拟假设 · 比例风险",
+        "r2": "模拟假设 · 比例风险",
+        "event_yield": "模拟假设 · 比例风险"
+      },
+      "result": {
+        "所需事件": 132,
+        "招募人数": 1320,
+        "容量下效能": 0.9886010977577675,
+        "容量差额": 1680
+      }
+    }
+  ],
+  "hashes": {
+    "config": "9a59c78d9a1556d0743b0a8fe9d872bdebee9e58c3af501e11424c753811effc"
+  }
+}

@@ -1,0 +1,8 @@
+field,label,role,when,source,unit,kind,rule,missing,status,basis,owner
+age_years,基线年龄,资格核查,基线,年龄记录,年,number,0:*,UNK|REF,候选,U1 年龄界值待定,协调员
+baseline_day,观察起点,时间轴,入组,访视表,日,date,YYYY-MM-DD,UNK,候选,U3 具体定义待定,协调员
+prior_dm,基线糖尿病状态,资格核查,基线,判定记录,分类,enum,YES|NO|PENDING,UNK,待核,U3 判定规则未定,研究负责人
+fiber_day,每日总膳食纤维摄入,主要暴露,基线,饮食调查换算,g/day,number,0:*,UNK|REF|NM,候选,U2 保留连续值而非5克分箱,营养研究员
+diet_tool,膳食工具类别,测量追溯,基线,问卷信息,分类,enum,FFQ|RECALL|BOTH|OTHER,UNK,待核,NCI 方法待选,营养研究员
+diet_days,有效回顾日数,条件字段,基线,重复回顾汇总,日,number,0:*,UNK|NM,候选,采用回顾法时适用,营养研究员
+energy_day,日总能量摄入,调整候选,基线,膳食资料换算,kcal/day,number,0:*,UNK|REF|NM,候选,需结合研究目的论证,统计师

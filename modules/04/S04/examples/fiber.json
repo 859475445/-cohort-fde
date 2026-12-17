@@ -1,0 +1,12 @@
+{
+  "project": "FIBER",
+  "version": "V1",
+  "asof": "2026-12-17",
+  "mode": "unknown",
+  "question": "在拟纳入的成年人中，基线每日总膳食纤维摄入量每高 5 克，与随后 3 年内首次发生任何类型糖尿病的风险有何关联？",
+  "rationale": "尚未说明是否需要实物。若既有记录可支持疾病判定，先评估记录覆盖和权限。",
+  "uses": [],
+  "transfer": "unknown",
+  "checks": {},
+  "stock": []
+}

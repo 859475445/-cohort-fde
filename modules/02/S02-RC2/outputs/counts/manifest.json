@@ -1,0 +1,9 @@
+{
+  "version": "02-RC2",
+  "mode": "counts",
+  "conditions": null,
+  "sha256": {
+    "dictionary": "90884d9ca0c96467f72149e79fb8813333491fbcb0344a9c9138f229070c8fbe",
+    "input": "05cb45ac9f948e9ffa697cf9e6678bb2243f543dca20ff58c606c52645a0f2e6"
+  }
+}

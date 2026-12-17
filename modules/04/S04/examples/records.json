@@ -1,0 +1,12 @@
+{
+  "project": "TRAVEL",
+  "version": "V1",
+  "asof": "2026-12-17",
+  "mode": "none",
+  "question": "通勤时长与一年内首次腰痛有何关联？",
+  "rationale": "虚构场景，仅使用问卷，不需要实物。",
+  "uses": [],
+  "transfer": "no",
+  "checks": {},
+  "stock": []
+}
